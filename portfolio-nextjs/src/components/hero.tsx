@@ -6,6 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { staggerContainer, EASE } from "@/lib/motion-variants";
+import { useLanguage } from "@/components/providers/language-provider";
 
 const HeroCanvas = dynamic(() => import("@/components/three/hero-canvas"), {
   ssr: false,
@@ -13,6 +14,7 @@ const HeroCanvas = dynamic(() => import("@/components/three/hero-canvas"), {
 
 export default function Hero() {
   const shouldReduceMotion = useReducedMotion();
+  const { t } = useLanguage();
 
   const textReveal = {
     hidden: {
@@ -43,7 +45,10 @@ export default function Hero() {
         >
           {/* Left: content */}
           <div className="flex flex-col gap-6">
-            <motion.div variants={textReveal} className="flex items-center gap-6">
+            <motion.div
+              variants={textReveal}
+              className="flex items-center gap-6"
+            >
               <div className="tech-frame h-[128px] w-[128px] shrink-0 overflow-hidden sm:h-[192px] sm:w-[192px]">
                 <Image
                   src="/avatar1.jpg"
@@ -55,42 +60,52 @@ export default function Hero() {
                 />
               </div>
               <div className="flex flex-col gap-2.5">
-                <span className="text-xl font-semibold text-fg sm:text-2xl">Bui Trung Hieu</span>
-                <span className="text-mono text-sm text-secondary">Ho Chi Minh City, Vietnam</span>
+                <span className="text-xl font-semibold text-fg sm:text-2xl">
+                  Bui Trung Hieu
+                </span>
+                <span className="text-mono text-sm text-secondary">
+                  {t.hero.location}
+                </span>
                 <span className="text-mono-label text-accent inline-flex w-fit items-center gap-2">
-                  [ AVAILABLE FOR WORK ]
+                  {t.hero.availability}
                 </span>
               </div>
             </motion.div>
 
             <motion.h1 variants={textReveal} className="text-display-hero">
-              Frontend developer
+              {t.hero.headlineLine1}
               <br />
-              <span className="text-accent">who ships product.</span>
+              <span className="text-accent">{t.hero.headlineLine2}</span>
             </motion.h1>
 
             <motion.p
               variants={textReveal}
               className="text-body-large text-secondary max-w-[46ch]"
             >
-              I build production-grade web applications with React, Vue, and
-              Next.js. Clean code, exceptional interfaces, real results.
+              {t.hero.description}
             </motion.p>
 
-            <motion.div variants={textReveal} className="flex flex-wrap items-center gap-3 pt-2">
+            <motion.div
+              variants={textReveal}
+              className="flex flex-wrap items-center gap-3 pt-2"
+            >
               <Link
                 href="#projects"
-                className="group inline-flex items-center gap-2 border-technical px-6 py-3 text-sm font-semibold text-bg no-underline transition-colors"
-                style={{ backgroundColor: "var(--color-accent)", borderColor: "var(--color-accent)" }}
+                className="group inline-flex items-center gap-2 border-technical px-6 py-3 text-sm font-semibold no-underline transition-colors"
+                style={{
+                  backgroundColor: "var(--color-accent)",
+                  borderColor: "var(--color-accent)",
+                  color: "var(--color-accent-contrast)",
+                }}
               >
-                View Work
+                {t.hero.viewWork}
                 <ArrowDown className="h-4 w-4" />
               </Link>
               <Link
                 href="#contact"
                 className="inline-flex items-center gap-2 border-technical px-6 py-3 text-sm font-semibold no-underline text-fg transition-colors hover:border-[var(--color-accent)] hover:text-accent"
               >
-                Get in Touch
+                {t.hero.getInTouch}
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
             </motion.div>

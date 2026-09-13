@@ -3,6 +3,9 @@
 import { motion } from "framer-motion";
 import { fadeUp, staggerContainer } from "@/lib/motion-variants";
 import { ScrambleText } from "@/components/scramble-text";
+import { SectionHeading } from "@/components/section-heading";
+import { useLanguage } from "@/components/providers/language-provider";
+import type { Translation } from "@/lib/i18n/dictionaries";
 import {
   SiReact,
   SiNextdotjs,
@@ -30,13 +33,13 @@ interface SkillItem {
 }
 
 interface SkillCategory {
-  title: string;
+  id: keyof Translation["skills"]["categories"];
   skills: SkillItem[];
 }
 
 const skillCategories: SkillCategory[] = [
   {
-    title: "Frameworks & Libraries",
+    id: "frameworks",
     skills: [
       { name: "React", icon: <SiReact /> },
       { name: "Next.js", icon: <SiNextdotjs /> },
@@ -47,7 +50,7 @@ const skillCategories: SkillCategory[] = [
     ],
   },
   {
-    title: "Languages & Styling",
+    id: "languages",
     skills: [
       { name: "TypeScript", icon: <SiTypescript /> },
       { name: "JavaScript", icon: <SiJavascript /> },
@@ -59,7 +62,7 @@ const skillCategories: SkillCategory[] = [
     ],
   },
   {
-    title: "Tools & UI Systems",
+    id: "tools",
     skills: [
       { name: "Shadcn/ui", icon: <SiReact /> },
       { name: "Ant Design", icon: <SiAntdesign /> },
@@ -73,6 +76,8 @@ const skillCategories: SkillCategory[] = [
 ];
 
 export default function Skills() {
+  const { t } = useLanguage();
+
   return (
     <section id="skills" className="section-padding border-b-technical">
       <div className="container-content">
@@ -82,24 +87,26 @@ export default function Skills() {
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
         >
-          <motion.div variants={fadeUp} className="mb-12">
-            <h2 className="text-section-heading mb-3">Skills & technologies</h2>
-            <p className="text-secondary text-body-large max-w-[46ch]">
-              The tools I use to build modern web applications
-            </p>
-          </motion.div>
+          <SectionHeading
+            index={t.skills.index}
+            label={t.skills.label}
+            title={t.skills.title}
+            subtitle={t.skills.subtitle}
+          />
 
           <div className="flex flex-col">
             {skillCategories.map((category, index) => (
               <motion.div
-                key={category.title}
+                key={category.id}
                 variants={fadeUp}
                 transition={{ delay: index * 0.1 }}
                 className={`grid grid-cols-1 gap-4 py-6 md:grid-cols-4 md:gap-8 ${
                   index > 0 ? "border-t-technical" : ""
                 }`}
               >
-                <h4 className="text-mono-label md:col-span-1">{category.title}</h4>
+                <h4 className="text-mono-label md:col-span-1">
+                  {t.skills.categories[category.id]}
+                </h4>
 
                 <div className="flex flex-wrap gap-2 md:col-span-3">
                   {category.skills.map((skill) => (
@@ -107,7 +114,9 @@ export default function Skills() {
                       key={skill.name}
                       className="text-mono inline-flex cursor-default items-center gap-2 border-technical px-3 py-1.5 text-xs transition-colors hover:border-[var(--color-accent)] hover:text-accent"
                     >
-                      <span className="flex items-center text-sm">{skill.icon}</span>
+                      <span className="flex items-center text-sm">
+                        {skill.icon}
+                      </span>
                       <ScrambleText text={skill.name} />
                     </span>
                   ))}

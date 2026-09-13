@@ -2,7 +2,14 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
+import { useTheme } from "next-themes";
 import * as THREE from "three";
+
+/** Scene colors per theme — kept in sync with the tokens in globals.css. */
+const SCENE_COLORS = {
+  dark: { accent: "#ff5a1f", particles: "#f2f0ec", particleOpacity: 0.45 },
+  light: { accent: "#c33d0a", particles: "#14120f", particleOpacity: 0.35 },
+} as const;
 
 function supportsWebGL() {
   try {
@@ -16,7 +23,7 @@ function supportsWebGL() {
   }
 }
 
-function WireframeCore() {
+function WireframeCore({ color }: { color: string }) {
   const meshRef = useRef<THREE.Mesh>(null!);
 
   useFrame((state, delta) => {
@@ -38,12 +45,18 @@ function WireframeCore() {
   return (
     <mesh ref={meshRef}>
       <icosahedronGeometry args={[1.7, 1]} />
-      <meshBasicMaterial color="#ff5a1f" wireframe />
+      <meshBasicMaterial color={color} wireframe />
     </mesh>
   );
 }
 
-function ParticleField() {
+function ParticleField({
+  color,
+  opacity,
+}: {
+  color: string;
+  opacity: number;
+}) {
   const count = 360;
   const ref = useRef<THREE.Points>(null!);
 
@@ -78,9 +91,9 @@ function ParticleField() {
       </bufferGeometry>
       <pointsMaterial
         size={0.022}
-        color="#f2f0ec"
+        color={color}
         transparent
-        opacity={0.45}
+        opacity={opacity}
         sizeAttenuation
       />
     </points>
@@ -102,20 +115,20 @@ function HeroFallback() {
       >
         <polygon
           points="110,10 200,70 170,180 50,180 20,70"
-          stroke="#ff5a1f"
+          stroke="var(--color-accent)"
           strokeWidth="1"
           fill="none"
         />
         <polygon
           points="110,10 200,70 110,110"
-          stroke="#f2f0ec"
+          stroke="var(--color-fg)"
           strokeOpacity="0.3"
           strokeWidth="1"
           fill="none"
         />
         <polygon
           points="20,70 110,110 50,180"
-          stroke="#f2f0ec"
+          stroke="var(--color-fg)"
           strokeOpacity="0.3"
           strokeWidth="1"
           fill="none"
@@ -127,6 +140,9 @@ function HeroFallback() {
 
 export default function HeroCanvas() {
   const [webglSupported, setWebglSupported] = useState<boolean | null>(null);
+  const { resolvedTheme } = useTheme();
+  const colors =
+    resolvedTheme === "light" ? SCENE_COLORS.light : SCENE_COLORS.dark;
 
   useEffect(() => {
     setWebglSupported(supportsWebGL());
@@ -145,8 +161,11 @@ export default function HeroCanvas() {
       camera={{ position: [0, 0, 5], fov: 45 }}
       gl={{ antialias: true, alpha: true }}
     >
-      <WireframeCore />
-      <ParticleField />
+      <WireframeCore color={colors.accent} />
+      <ParticleField
+        color={colors.particles}
+        opacity={colors.particleOpacity}
+      />
     </Canvas>
   );
 }

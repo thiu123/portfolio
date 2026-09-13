@@ -2,28 +2,100 @@
 
 /* ==========================================================================
    DESIGN SYSTEM — Industrial / Brutalist
-   Off-black base, hazard-orange single accent, mono + grotesk type,
-   sharp corners (radius 0), hairline technical grid.
+   Dual theme (dark default / light), hazard-orange single accent,
+   mono + grotesk type, sharp corners (radius 0), hairline technical grid.
+
+   Raw tokens live on :root (dark) and html.light (light) so every color can
+   be swapped at runtime. `@theme inline` maps them into Tailwind utilities —
+   `inline` is required so utilities resolve through var() instead of baking
+   a literal value at build time.
    ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  --bg: #0a0a0a;
+  --bg-raised: #121212;
+  --media-bg: #000000;
+  --nav-bg: rgba(10, 10, 10, 0.92);
+
+  --fg: #f2f0ec;
+  --fg-dim: #8f8c86;
+  --fg-faint: #55534f;
+
+  --accent: #ff5a1f;
+  --accent-dim: rgba(255, 90, 31, 0.14);
+  --accent-contrast: #0a0a0a;
+
+  --border: rgba(242, 240, 236, 0.14);
+  --border-strong: rgba(242, 240, 236, 0.28);
+  --grid-line: rgba(242, 240, 236, 0.05);
+}
+
+html.light {
+  color-scheme: light;
+
+  --bg: #f4f2ee;
+  --bg-raised: #ffffff;
+  --media-bg: #e9e6e0;
+  --nav-bg: rgba(244, 242, 238, 0.92);
+
+  /* Tuned so body (8.3:1), secondary (4.8:1) and accent (4.7:1) text all
+     clear WCAG AA against --bg while keeping the hierarchy of the dark theme. */
+  --fg: #14120f;
+  --fg-dim: #4a4741;
+  --fg-faint: #6f6b64;
+
+  --accent: #c33d0a;
+  --accent-dim: rgba(195, 61, 10, 0.12);
+  --accent-contrast: #fffaf6;
+
+  --border: rgba(20, 18, 15, 0.16);
+  --border-strong: rgba(20, 18, 15, 0.32);
+  --grid-line: rgba(20, 18, 15, 0.055);
+}
 
 @theme inline {
   /* ── Color Palette ── */
-  --color-bg: #0a0a0a;
-  --color-bg-raised: #121212;
-  --color-fg: #f2f0ec;
-  --color-fg-dim: #8f8c86;
-  --color-fg-faint: #55534f;
+  --color-bg: var(--bg);
+  --color-bg-raised: var(--bg-raised);
+  --color-media-bg: var(--media-bg);
+  --color-nav-bg: var(--nav-bg);
 
-  --color-accent: #ff5a1f;
-  --color-accent-dim: rgba(255, 90, 31, 0.14);
+  --color-fg: var(--fg);
+  --color-fg-dim: var(--fg-dim);
+  --color-fg-faint: var(--fg-faint);
 
-  --color-border: rgba(242, 240, 236, 0.14);
-  --color-border-strong: rgba(242, 240, 236, 0.28);
-  --color-grid-line: rgba(242, 240, 236, 0.05);
+  --color-accent: var(--accent);
+  --color-accent-dim: var(--accent-dim);
+  --color-accent-contrast: var(--accent-contrast);
+
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-grid-line: var(--grid-line);
 
   /* ── Font ── */
   --font-display: var(--font-space-grotesk), "Arial Narrow", sans-serif;
   --font-mono: var(--font-jetbrains-mono), "Courier New", monospace;
+}
+
+/* Explicit aliases so inline styles using var(--color-*) keep resolving
+   even where Tailwind does not emit the theme variable itself. */
+:root,
+html.light {
+  --color-bg: var(--bg);
+  --color-bg-raised: var(--bg-raised);
+  --color-media-bg: var(--media-bg);
+  --color-nav-bg: var(--nav-bg);
+  --color-fg: var(--fg);
+  --color-fg-dim: var(--fg-dim);
+  --color-fg-faint: var(--fg-faint);
+  --color-accent: var(--accent);
+  --color-accent-dim: var(--accent-dim);
+  --color-accent-contrast: var(--accent-contrast);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-grid-line: var(--grid-line);
 }
 
 /* ==========================================================================
@@ -52,6 +124,7 @@
     background-color: var(--color-bg);
     letter-spacing: normal;
     position: relative;
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
 
   /* Fixed technical grid overlay — pointer-events-none, no scroll repaint cost */
@@ -90,10 +163,10 @@
   }
 
   h2 {
-    font-size: 2.75rem;
+    font-size: 3.75rem;
     font-weight: 700;
-    line-height: 1;
-    letter-spacing: -1px;
+    line-height: 0.98;
+    letter-spacing: -1.8px;
   }
 
   h3 {
@@ -122,7 +195,7 @@
 
   ::selection {
     background-color: var(--color-accent);
-    color: var(--color-bg);
+    color: var(--color-accent-contrast);
   }
 
   ::-webkit-scrollbar {
@@ -184,6 +257,10 @@
     border-top: 1px solid var(--color-border);
   }
 
+  .border-l-technical {
+    border-left: 1px solid var(--color-border);
+  }
+
   /* Label style: small uppercase mono, used sparingly (max 1 per 3 sections) */
   .text-mono-label {
     font-family: var(--font-mono);
@@ -209,10 +286,21 @@
 
   .text-section-heading {
     font-family: var(--font-display);
-    font-size: 2.75rem;
+    font-size: 3.75rem;
     font-weight: 700;
-    line-height: 1;
-    letter-spacing: -1px;
+    line-height: 0.98;
+    letter-spacing: -1.8px;
+    color: var(--color-fg);
+  }
+
+  /* Oversized variant — anchors the About / Experience chapters */
+  .text-section-heading-xl {
+    font-family: var(--font-display);
+    font-size: 5rem;
+    font-weight: 700;
+    line-height: 0.92;
+    letter-spacing: -2.5px;
+    text-transform: uppercase;
     color: var(--color-fg);
   }
 
@@ -274,6 +362,17 @@
       font-size: 3.25rem;
       letter-spacing: -1.25px;
     }
+
+    h2,
+    .text-section-heading {
+      font-size: 3rem;
+      letter-spacing: -1.4px;
+    }
+
+    .text-section-heading-xl {
+      font-size: 3.75rem;
+      letter-spacing: -1.8px;
+    }
   }
 
   @media (max-width: 768px) {
@@ -286,8 +385,13 @@
 
     h2,
     .text-section-heading {
-      font-size: 2rem;
-      letter-spacing: -0.5px;
+      font-size: 2.25rem;
+      letter-spacing: -0.9px;
+    }
+
+    .text-section-heading-xl {
+      font-size: 2.75rem;
+      letter-spacing: -1.2px;
     }
   }
 }

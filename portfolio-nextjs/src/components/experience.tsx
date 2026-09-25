@@ -1,64 +1,22 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useReducedMotion } from "framer-motion";
-import { fadeUp, staggerContainer, EASE, STAGGER } from "@/lib/motion-variants";
-import { ScrollProgressRail } from "@/components/scroll-progress-rail";
+import { motion } from "framer-motion";
 import { SectionHeading } from "@/components/section-heading";
+import { TechChip } from "@/components/tech-chip";
 import { useLanguage } from "@/components/providers/language-provider";
+import { fadeUp } from "@/lib/motion-variants";
 import type { Translation } from "@/lib/i18n/dictionaries";
-import {
-  SiVuedotjs,
-  SiNuxtdotjs,
-  SiTypescript,
-  SiTailwindcss,
-  SiReact,
-  SiRedux,
-  SiSass,
-  SiNextdotjs,
-  SiVuetify,
-} from "react-icons/si";
-import React from "react";
-
-const techIcons: Record<string, React.ReactNode> = {
-  VueJS: <SiVuedotjs />,
-  NuxtJS: <SiNuxtdotjs />,
-  TypeScript: <SiTypescript />,
-  "Tailwind CSS": <SiTailwindcss />,
-  React: <SiReact />,
-  Redux: <SiRedux />,
-  Sass: <SiSass />,
-  NextJS: <SiNextdotjs />,
-  Vuetify: <SiVuetify />,
-  Pinia: <SiVuedotjs />,
-};
 
 const experiences = [
   {
     id: "smart-digitech",
     company: "Smart Digitech",
-    technologies: [
-      "VueJS",
-      "NuxtJS",
-      "TypeScript",
-      "Tailwind CSS",
-      "React",
-      "Redux",
-      "Sass",
-      "NextJS",
-    ],
+    technologies: ["Nuxt 3", "Vue 3", "JavaScript", "Tailwind CSS", "Git"],
   },
   {
     id: "ploggvn",
     company: "PloggVN",
-    technologies: [
-      "VueJS",
-      "NuxtJS",
-      "TypeScript",
-      "Tailwind CSS",
-      "Vuetify",
-      "Pinia",
-    ],
+    technologies: ["Vue.js", "Nuxt", "Vuetify 3", "JavaScript", "Git"],
   },
 ] as const satisfies readonly {
   id: keyof Translation["experience"]["items"];
@@ -67,112 +25,69 @@ const experiences = [
 }[];
 
 export default function Experience() {
-  const shouldReduceMotion = useReducedMotion();
-  const listRef = useRef<HTMLDivElement>(null);
   const { t } = useLanguage();
 
   return (
-    <section id="experience" className="section-padding border-b-technical">
+    <section
+      id="experience"
+      aria-labelledby="experience-title"
+      className="section"
+    >
       <div className="container-content">
-        <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-        >
-          <SectionHeading
-            index={t.experience.index}
-            label={t.experience.label}
-            title={t.experience.title}
-            subtitle={t.experience.subtitle}
-            size="xl"
-          />
+        <SectionHeading
+          id="experience-title"
+          title={t.experience.title}
+          count={experiences.length}
+          subtitle={t.experience.subtitle}
+        />
 
-          <div ref={listRef} className="relative pl-0 md:pl-8">
-            <ScrollProgressRail targetRef={listRef} />
+        <ol className="border-t border-border">
+          {experiences.map((exp) => {
+            const copy = t.experience.items[exp.id];
 
-            {experiences.map((exp, index) => {
-              const copy = t.experience.items[exp.id];
+            return (
+              <motion.li
+                key={exp.id}
+                variants={fadeUp}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.2 }}
+                className="grid grid-cols-1 gap-6 border-b border-border py-10 md:grid-cols-12 md:gap-12 md:py-14"
+              >
+                <div className="md:sticky md:top-28 md:col-span-4 md:self-start">
+                  <p className="text-sm text-fg-dim">{copy.period}</p>
+                  <h3 className="mt-2 text-2xl font-semibold tracking-[-0.02em]">
+                    {exp.company}
+                  </h3>
+                  <p className="mt-1.5 text-fg-dim">{copy.role}</p>
+                </div>
 
-              return (
-                <motion.div
-                  key={exp.id}
-                  variants={fadeUp}
-                  transition={{ delay: index * 0.15 }}
-                  className={`grid grid-cols-1 gap-6 pb-10 mb-10 md:grid-cols-4 ${
-                    index < experiences.length - 1 ? "border-b-technical" : ""
-                  }`}
-                >
-                  <div className="md:col-span-1">
-                    <p className="text-mono text-sm text-muted whitespace-nowrap">
-                      {copy.period}
-                    </p>
-                  </div>
+                <div className="md:col-span-8">
+                  <ul className="space-y-3.5">
+                    {copy.description.map((line) => (
+                      <li
+                        key={line}
+                        className="flex gap-4 leading-relaxed text-fg-dim md:text-[1.0625rem]"
+                      >
+                        <span
+                          aria-hidden
+                          className="mt-[0.7em] size-1 shrink-0 rounded-full bg-fg-faint"
+                        />
+                        <span>{line}</span>
+                      </li>
+                    ))}
+                  </ul>
 
-                  <div className="flex flex-col gap-4 md:col-span-3">
-                    <h4 className="text-2xl font-bold">
-                      {copy.role}{" "}
-                      <span className="text-muted font-normal">@</span>{" "}
-                      <span className="text-accent">{exp.company}</span>
-                    </h4>
-
-                    <motion.div
-                      className="flex flex-col gap-2"
-                      initial="hidden"
-                      whileInView="visible"
-                      viewport={{ once: true }}
-                      variants={{
-                        hidden: {},
-                        visible: {
-                          transition: { staggerChildren: STAGGER / 2 },
-                        },
-                      }}
-                    >
-                      {copy.description.map((line, lineIndex) => (
-                        <motion.p
-                          key={lineIndex}
-                          className="text-secondary"
-                          variants={{
-                            hidden: { opacity: 0, x: -8 },
-                            visible: {
-                              opacity: 1,
-                              x: 0,
-                              transition: { duration: 0.4, ease: EASE },
-                            },
-                          }}
-                        >
-                          {line}
-                        </motion.p>
-                      ))}
-                    </motion.div>
-
-                    <div className="flex flex-wrap gap-2">
-                      {exp.technologies.map((tech) => (
-                        <motion.span
-                          key={tech}
-                          className="text-mono inline-flex items-center gap-2 border-technical px-2.5 py-1 text-xs"
-                          whileHover={
-                            !shouldReduceMotion
-                              ? { borderColor: "var(--color-accent)" }
-                              : {}
-                          }
-                          transition={{ duration: 0.15 }}
-                        >
-                          {techIcons[tech] && (
-                            <span className="flex items-center text-sm">
-                              {techIcons[tech]}
-                            </span>
-                          )}
-                          {tech}
-                        </motion.span>
-                      ))}
-                    </div>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
-        </motion.div>
+                  <ul className="mt-7 flex flex-wrap gap-2">
+                    {exp.technologies.map((tech) => (
+                      <TechChip key={tech} name={tech} />
+                    ))}
+                  </ul>
+                </div>
+              </motion.li>
+            );
+          })}
+        </ol>
       </div>
     </section>
   );

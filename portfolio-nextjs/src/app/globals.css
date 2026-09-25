@@ -1,114 +1,119 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   DESIGN SYSTEM — Industrial / Brutalist
-   Dual theme (dark default / light), hazard-orange single accent,
-   mono + grotesk type, sharp corners (radius 0), hairline technical grid.
+   DESIGN SYSTEM: soft minimalism, editorial / document style
+   Warm monochrome canvas, hairline borders, near-flat surfaces with a barely
+   there shadow, soft charcoal text and CTA, washed-out pastels reserved for
+   tags and status. No gradients beyond the faint hero light. Headings are
+   semibold and moderately sized so the page reads calm, not loud.
+   Light is the default; dark mirrors it in warm charcoal.
 
-   Raw tokens live on :root (dark) and html.light (light) so every color can
-   be swapped at runtime. `@theme inline` maps them into Tailwind utilities —
-   `inline` is required so utilities resolve through var() instead of baking
-   a literal value at build time.
+   Raw tokens live on :root (light) and html.dark (dark). `@theme inline`
+   maps them into Tailwind utilities so they resolve through var() at runtime.
+
+   Shape rule: cards 16px, buttons / controls / icon tiles 10px, media and
+   small tiles inside cards 10px, tags full pill. Nothing else.
+
+   Z-index scale: nav 40, skip link 50, toasts (sonner) above.
    ========================================================================== */
 
 :root {
-  color-scheme: dark;
-
-  --bg: #0a0a0a;
-  --bg-raised: #121212;
-  --media-bg: #000000;
-  --nav-bg: rgba(10, 10, 10, 0.92);
-
-  --fg: #f2f0ec;
-  --fg-dim: #8f8c86;
-  --fg-faint: #55534f;
-
-  --accent: #ff5a1f;
-  --accent-dim: rgba(255, 90, 31, 0.14);
-  --accent-contrast: #0a0a0a;
-
-  --border: rgba(242, 240, 236, 0.14);
-  --border-strong: rgba(242, 240, 236, 0.28);
-  --grid-line: rgba(242, 240, 236, 0.05);
-}
-
-html.light {
   color-scheme: light;
 
-  --bg: #f4f2ee;
-  --bg-raised: #ffffff;
-  --media-bg: #e9e6e0;
-  --nav-bg: rgba(244, 242, 238, 0.92);
+  --bg: #fbfbfa;
+  --bg-subtle: #f7f6f3;
+  --surface: #ffffff;
+  --nav-bg: rgba(251, 251, 250, 0.8);
 
-  /* Tuned so body (8.3:1), secondary (4.8:1) and accent (4.7:1) text all
-     clear WCAG AA against --bg while keeping the hierarchy of the dark theme. */
-  --fg: #14120f;
-  --fg-dim: #4a4741;
-  --fg-faint: #6f6b64;
+  /* fg 14:1, fg-dim 5.2:1 against --bg. fg-faint is decorative only. */
+  --fg: #2a2926;
+  --fg-dim: #6b6a65;
+  --fg-faint: #a8a7a2;
 
-  --accent: #c33d0a;
-  --accent-dim: rgba(195, 61, 10, 0.12);
-  --accent-contrast: #fffaf6;
+  --border: #ecebe7;
+  --border-strong: #dcdbd6;
 
-  --border: rgba(20, 18, 15, 0.16);
-  --border-strong: rgba(20, 18, 15, 0.32);
-  --grid-line: rgba(20, 18, 15, 0.055);
+  --cta-bg: #2a2926;
+  --cta-fg: #fbfbfa;
+  --cta-hover: #3d3c38;
+
+  --tag-neutral-bg: #f1f1ef;
+  --tag-neutral-fg: #55544f;
+  --tag-blue-bg: #e1f3fe;
+  --tag-blue-fg: #1f6c9f;
+  --tag-green-bg: #edf3ec;
+  --tag-green-fg: #346538;
+  --tag-yellow-bg: #fbf3db;
+  --tag-yellow-fg: #956400;
+
+  --shadow-soft: 0 1px 2px rgba(42, 41, 38, 0.04);
+  --shadow-lift: 0 1px 2px rgba(42, 41, 38, 0.04), 0 12px 32px -18px rgba(42, 41, 38, 0.16);
+  --window-dot: #e5e4e0;
+}
+
+html.dark {
+  color-scheme: dark;
+
+  --bg: #191919;
+  --bg-subtle: #1f1f1f;
+  --surface: #202020;
+  --nav-bg: rgba(25, 25, 25, 0.8);
+
+  /* fg 13.9:1, fg-dim 6.2:1 against --bg */
+  --fg: #e6e5e2;
+  --fg-dim: #9b9a97;
+  --fg-faint: #5f5e5b;
+
+  --border: #2c2c2b;
+  --border-strong: #3b3b39;
+
+  --cta-bg: #e6e5e2;
+  --cta-fg: #191919;
+  --cta-hover: #cfceca;
+
+  --tag-neutral-bg: #2a2a29;
+  --tag-neutral-fg: #bdbcb8;
+  --tag-blue-bg: #1c3040;
+  --tag-blue-fg: #8dc7ee;
+  --tag-green-bg: #1f3120;
+  --tag-green-fg: #9bcb98;
+  --tag-yellow-bg: #362c19;
+  --tag-yellow-fg: #e3b65c;
+
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-lift: 0 1px 2px rgba(0, 0, 0, 0.2), 0 12px 32px -18px rgba(0, 0, 0, 0.6);
+  --window-dot: #3a3a38;
 }
 
 @theme inline {
-  /* ── Color Palette ── */
   --color-bg: var(--bg);
-  --color-bg-raised: var(--bg-raised);
-  --color-media-bg: var(--media-bg);
+  --color-bg-subtle: var(--bg-subtle);
+  --color-surface: var(--surface);
   --color-nav-bg: var(--nav-bg);
 
   --color-fg: var(--fg);
   --color-fg-dim: var(--fg-dim);
   --color-fg-faint: var(--fg-faint);
 
-  --color-accent: var(--accent);
-  --color-accent-dim: var(--accent-dim);
-  --color-accent-contrast: var(--accent-contrast);
-
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
-  --color-grid-line: var(--grid-line);
 
-  /* ── Font ── */
-  --font-display: var(--font-space-grotesk), "Arial Narrow", sans-serif;
-  --font-mono: var(--font-jetbrains-mono), "Courier New", monospace;
-}
+  --color-cta: var(--cta-bg);
+  --color-cta-fg: var(--cta-fg);
 
-/* Explicit aliases so inline styles using var(--color-*) keep resolving
-   even where Tailwind does not emit the theme variable itself. */
-:root,
-html.light {
-  --color-bg: var(--bg);
-  --color-bg-raised: var(--bg-raised);
-  --color-media-bg: var(--media-bg);
-  --color-nav-bg: var(--nav-bg);
-  --color-fg: var(--fg);
-  --color-fg-dim: var(--fg-dim);
-  --color-fg-faint: var(--fg-faint);
-  --color-accent: var(--accent);
-  --color-accent-dim: var(--accent-dim);
-  --color-accent-contrast: var(--accent-contrast);
-  --color-border: var(--border);
-  --color-border-strong: var(--border-strong);
-  --color-grid-line: var(--grid-line);
+  --font-sans: var(--font-mona-sans), "Helvetica Neue", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "SF Mono", ui-monospace, monospace;
+
+  --radius-card: 16px;
+  --radius-media: 10px;
+  --radius-button: 10px;
 }
 
 /* ==========================================================================
-   BASE STYLES
+   BASE
    ========================================================================== */
 
 @layer base {
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-
   html {
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
@@ -116,282 +121,220 @@ html.light {
   }
 
   body {
-    font-family: var(--font-display);
+    min-height: 100dvh;
+    font-family: var(--font-sans);
     font-size: 16px;
-    font-weight: 400;
-    line-height: 1.5;
-    color: var(--color-fg);
-    background-color: var(--color-bg);
-    letter-spacing: normal;
-    position: relative;
+    line-height: 1.65;
+    color: var(--fg);
+    background-color: var(--bg);
     transition: background-color 0.3s ease, color 0.3s ease;
   }
 
-  /* Fixed technical grid overlay — pointer-events-none, no scroll repaint cost */
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    background-image:
-      linear-gradient(var(--color-grid-line) 1px, transparent 1px),
-      linear-gradient(90deg, var(--color-grid-line) 1px, transparent 1px);
-    background-size: 64px 64px;
-  }
-
-  #__next,
-  body > div:first-of-type,
-  main {
-    position: relative;
-    z-index: 1;
-  }
-
-  h1,
-  h2,
-  h3,
-  h4 {
-    font-family: var(--font-display);
-    color: var(--color-fg);
-  }
-
-  h1 {
-    font-size: 4rem;
-    font-weight: 700;
-    line-height: 0.95;
-    letter-spacing: -1.5px;
-  }
-
-  h2 {
-    font-size: 3.75rem;
-    font-weight: 700;
-    line-height: 0.98;
-    letter-spacing: -1.8px;
-  }
-
-  h3 {
-    font-size: 1.5rem;
-    font-weight: 700;
-    line-height: 1.2;
-  }
-
-  h4 {
-    font-size: 1.25rem;
-    font-weight: 700;
-    line-height: 1.25;
+  /* Sections sit below the fixed 64px nav when reached through anchors */
+  section[id] {
+    scroll-margin-top: 4rem;
   }
 
   p {
-    font-size: 1rem;
-    line-height: 1.6;
-    color: var(--color-fg);
-  }
-
-  a {
-    color: var(--color-fg);
-    text-decoration: none;
-    transition: color 0.2s ease;
+    text-wrap: pretty;
   }
 
   ::selection {
-    background-color: var(--color-accent);
-    color: var(--color-accent-contrast);
-  }
-
-  ::-webkit-scrollbar {
-    width: 10px;
-  }
-
-  ::-webkit-scrollbar-track {
-    background: var(--color-bg);
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: var(--color-fg-faint);
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background: var(--color-accent);
+    background-color: var(--tag-yellow-bg);
+    color: var(--fg);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 2px;
+    outline: 2px solid var(--fg);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 }
 
 /* ==========================================================================
-   UTILITY CLASSES
+   COMPONENTS
    ========================================================================== */
 
-@layer utilities {
+@layer components {
   .container-content {
-    max-width: 1240px;
-    margin-left: auto;
-    margin-right: auto;
-    padding-left: 1.5rem;
-    padding-right: 1.5rem;
+    width: 100%;
+    max-width: 1120px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
   }
 
-  .section-padding {
-    padding-top: 96px;
-    padding-bottom: 96px;
-  }
-
-  @media (max-width: 768px) {
-    .section-padding {
-      padding-top: 56px;
-      padding-bottom: 56px;
+  @media (min-width: 768px) {
+    .container-content {
+      padding-inline: 2rem;
     }
   }
 
-  .border-technical {
-    border: 1px solid var(--color-border);
+  /* Macro whitespace between sections */
+  .section {
+    padding-block: 5.5rem;
   }
 
-  .border-b-technical {
-    border-bottom: 1px solid var(--color-border);
+  @media (min-width: 768px) {
+    .section {
+      padding-block: 7.5rem;
+    }
   }
 
-  .border-t-technical {
-    border-top: 1px solid var(--color-border);
+  /* Section headline: clear but calm, semibold with gentle tracking */
+  .heading-section {
+    font-size: clamp(2rem, 4.2vw, 3rem);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
   }
 
-  .border-l-technical {
-    border-left: 1px solid var(--color-border);
-  }
-
-  /* Label style: small uppercase mono, used sparingly (max 1 per 3 sections) */
-  .text-mono-label {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
+  /* ── Buttons ── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 2.75rem;
+    padding-inline: 1.25rem;
+    border-radius: var(--radius-button);
+    border: 1px solid transparent;
+    font-size: 0.9375rem;
     font-weight: 500;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--color-fg-dim);
+    white-space: nowrap;
+    box-shadow: var(--shadow-soft);
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      transform 0.15s ease;
   }
 
-  .text-mono {
-    font-family: var(--font-mono);
+  .btn:active {
+    transform: scale(0.98);
   }
 
-  .text-display-hero {
-    font-family: var(--font-display);
-    font-size: 4.5rem;
-    font-weight: 700;
-    line-height: 0.95;
-    letter-spacing: -2px;
-    color: var(--color-fg);
+  .btn-primary {
+    background-color: var(--cta-bg);
+    color: var(--cta-fg);
   }
 
-  .text-section-heading {
-    font-family: var(--font-display);
-    font-size: 3.75rem;
-    font-weight: 700;
-    line-height: 0.98;
-    letter-spacing: -1.8px;
-    color: var(--color-fg);
+  .btn-primary:hover {
+    background-color: var(--cta-hover);
   }
 
-  /* Oversized variant — anchors the About / Experience chapters */
-  .text-section-heading-xl {
-    font-family: var(--font-display);
-    font-size: 5rem;
-    font-weight: 700;
-    line-height: 0.92;
-    letter-spacing: -2.5px;
-    text-transform: uppercase;
-    color: var(--color-fg);
+  .btn-secondary {
+    background-color: var(--surface);
+    border-color: var(--border);
+    color: var(--fg);
   }
 
-  .text-body-large {
-    font-size: 1.25rem;
-    font-weight: 400;
-    line-height: 1.5;
-    color: var(--color-fg);
+  .btn-secondary:hover {
+    background-color: var(--bg-subtle);
+    border-color: var(--border-strong);
   }
 
-  .text-secondary {
-    color: var(--color-fg-dim);
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--radius-button);
+    border: 1px solid var(--border);
+    background-color: var(--surface);
+    color: var(--fg-dim);
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
   }
 
-  .text-muted {
-    color: var(--color-fg-faint);
+  .icon-btn:hover {
+    background-color: var(--bg-subtle);
+    color: var(--fg);
   }
 
-  .text-accent {
-    color: var(--color-accent);
+  .icon-btn:active {
+    transform: scale(0.96);
   }
 
-  .bg-raised {
-    background-color: var(--color-bg-raised);
+  /* ── Tags: pill, small sentence case, washed-out pastel ── */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.3125rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.125rem;
+    background-color: var(--tag-neutral-bg);
+    color: var(--tag-neutral-fg);
   }
 
-  /* Corner crosshair marks — technical frame, used on hero asset / featured cards only */
-  .tech-frame {
-    position: relative;
+  .tag-blue {
+    background-color: var(--tag-blue-bg);
+    color: var(--tag-blue-fg);
   }
 
-  .tech-frame::before,
-  .tech-frame::after {
-    content: "";
-    position: absolute;
-    width: 16px;
-    height: 16px;
-    border: 1px solid var(--color-accent);
-    pointer-events: none;
+  .tag-green {
+    background-color: var(--tag-green-bg);
+    color: var(--tag-green-fg);
   }
 
-  .tech-frame::before {
-    top: -1px;
-    left: -1px;
-    border-right: none;
-    border-bottom: none;
+  .tag-yellow {
+    background-color: var(--tag-yellow-bg);
+    color: var(--tag-yellow-fg);
   }
 
-  .tech-frame::after {
-    bottom: -1px;
-    right: -1px;
-    border-left: none;
-    border-top: none;
+  /* ── Soft card: hairline border, barely-there shadow, gentle lift on hover ── */
+  .card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    background-color: var(--surface);
+    box-shadow: var(--shadow-soft);
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
   }
 
-  @media (max-width: 1080px) {
-    h1,
-    .text-display-hero {
-      font-size: 3.25rem;
-      letter-spacing: -1.25px;
-    }
-
-    h2,
-    .text-section-heading {
-      font-size: 3rem;
-      letter-spacing: -1.4px;
-    }
-
-    .text-section-heading-xl {
-      font-size: 3.75rem;
-      letter-spacing: -1.8px;
-    }
+  .card-hover:hover {
+    box-shadow: var(--shadow-lift);
+    border-color: var(--border-strong);
   }
 
-  @media (max-width: 768px) {
-    h1,
-    .text-display-hero {
-      font-size: 2.5rem;
-      letter-spacing: -1px;
-      line-height: 1.05;
-    }
+  /* ── Underline that fades in on hover ── */
+  .link-underline {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    text-decoration-color: var(--border-strong);
+    transition: text-decoration-color 0.2s ease, color 0.2s ease;
+  }
 
-    h2,
-    .text-section-heading {
-      font-size: 2.25rem;
-      letter-spacing: -0.9px;
-    }
+  .link-underline:hover {
+    text-decoration-color: currentColor;
+  }
 
-    .text-section-heading-xl {
-      font-size: 2.75rem;
-      letter-spacing: -1.2px;
-    }
+  /* Photos are toned down to sit inside the monochrome palette */
+  .photo-muted {
+    filter: saturate(0.8) sepia(0.06);
+    transition: filter 0.4s ease;
+  }
+
+  .window-dot {
+    width: 0.5625rem;
+    height: 0.5625rem;
+    border-radius: 9999px;
+    background-color: var(--window-dot);
+  }
+
+  /* Soft warm light spot behind the hero, barely perceptible */
+  .hero-light {
+    background: radial-gradient(closest-side, rgba(214, 170, 110, 0.12), transparent);
+  }
+
+  html.dark .hero-light {
+    background: radial-gradient(closest-side, rgba(214, 170, 110, 0.05), transparent);
   }
 }

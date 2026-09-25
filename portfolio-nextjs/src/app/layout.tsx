@@ -1,15 +1,18 @@
 import type React from "react";
 import type { Metadata } from "next";
-import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import { Mona_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import { Toaster } from "sonner";
+import { Toaster } from "@/components/ui/sonner";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { LanguageProvider } from "@/components/providers/language-provider";
 
-const spaceGrotesk = Space_Grotesk({
+// Variable font with both weight and width axes: the hero name and the
+// section headlines animate / stretch along them.
+const monaSans = Mona_Sans({
   subsets: ["latin", "vietnamese"],
+  axes: ["wdth"],
   display: "swap",
-  variable: "--font-space-grotesk",
+  variable: "--font-mona-sans",
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -19,9 +22,10 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Bui Trung Hieu — Frontend Developer",
+  metadataBase: new URL("https://portfolio-pied-beta-32.vercel.app"),
+  title: "Bui Trung Hieu | Frontend Developer",
   description:
-    "Frontend Developer specializing in React, Next.js, Vue.js, and modern web technologies. Building production-grade interfaces with clean code and exceptional user experience.",
+    "Frontend Developer building responsive, SEO-friendly web apps with Vue 3, Nuxt 3, React and Next.js. Projects, experience and skills.",
   keywords: [
     "Frontend Developer",
     "React",
@@ -32,7 +36,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Bui Trung Hieu" }],
   openGraph: {
-    title: "Bui Trung Hieu — Frontend Developer",
+    title: "Bui Trung Hieu | Frontend Developer",
     description:
       "Frontend Developer specializing in React, Next.js, Vue.js, and modern web technologies.",
     type: "website",
@@ -47,14 +51,14 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
+      className={`${monaSans.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <body>
         <ThemeProvider>
           <LanguageProvider>
             {children}
-            <Toaster position="top-right" />
+            <Toaster position="bottom-center" />
           </LanguageProvider>
         </ThemeProvider>
       </body>

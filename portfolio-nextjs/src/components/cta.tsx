@@ -1,117 +1,138 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { fadeUp, staggerContainer, STAGGER } from "@/lib/motion-variants";
+import { motion } from "framer-motion";
+import {
+  ArrowUpRightIcon,
+  CheckIcon,
+  CopyIcon,
+} from "@phosphor-icons/react";
+import { SectionHeading } from "@/components/section-heading";
 import { useLanguage } from "@/components/providers/language-provider";
-
-const EMAIL = "buitrunghieu.dev@gmail.com";
-const PHONE = "+84 971 450 800";
+import { fadeUp, staggerContainer } from "@/lib/motion-variants";
+import {
+  EMAIL,
+  GITHUB_HANDLE,
+  GITHUB_URL,
+  LINKEDIN_HANDLE,
+  LINKEDIN_URL,
+  PHONE,
+  PHONE_HREF,
+  copyEmail,
+} from "@/lib/site";
 
 export default function Contact() {
   const { t } = useLanguage();
+  const [copied, setCopied] = useState(false);
 
-  const contactInfo = [
-    { label: t.contact.email, value: EMAIL, href: `mailto:${EMAIL}` },
-    { label: t.contact.phone, value: PHONE, href: "tel:+84971450800" },
-    { label: t.contact.location, value: t.contact.locationValue, href: null },
-  ];
+  useEffect(() => {
+    if (!copied) return;
+    const timer = window.setTimeout(() => setCopied(false), 2200);
+    return () => window.clearTimeout(timer);
+  }, [copied]);
+
+  async function handleCopy() {
+    const ok = await copyEmail({
+      success: t.contact.copySuccess,
+      failure: t.contact.copyFailed,
+    });
+    if (ok) setCopied(true);
+  }
 
   return (
-    <section id="contact" className="section-padding border-b-technical">
+    <section id="contact" aria-labelledby="contact-title" className="section">
       <div className="container-content">
+        <SectionHeading
+          id="contact-title"
+          title={t.contact.title}
+          subtitle={
+            <>
+              <span className="font-medium text-fg">{t.contact.headline}</span>{" "}
+              {t.contact.description}
+            </>
+          }
+        />
+
         <motion.div
+          className="card p-6 md:p-10"
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          className="grid grid-cols-1 gap-12 md:grid-cols-2"
+          viewport={{ once: true, amount: 0.3 }}
         >
-          <div>
-            <motion.h2
-              key={t.contact.headline}
-              variants={{
-                hidden: {},
-                visible: { transition: { staggerChildren: STAGGER / 4 } },
-              }}
-              className="text-section-heading mb-4 flex flex-wrap"
-              aria-label={t.contact.headline}
-            >
-              {Array.from(t.contact.headline).map((char, index) => (
-                <motion.span
-                  key={index}
-                  aria-hidden
-                  variants={{
-                    hidden: { opacity: 0, y: 12 },
-                    visible: { opacity: 1, y: 0, transition: { duration: 0.3 } },
-                  }}
-                >
-                  {char === " " ? " " : char}
-                </motion.span>
-              ))}
-            </motion.h2>
-
-            <motion.p
-              variants={fadeUp}
-              className="text-secondary text-body-large max-w-[42ch]"
-            >
-              {t.contact.description}
-            </motion.p>
-
-            <motion.div variants={fadeUp} className="mt-8 flex flex-wrap gap-3">
-              <Link
-                href={`mailto:${EMAIL}`}
-                className="inline-flex items-center gap-2 border-technical px-6 py-3 text-sm font-semibold no-underline transition-colors"
-                style={{
-                  backgroundColor: "var(--color-accent)",
-                  borderColor: "var(--color-accent)",
-                  color: "var(--color-accent-contrast)",
-                }}
-              >
-                {t.contact.getInTouch}
-                <ArrowUpRight className="h-4 w-4" />
-              </Link>
-              <Link
-                href="https://github.com/thiu123"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 border-technical px-6 py-3 text-sm font-semibold no-underline transition-colors hover:border-[var(--color-accent)] hover:text-accent"
-              >
-                {t.contact.viewGithub}
-              </Link>
-            </motion.div>
-          </div>
-
-          {/* Contact block — terminal style, one bordered panel, no repeated cards */}
           <motion.div
             variants={fadeUp}
-            className="border-technical bg-raised p-6"
+            className="flex flex-col items-start gap-6"
           >
-            <p className="text-mono-label mb-4">{t.contact.infoTitle}</p>
-            <div className="flex flex-col gap-4">
-              {contactInfo.map((info) => (
-                <div
-                  key={info.label}
-                  className="flex flex-col gap-1 border-b-technical pb-4 last:border-b-0 last:pb-0"
-                >
-                  <span className="text-mono text-xs text-muted uppercase">
-                    {info.label}
-                  </span>
-                  {info.href ? (
-                    <Link
-                      href={info.href}
-                      className="text-mono text-sm no-underline transition-colors hover:text-accent"
-                    >
-                      {info.value}
-                    </Link>
-                  ) : (
-                    <span className="text-mono text-sm">{info.value}</span>
-                  )}
-                </div>
-              ))}
-            </div>
+            <a
+              href={`mailto:${EMAIL}`}
+              className="link-underline text-[clamp(1.25rem,3.6vw,2.25rem)] font-semibold leading-tight tracking-[-0.02em] [overflow-wrap:anywhere]"
+            >
+              {EMAIL}
+            </a>
+
+            <button
+              type="button"
+              onClick={handleCopy}
+              className="btn btn-primary"
+            >
+              {copied ? (
+                <CheckIcon aria-hidden className="size-4" />
+              ) : (
+                <CopyIcon aria-hidden className="size-4" />
+              )}
+              <span aria-live="polite">
+                {copied ? t.contact.copied : t.contact.copyEmail}
+              </span>
+            </button>
           </motion.div>
+
+          <motion.dl
+            variants={fadeUp}
+            className="mt-10 grid grid-cols-1 gap-6 border-t border-border pt-8 sm:grid-cols-2 lg:grid-cols-4"
+          >
+            <div>
+              <dt className="text-sm text-fg-dim">{t.contact.phone}</dt>
+              <dd className="mt-1.5 font-medium">
+                <a href={PHONE_HREF} className="link-underline">
+                  {PHONE}
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt className="text-sm text-fg-dim">{t.contact.location}</dt>
+              <dd className="mt-1.5 font-medium">{t.contact.locationValue}</dd>
+            </div>
+            <div>
+              <dt className="text-sm text-fg-dim">{t.contact.github}</dt>
+              <dd className="mt-1.5 font-medium">
+                <Link
+                  href={GITHUB_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="link-underline inline-flex items-center gap-1"
+                >
+                  {GITHUB_HANDLE}
+                  <ArrowUpRightIcon aria-hidden className="size-3.5" />
+                </Link>
+              </dd>
+            </div>
+            <div>
+              <dt className="text-sm text-fg-dim">{t.contact.linkedin}</dt>
+              <dd className="mt-1.5 font-medium">
+                <Link
+                  href={LINKEDIN_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="link-underline inline-flex items-center gap-1 break-all"
+                >
+                  {LINKEDIN_HANDLE.replace("linkedin.com/in/", "in/")}
+                  <ArrowUpRightIcon aria-hidden className="size-3.5 shrink-0" />
+                </Link>
+              </dd>
+            </div>
+          </motion.dl>
         </motion.div>
       </div>
     </section>

@@ -1,65 +1,92 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
-import { fadeUp, staggerContainer } from "@/lib/motion-variants";
-import { CountUp } from "@/components/count-up";
 import { SectionHeading } from "@/components/section-heading";
 import { useLanguage } from "@/components/providers/language-provider";
+import { fadeUp, staggerContainer } from "@/lib/motion-variants";
 
 const metrics = [
-  { value: "2+", key: "projects" },
-  { value: "1", key: "experience" },
-  { value: "100%", key: "focus" },
+  { value: "1+", key: "experience" },
+  { value: "2", key: "companies" },
+  { value: "2", key: "projects" },
 ] as const;
 
 export default function About() {
   const { t } = useLanguage();
 
   return (
-    <section id="about" className="section-padding border-b-technical">
+    <section id="about" aria-labelledby="about-title" className="section">
       <div className="container-content">
-        <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-        >
-          <SectionHeading
-            index={t.about.index}
-            label={t.about.label}
-            title={t.about.title}
-            subtitle={t.about.subtitle}
-            size="xl"
-          />
+        <SectionHeading
+          id="about-title"
+          title={t.about.title}
+          subtitle={t.about.subtitle}
+        />
 
-          <motion.div variants={fadeUp} className="max-w-[62ch] mb-16">
-            <p className="text-body-large mb-4">{t.about.paragraphLead}</p>
-            <p className="text-secondary mb-3">{t.about.paragraphOne}</p>
-            <p className="text-secondary">{t.about.paragraphTwo}</p>
-          </motion.div>
-
-          {/* Metric strip — no cards, vertical hairline dividers only */}
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-12">
           <motion.div
+            className="card relative aspect-[4/5] overflow-hidden sm:aspect-[16/11] lg:col-span-5 lg:aspect-[4/5]"
             variants={fadeUp}
-            className="grid grid-cols-1 sm:grid-cols-3"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
           >
-            {metrics.map((metric, index) => (
-              <div
-                key={metric.key}
-                className={`py-2 sm:py-0 sm:pl-8 ${
-                  index > 0 ? "sm:border-l-technical" : ""
-                }`}
-              >
-                <div className="text-display-hero" style={{ fontSize: "3rem" }}>
-                  <CountUp value={metric.value} />
-                </div>
-                <p className="text-mono-label mt-2">
-                  {t.about.metrics[metric.key]}
-                </p>
-              </div>
-            ))}
+            <Image
+              src="/avatar.jpg"
+              alt={t.about.photoAlt}
+              fill
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              className="photo-muted object-cover object-[30%_70%]"
+            />
           </motion.div>
-        </motion.div>
+
+          <motion.div
+            className="flex flex-col lg:col-span-7"
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.25 }}
+          >
+            <motion.p
+              variants={fadeUp}
+              className="text-xl font-medium leading-[1.45] tracking-[-0.01em] md:text-2xl"
+            >
+              {t.about.paragraphLead}
+            </motion.p>
+
+            <motion.div
+              variants={fadeUp}
+              className="mt-6 max-w-[62ch] space-y-4 text-base leading-relaxed text-fg-dim md:text-[1.0625rem]"
+            >
+              <p>{t.about.paragraphOne}</p>
+              <p>{t.about.paragraphTwo}</p>
+            </motion.div>
+
+            <motion.dl
+              variants={fadeUp}
+              className="mt-12 grid grid-cols-3 border-t border-border pt-8 lg:mt-auto"
+            >
+              {metrics.map((metric, index) => (
+                <div
+                  key={metric.key}
+                  // justify-end on a reversed column pins the numbers to the
+                  // top so they align even when a label wraps to two lines
+                  className={`flex flex-col-reverse justify-end gap-2 ${
+                    index > 0 ? "border-l border-border pl-5 md:pl-8" : ""
+                  }`}
+                >
+                  <dt className="text-sm leading-snug text-fg-dim">
+                    {t.about.metrics[metric.key]}
+                  </dt>
+                  <dd className="text-3xl font-semibold tracking-[-0.02em] md:text-4xl">
+                    {metric.value}
+                  </dd>
+                </div>
+              ))}
+            </motion.dl>
+          </motion.div>
+        </div>
       </div>
     </section>
   );

@@ -1,50 +1,57 @@
 "use client";
 
 import Link from "next/link";
-import { Github, Linkedin, Twitter } from "lucide-react";
+import {
+  ArrowUpIcon,
+  EnvelopeSimpleIcon,
+  GithubLogoIcon,
+  LinkedinLogoIcon,
+} from "@phosphor-icons/react";
 import { useLanguage } from "@/components/providers/language-provider";
-
-const socialLinks = [
-  {
-    href: "https://github.com/thiu123",
-    icon: <Github className="h-[18px] w-[18px]" />,
-    label: "GitHub",
-  },
-  {
-    href: "https://linkedin.com",
-    icon: <Linkedin className="h-[18px] w-[18px]" />,
-    label: "LinkedIn",
-  },
-  {
-    href: "https://twitter.com",
-    icon: <Twitter className="h-[18px] w-[18px]" />,
-    label: "Twitter",
-  },
-];
+import { EMAIL, GITHUB_URL, LINKEDIN_URL, OWNER_NAME } from "@/lib/site";
 
 export default function Footer() {
   const { t } = useLanguage();
 
   return (
-    <footer className="border-t-technical px-6 py-6">
-      <div className="container-content flex flex-col items-center justify-between gap-4 sm:flex-row">
-        <p className="text-mono text-xs text-muted">
-          {"©"} {new Date().getFullYear()} {t.footer.rights}
-        </p>
+    <footer className="border-t border-border">
+      <div className="container-content flex flex-col gap-6 py-10 sm:flex-row sm:items-center sm:justify-between">
+        <div className="text-sm">
+          <p className="font-medium">
+            {"©"} {new Date().getFullYear()} {OWNER_NAME}
+          </p>
+          <p className="mt-1 text-fg-dim">{t.footer.builtWith}</p>
+        </div>
 
-        <div className="flex items-center gap-5">
-          {socialLinks.map((link) => (
-            <Link
-              key={link.label}
-              href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={link.label}
-              className="inline-flex text-secondary no-underline transition-colors hover:text-accent"
-            >
-              {link.icon}
-            </Link>
-          ))}
+        <div className="flex items-center gap-2">
+          <Link
+            href={GITHUB_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            className="icon-btn"
+          >
+            <GithubLogoIcon aria-hidden className="size-4" />
+          </Link>
+          <Link
+            href={LINKEDIN_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            className="icon-btn"
+          >
+            <LinkedinLogoIcon aria-hidden className="size-4" />
+          </Link>
+          <a href={`mailto:${EMAIL}`} aria-label="Email" className="icon-btn">
+            <EnvelopeSimpleIcon aria-hidden className="size-4" />
+          </a>
+          <Link
+            href="#home"
+            className="ml-2 inline-flex h-9 items-center gap-1.5 rounded-button border border-border bg-surface px-3 text-sm text-fg-dim transition-colors hover:bg-bg-subtle hover:text-fg"
+          >
+            {t.footer.backToTop}
+            <ArrowUpIcon aria-hidden className="size-3.5" />
+          </Link>
         </div>
       </div>
     </footer>

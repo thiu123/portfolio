@@ -1,5 +1,5 @@
 /**
- * Translation dictionaries — English (default) and Vietnamese.
+ * Translation dictionaries: English (default) and Vietnamese.
  *
  * Only user-facing copy lives here. Structural data (image paths, URLs,
  * technology lists, icons) stays in the components and is keyed by id.
@@ -21,121 +21,145 @@ const en = {
     projects: "Projects",
     skills: "Skills",
     experience: "Experience",
+    education: "Education",
     contact: "Contact",
-    resume: "Resume",
-    toggleMenu: "Toggle menu",
+    skip: "Skip to content",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
     toggleTheme: "Switch to light theme",
     toggleThemeDark: "Switch to dark theme",
   },
   hero: {
+    availability: "Open to new opportunities",
     location: "Ho Chi Minh City, Vietnam",
-    availability: "[ AVAILABLE FOR WORK ]",
-    headlineLine1: "Frontend developer",
-    headlineLine2: "who ships product.",
+    role: "Frontend developer who ships product.",
     description:
-      "I build production-grade web applications with React, Vue, and Next.js. Clean code, exceptional interfaces, real results.",
-    viewWork: "View Work",
-    getInTouch: "Get in Touch",
+      "I build responsive, production-ready web apps with Vue, Nuxt, React and Next.js.",
+    viewWork: "View work",
+    getInTouch: "Get in touch",
+    portraitAlt: "Portrait of Bui Trung Hieu",
   },
   about: {
-    index: "01",
-    label: "About",
     title: "About me",
     subtitle: "Frontend engineer, product-minded, detail-obsessed.",
+    photoAlt: "Bui Trung Hieu at a mountain lookout above the city at night",
     paragraphLead:
       "I'm a frontend developer who treats every interface as a product, not just a screen.",
     paragraphOne:
-      "Started building for the web in college, where interactive UI became the thing I couldn't stop tinkering with. I work across the React and Vue ecosystems, building with Next.js, Nuxt, TypeScript, and modern CSS.",
+      "I started building for the web at university, where interactive UI became the thing I couldn't stop tinkering with. At work I ship Vue 3 and Nuxt 3; on my own time I build full-stack apps with React, Next.js, TypeScript and NestJS.",
     paragraphTwo:
       "Great frontend work is invisible. Users should feel the quality without ever noticing the craft.",
     metrics: {
-      projects: "Projects completed",
-      experience: "Year of experience",
-      focus: "Frontend focused",
+      experience: "Year of professional experience",
+      companies: "Companies",
+      projects: "Projects shipped",
     },
   },
   projects: {
-    index: "02",
-    label: "Projects",
-    title: "Selected projects",
+    title: "Projects",
     subtitle: "Things I have designed, built and shipped.",
-    viewAll: "View all",
-    live: "Live",
-    source: "Source",
+    viewAll: "All projects on GitHub",
+    live: "Live demo",
+    source: "Source code",
     items: {
       "book-store": {
-        title: "Book Store Ecommerce",
+        title: "THBookStore",
         description:
-          "A full-stack ecommerce platform for browsing and purchasing books, with product listings, cart management, and a NestJS/MongoDB backend powering the storefront.",
+          "My final-year project: a full-stack store for physical books and eBooks, with an in-browser PDF.js reader for buyers, VNPay and MoMo payments, Google sign-in, Redis caching and a Gemini-powered chatbot.",
       },
-      "pokemon-game": {
-        title: "Pokemon Game",
+      "realtime-chat": {
+        title: "Realtime Chat",
         description:
-          "A card-matching memory game with Pokemon characters. Test your memory by finding matching pairs across an increasingly challenging grid.",
+          "A real-time messaging app with one-to-one chat, typing indicators, online presence and emoji support. Next.js and TypeScript on the frontend, a NestJS WebSocket gateway with JWT auth and MongoDB behind it.",
       },
     },
   },
   skills: {
-    index: "03",
-    label: "Skills",
-    title: "Skills & technologies",
-    subtitle: "The tools I use to build modern web applications",
+    title: "Skills",
+    subtitle: "The tools I use to build modern web applications.",
     categories: {
       frameworks: "Frameworks & Libraries",
       languages: "Languages & Styling",
-      tools: "Tools & UI Systems",
+      backend: "Backend & Data",
+      tools: "Tools & Practices",
     },
   },
   experience: {
-    index: "04",
-    label: "Experience",
     title: "Experience",
     subtitle: "Where I have worked and what I shipped there.",
-    present: "Present",
     items: {
       "smart-digitech": {
         period: "Jun 2025 - Present",
         role: "Frontend Developer",
         description: [
-          "Developed and maintained frontend web applications using Nuxt, VueJS, React, Redux, and Sass.",
-          "Collaborated with designers to implement responsive and user-friendly interfaces.",
-          "Optimized application performance and ensured cross-browser compatibility.",
-          "Participated in code reviews and contributed to team knowledge sharing.",
+          "Build and customize responsive website templates for the Fastboy platform, mainly for nail salon businesses.",
+          "Expand the template library to new business domains with clean, reusable components.",
+          "Develop reusable plugins (contact forms, analytics, SEO) shared across all templates.",
+          "Optimize templates for SEO, load speed and accessibility; fix UI bugs reported by clients.",
         ],
       },
       ploggvn: {
-        period: "Nov 2024 - Jul 2025",
+        period: "Nov 2024 - May 2025",
         role: "Frontend Developer",
         description: [
-          "Developed and optimized user interfaces for web applications, ensuring smooth user experiences and high performance.",
-          "Designed and implemented interfaces with a focus on UI/UX and responsive design across multiple devices.",
-          "Built features, fixed bugs, and conducted QA testing across Inservio and Synode projects.",
-          "Integrated frontend with backend APIs, collaborating with backend developers for seamless data synchronization.",
+          "Built and maintained responsive user interfaces for two web products, Inservio and Synode.",
+          "Delivered new features from product requirements and integrated the frontend with backend APIs.",
+          "Fixed bugs, improved frontend performance, and ran QA testing and UI validation to keep releases stable.",
         ],
       },
     },
   },
+  education: {
+    title: "Education",
+    subtitle: "Where I studied and what I have been certified in.",
+    degree: {
+      field: "BSc (Hons) Computing",
+      period: "Jan 2022 - Jan 2026",
+      project:
+        "Final-year project: THBookStore, an e-commerce platform for physical books and eBooks with an integrated online reader.",
+    },
+    certificationsTitle: "Certifications & languages",
+    certifications: {
+      fullstack: {
+        title: "The Complete Full-Stack Web Development Bootcamp",
+        meta: "Udemy, 62 hours · Sep 2026",
+      },
+      responsive: {
+        title: "Responsive Web Design",
+        meta: "freeCodeCamp, 300 hours · Jun 2025",
+      },
+      english: {
+        title: "English, VSTEP B2",
+        meta: "VSTEP",
+      },
+    },
+    viewCredential: "View credential",
+  },
   contact: {
+    title: "Contact",
     headline: "Let's work together.",
     description:
       "I'm currently looking for new opportunities. My inbox is always open for a question or a good project.",
-    getInTouch: "Get in Touch",
-    viewGithub: "View GitHub",
-    infoTitle: "Contact info",
-    email: "Email",
+    copyEmail: "Copy email",
+    copied: "Copied",
+    copySuccess: "Email address copied to clipboard",
+    copyFailed: "Couldn't copy automatically. Here is the address:",
     phone: "Phone",
     location: "Location",
     locationValue: "Ho Chi Minh City, Vietnam",
+    github: "GitHub",
+    linkedin: "LinkedIn",
   },
   footer: {
-    rights: "Bui Trung Hieu. Built with precision.",
+    builtWith: "Built with Next.js and Tailwind CSS",
+    backToTop: "Back to top",
   },
 };
 
 /** English is the source of truth for the dictionary shape. */
 export type Translation = typeof en;
 
-/** Vietnamese must mirror that shape exactly — TypeScript enforces it here. */
+/** Vietnamese must mirror that shape exactly. TypeScript enforces it here. */
 const vi: Translation = {
   meta: {
     label: "VI",
@@ -147,114 +171,138 @@ const vi: Translation = {
     projects: "Dự án",
     skills: "Kỹ năng",
     experience: "Kinh nghiệm",
+    education: "Học vấn",
     contact: "Liên hệ",
-    resume: "CV",
-    toggleMenu: "Mở menu",
+    skip: "Bỏ qua, đến nội dung chính",
+    openMenu: "Mở menu",
+    closeMenu: "Đóng menu",
     toggleTheme: "Chuyển sang giao diện sáng",
     toggleThemeDark: "Chuyển sang giao diện tối",
   },
   hero: {
+    availability: "Sẵn sàng cho cơ hội mới",
     location: "TP. Hồ Chí Minh, Việt Nam",
-    availability: "[ SẴN SÀNG NHẬN VIỆC ]",
-    headlineLine1: "Lập trình viên Frontend",
-    headlineLine2: "tạo ra sản phẩm thật.",
+    role: "Lập trình viên frontend tạo ra sản phẩm thật.",
     description:
-      "Tôi xây dựng các ứng dụng web chuẩn production với React, Vue và Next.js. Code sạch, giao diện chỉn chu, kết quả thực tế.",
+      "Tôi xây dựng các ứng dụng web responsive, sẵn sàng cho production với Vue, Nuxt, React và Next.js.",
     viewWork: "Xem dự án",
-    getInTouch: "Liên hệ ngay",
+    getInTouch: "Liên hệ",
+    portraitAlt: "Ảnh chân dung Bui Trung Hieu",
   },
   about: {
-    index: "01",
-    label: "Giới thiệu",
     title: "Về tôi",
     subtitle: "Lập trình viên frontend, tư duy sản phẩm, tỉ mỉ từng chi tiết.",
+    photoAlt: "Bui Trung Hieu trên đài ngắm cảnh, phía sau là thành phố về đêm",
     paragraphLead:
       "Tôi là một lập trình viên frontend, luôn xem mỗi giao diện là một sản phẩm chứ không chỉ là một màn hình.",
     paragraphOne:
-      "Tôi bắt đầu làm web từ thời đại học, khi giao diện tương tác trở thành thứ tôi mày mò mãi không chán. Tôi làm việc với cả hệ sinh thái React và Vue, xây dựng bằng Next.js, Nuxt, TypeScript và CSS hiện đại.",
+      "Tôi bắt đầu làm web từ thời đại học, khi giao diện tương tác trở thành thứ tôi mày mò mãi không chán. Ở công ty tôi làm với Vue 3 và Nuxt 3; ngoài giờ tôi xây dựng các ứng dụng full-stack bằng React, Next.js, TypeScript và NestJS.",
     paragraphTwo:
       "Frontend tốt là thứ người dùng không nhận ra. Họ chỉ cần cảm nhận được chất lượng mà không phải để ý đến kỹ thuật phía sau.",
     metrics: {
-      projects: "Dự án hoàn thành",
-      experience: "Năm kinh nghiệm",
-      focus: "Tập trung frontend",
+      experience: "Năm kinh nghiệm đi làm",
+      companies: "Công ty",
+      projects: "Dự án đã hoàn thành",
     },
   },
   projects: {
-    index: "02",
-    label: "Dự án",
-    title: "Dự án tiêu biểu",
+    title: "Dự án",
     subtitle: "Những sản phẩm tôi đã thiết kế, xây dựng và đưa vào sử dụng.",
-    viewAll: "Xem tất cả",
+    viewAll: "Tất cả dự án trên GitHub",
     live: "Xem demo",
     source: "Mã nguồn",
     items: {
       "book-store": {
-        title: "Website bán sách",
+        title: "THBookStore",
         description:
-          "Nền tảng thương mại điện tử full-stack để tìm và mua sách, gồm danh sách sản phẩm, quản lý giỏ hàng và backend NestJS/MongoDB vận hành toàn bộ cửa hàng.",
+          "Đồ án tốt nghiệp: cửa hàng sách full-stack bán cả sách giấy và eBook, có trình đọc PDF.js ngay trên trình duyệt cho người đã mua, thanh toán VNPay và MoMo, đăng nhập Google, cache Redis và chatbot dùng Gemini.",
       },
-      "pokemon-game": {
-        title: "Game Pokemon",
+      "realtime-chat": {
+        title: "Realtime Chat",
         description:
-          "Game lật thẻ ghi nhớ với các nhân vật Pokemon. Thử thách trí nhớ bằng cách tìm các cặp thẻ giống nhau trên lưới ngày càng khó.",
+          "Ứng dụng nhắn tin thời gian thực: chat 1-1, hiển thị đang gõ, trạng thái online và emoji. Frontend Next.js và TypeScript, backend NestJS với WebSocket gateway, xác thực JWT và MongoDB.",
       },
     },
   },
   skills: {
-    index: "03",
-    label: "Kỹ năng",
-    title: "Kỹ năng & công nghệ",
-    subtitle: "Những công cụ tôi dùng để xây dựng ứng dụng web hiện đại",
+    title: "Kỹ năng",
+    subtitle: "Những công cụ tôi dùng để xây dựng ứng dụng web hiện đại.",
     categories: {
       frameworks: "Framework & Thư viện",
       languages: "Ngôn ngữ & Styling",
-      tools: "Công cụ & Hệ thống UI",
+      backend: "Backend & Dữ liệu",
+      tools: "Công cụ & Thực hành",
     },
   },
   experience: {
-    index: "04",
-    label: "Kinh nghiệm",
     title: "Kinh nghiệm",
     subtitle: "Nơi tôi đã làm việc và những gì tôi đã xây dựng.",
-    present: "Hiện tại",
     items: {
       "smart-digitech": {
         period: "06/2025 - Hiện tại",
         role: "Lập trình viên Frontend",
         description: [
-          "Phát triển và bảo trì các ứng dụng web frontend bằng Nuxt, VueJS, React, Redux và Sass.",
-          "Phối hợp cùng designer để hiện thực hóa giao diện responsive, thân thiện với người dùng.",
-          "Tối ưu hiệu năng ứng dụng và đảm bảo tương thích trên nhiều trình duyệt.",
-          "Tham gia review code và đóng góp vào việc chia sẻ kiến thức trong nhóm.",
+          "Xây dựng và tùy biến các template website responsive cho nền tảng Fastboy, chủ yếu dành cho tiệm nail.",
+          "Mở rộng thư viện template sang các lĩnh vực kinh doanh khác với component gọn gàng, tái sử dụng được.",
+          "Phát triển các plugin dùng chung cho mọi template (form liên hệ, analytics, SEO).",
+          "Tối ưu template cho SEO, tốc độ tải và khả năng truy cập; sửa lỗi giao diện theo phản hồi của khách hàng.",
         ],
       },
       ploggvn: {
-        period: "11/2024 - 07/2025",
+        period: "11/2024 - 05/2025",
         role: "Lập trình viên Frontend",
         description: [
-          "Phát triển và tối ưu giao diện người dùng cho các ứng dụng web, đảm bảo trải nghiệm mượt mà và hiệu năng cao.",
-          "Thiết kế và triển khai giao diện tập trung vào UI/UX và responsive trên nhiều thiết bị.",
-          "Xây dựng tính năng, sửa lỗi và kiểm thử QA cho các dự án Inservio và Synode.",
-          "Tích hợp frontend với API backend, phối hợp cùng đội backend để đồng bộ dữ liệu trơn tru.",
+          "Xây dựng và bảo trì giao diện responsive cho hai sản phẩm web: Inservio và Synode.",
+          "Phát triển tính năng mới theo yêu cầu sản phẩm và tích hợp frontend với API backend.",
+          "Sửa lỗi, cải thiện hiệu năng frontend, kiểm thử QA và rà soát giao diện để các bản phát hành ổn định.",
         ],
       },
     },
   },
+  education: {
+    title: "Học vấn",
+    subtitle: "Nơi tôi đã học và các chứng chỉ tôi đạt được.",
+    degree: {
+      field: "BSc (Hons) Computing",
+      period: "01/2022 - 01/2026",
+      project:
+        "Đồ án tốt nghiệp: THBookStore, nền tảng thương mại điện tử bán sách giấy và eBook, tích hợp trình đọc sách trực tuyến.",
+    },
+    certificationsTitle: "Chứng chỉ & ngoại ngữ",
+    certifications: {
+      fullstack: {
+        title: "The Complete Full-Stack Web Development Bootcamp",
+        meta: "Udemy, 62 giờ · 09/2026",
+      },
+      responsive: {
+        title: "Responsive Web Design",
+        meta: "freeCodeCamp, 300 giờ · 06/2025",
+      },
+      english: {
+        title: "Tiếng Anh, VSTEP B2",
+        meta: "VSTEP",
+      },
+    },
+    viewCredential: "Xem chứng chỉ",
+  },
   contact: {
+    title: "Liên hệ",
     headline: "Cùng hợp tác nhé.",
     description:
       "Tôi đang tìm kiếm những cơ hội mới. Hộp thư của tôi luôn mở cho một câu hỏi hoặc một dự án thú vị.",
-    getInTouch: "Liên hệ ngay",
-    viewGithub: "Xem GitHub",
-    infoTitle: "Thông tin liên hệ",
-    email: "Email",
+    copyEmail: "Sao chép email",
+    copied: "Đã chép",
+    copySuccess: "Đã sao chép địa chỉ email",
+    copyFailed: "Không thể tự sao chép. Địa chỉ email của tôi:",
     phone: "Điện thoại",
     location: "Địa chỉ",
     locationValue: "TP. Hồ Chí Minh, Việt Nam",
+    github: "GitHub",
+    linkedin: "LinkedIn",
   },
   footer: {
-    rights: "Bui Trung Hieu. Xây dựng bằng sự tỉ mỉ.",
+    builtWith: "Xây dựng bằng Next.js và Tailwind CSS",
+    backToTop: "Lên đầu trang",
   },
 };
 

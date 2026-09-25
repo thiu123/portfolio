@@ -1,129 +1,138 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { fadeUp, staggerContainer } from "@/lib/motion-variants";
-import { ScrambleText } from "@/components/scramble-text";
 import { SectionHeading } from "@/components/section-heading";
+import { TechChip, type TagTone } from "@/components/tech-chip";
 import { useLanguage } from "@/components/providers/language-provider";
+import { fadeUp, staggerContainer } from "@/lib/motion-variants";
+import { TECH_ICONS } from "@/lib/tech-icons";
 import type { Translation } from "@/lib/i18n/dictionaries";
-import {
-  SiReact,
-  SiNextdotjs,
-  SiVuedotjs,
-  SiNuxtdotjs,
-  SiRedux,
-  SiTypescript,
-  SiJavascript,
-  SiHtml5,
-  SiCss3,
-  SiTailwindcss,
-  SiSass,
-  SiBootstrap,
-  SiVuetify,
-  SiFramer,
-  SiAntdesign,
-} from "react-icons/si";
-import { FaGitAlt } from "react-icons/fa";
-import { TbApi } from "react-icons/tb";
-import { MdDevices } from "react-icons/md";
-
-interface SkillItem {
-  name: string;
-  icon: React.ReactNode;
-}
 
 interface SkillCategory {
   id: keyof Translation["skills"]["categories"];
-  skills: SkillItem[];
+  skills: string[];
+  cell: string;
+  /** The tall cell lists its items vertically to use the extra height */
+  display: "tags" | "list";
+  tone: TagTone;
 }
 
+// Bento: frameworks wide on top, languages as a tall list on the right,
+// backend and tools share the second row.
 const skillCategories: SkillCategory[] = [
   {
     id: "frameworks",
-    skills: [
-      { name: "React", icon: <SiReact /> },
-      { name: "Next.js", icon: <SiNextdotjs /> },
-      { name: "Vue.js", icon: <SiVuedotjs /> },
-      { name: "Nuxt.js", icon: <SiNuxtdotjs /> },
-      { name: "Redux", icon: <SiRedux /> },
-      { name: "Pinia", icon: <SiVuedotjs /> },
-    ],
+    skills: ["React", "Next.js", "Vue.js", "Nuxt.js", "Redux", "Pinia", "Zustand"],
+    cell: "md:col-span-2 bg-surface",
+    display: "tags",
+    tone: "blue",
   },
   {
     id: "languages",
     skills: [
-      { name: "TypeScript", icon: <SiTypescript /> },
-      { name: "JavaScript", icon: <SiJavascript /> },
-      { name: "HTML5", icon: <SiHtml5 /> },
-      { name: "CSS3", icon: <SiCss3 /> },
-      { name: "Tailwind CSS", icon: <SiTailwindcss /> },
-      { name: "Sass", icon: <SiSass /> },
-      { name: "Bootstrap", icon: <SiBootstrap /> },
+      "TypeScript",
+      "JavaScript",
+      "HTML5",
+      "CSS3",
+      "Tailwind CSS",
+      "Sass",
+      "Bootstrap",
     ],
+    cell: "md:row-span-2 bg-bg-subtle",
+    display: "list",
+    tone: "neutral",
+  },
+  {
+    id: "backend",
+    skills: ["Node.js", "NestJS", "Express", "MongoDB", "Redis", "Socket.IO", "REST APIs"],
+    cell: "bg-surface",
+    display: "tags",
+    tone: "yellow",
   },
   {
     id: "tools",
     skills: [
-      { name: "Shadcn/ui", icon: <SiReact /> },
-      { name: "Ant Design", icon: <SiAntdesign /> },
-      { name: "Vuetify", icon: <SiVuetify /> },
-      { name: "Framer Motion", icon: <SiFramer /> },
-      { name: "Git", icon: <FaGitAlt /> },
-      { name: "REST APIs", icon: <TbApi /> },
-      { name: "Responsive Design", icon: <MdDevices /> },
+      "Shadcn/ui",
+      "Ant Design",
+      "Vuetify",
+      "Framer Motion",
+      "Git",
+      "Docker",
+      "SEO",
+      "Responsive Design",
     ],
+    cell: "bg-surface",
+    display: "tags",
+    tone: "green",
   },
 ];
+
+const totalSkills = skillCategories.reduce(
+  (sum, category) => sum + category.skills.length,
+  0
+);
 
 export default function Skills() {
   const { t } = useLanguage();
 
   return (
-    <section id="skills" className="section-padding border-b-technical">
+    <section id="skills" aria-labelledby="skills-title" className="section">
       <div className="container-content">
+        <SectionHeading
+          id="skills-title"
+          title={t.skills.title}
+          count={totalSkills}
+          subtitle={t.skills.subtitle}
+        />
+
         <motion.div
+          className="grid grid-cols-1 gap-4 md:grid-cols-3"
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
+          viewport={{ once: true, amount: 0.2 }}
         >
-          <SectionHeading
-            index={t.skills.index}
-            label={t.skills.label}
-            title={t.skills.title}
-            subtitle={t.skills.subtitle}
-          />
-
-          <div className="flex flex-col">
-            {skillCategories.map((category, index) => (
-              <motion.div
-                key={category.id}
-                variants={fadeUp}
-                transition={{ delay: index * 0.1 }}
-                className={`grid grid-cols-1 gap-4 py-6 md:grid-cols-4 md:gap-8 ${
-                  index > 0 ? "border-t-technical" : ""
-                }`}
-              >
-                <h4 className="text-mono-label md:col-span-1">
+          {skillCategories.map((category) => (
+            <motion.div
+              key={category.id}
+              variants={fadeUp}
+              className={`rounded-card border border-border p-6 shadow-[var(--shadow-soft)] md:p-8 ${category.cell}`}
+            >
+              <div className="flex items-baseline justify-between gap-4">
+                <h3 className="text-lg font-semibold tracking-[-0.01em]">
                   {t.skills.categories[category.id]}
-                </h4>
+                </h3>
+                <span className="text-sm text-fg-faint">
+                  {category.skills.length}
+                </span>
+              </div>
 
-                <div className="flex flex-wrap gap-2 md:col-span-3">
+              {category.display === "list" ? (
+                <ul className="mt-5 divide-y divide-border">
                   {category.skills.map((skill) => (
-                    <span
-                      key={skill.name}
-                      className="text-mono inline-flex cursor-default items-center gap-2 border-technical px-3 py-1.5 text-xs transition-colors hover:border-[var(--color-accent)] hover:text-accent"
+                    <li
+                      key={skill}
+                      className="flex items-center gap-3 py-2.5 text-[0.9375rem]"
                     >
-                      <span className="flex items-center text-sm">
-                        {skill.icon}
+                      <span
+                        aria-hidden
+                        className="flex size-7 items-center justify-center rounded-[8px] border border-border bg-surface text-sm text-fg-dim"
+                      >
+                        {TECH_ICONS[skill]}
                       </span>
-                      <ScrambleText text={skill.name} />
-                    </span>
+                      {skill}
+                    </li>
                   ))}
-                </div>
-              </motion.div>
-            ))}
-          </div>
+                </ul>
+              ) : (
+                <ul className="mt-6 flex flex-wrap gap-2">
+                  {category.skills.map((skill) => (
+                    <TechChip key={skill} name={skill} tone={category.tone} />
+                  ))}
+                </ul>
+              )}
+            </motion.div>
+          ))}
         </motion.div>
       </div>
     </section>

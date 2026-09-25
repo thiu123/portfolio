@@ -8,11 +8,11 @@ export function LanguageToggle({ className = "" }: { className?: string }) {
 
   return (
     <div
-      className={`inline-flex h-9 items-center border-technical ${className}`}
+      className={`inline-flex h-9 items-center gap-0.5 rounded-button border border-border bg-surface p-0.5 ${className}`}
       role="group"
       aria-label="Language"
     >
-      {LANGUAGES.map((code, index) => {
+      {LANGUAGES.map((code) => {
         const active = language === code;
         return (
           <button
@@ -21,14 +21,9 @@ export function LanguageToggle({ className = "" }: { className?: string }) {
             onClick={() => setLanguage(code)}
             aria-pressed={active}
             title={dictionaries[code].meta.name}
-            className={`text-mono h-full px-2.5 text-xs font-semibold transition-colors ${
-              index > 0 ? "border-l-technical" : ""
-            } ${active ? "text-accent" : "text-secondary hover:text-fg"}`}
-            style={
-              active
-                ? { backgroundColor: "var(--color-accent-dim)" }
-                : undefined
-            }
+            className={`h-full rounded-[7px] px-2 text-xs font-semibold transition-colors ${
+              active ? "bg-bg-subtle text-fg" : "text-fg-dim hover:text-fg"
+            }`}
           >
             {dictionaries[code].meta.label}
           </button>

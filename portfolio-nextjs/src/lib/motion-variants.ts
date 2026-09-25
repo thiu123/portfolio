@@ -4,23 +4,23 @@
  *
  * Performance Notes:
  * - Uses opacity and transform only (GPU-accelerated)
- * - Apple-level smooth easing: cubic-bezier(0.22, 1, 0.36, 1)
- * - Respects prefers-reduced-motion via useReducedMotion hook
+ * - Quiet easing: cubic-bezier(0.16, 1, 0.3, 1)
+ * - Reduced motion is handled globally by <MotionConfig reducedMotion="user">
  */
 
 // Global animation config
-export const EASE = [0.22, 1, 0.36, 1] as const;
+export const EASE = [0.16, 1, 0.3, 1] as const;
 export const DURATION = 0.6;
 export const STAGGER = 0.08;
 
 /**
  * Fade + Translate Up
- * Perfect for section reveals and scroll animations
+ * Gentle 12px rise used for every scroll-entry reveal
  */
 export const fadeUp = {
   hidden: {
     opacity: 0,
-    y: 24,
+    y: 12,
   },
   visible: {
     opacity: 1,

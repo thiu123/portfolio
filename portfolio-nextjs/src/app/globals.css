@@ -4,7 +4,7 @@
    DESIGN SYSTEM: soft minimalism, editorial / document style
    Warm monochrome canvas, hairline borders, near-flat surfaces with a barely
    there shadow, soft charcoal text and CTA, washed-out pastels reserved for
-   tags and status. No gradients beyond the faint hero light. Headings are
+   tags and status. No gradients. Headings are
    semibold and moderately sized so the page reads calm, not loud.
    Light is the default; dark mirrors it in warm charcoal.
 
@@ -329,12 +329,37 @@ html.dark {
     background-color: var(--window-dot);
   }
 
-  /* Soft warm light spot behind the hero, barely perceptible */
-  .hero-light {
-    background: radial-gradient(closest-side, rgba(214, 170, 110, 0.12), transparent);
+  /* ── Marquee: the only looping motion on the page. Slow, pauses on hover,
+     edges fade into the canvas. It keeps running for reduced motion (many
+     Windows machines report it just because animation effects are off),
+     only at half speed. ── */
+  .marquee {
+    display: flex;
+    overflow: hidden;
+    user-select: none;
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
   }
 
-  html.dark .hero-light {
-    background: radial-gradient(closest-side, rgba(214, 170, 110, 0.05), transparent);
+  .marquee-track {
+    display: flex;
+    flex-shrink: 0;
+    min-width: 100%;
+    animation: marquee 45s linear infinite;
+  }
+
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+      animation-duration: 90s;
+    }
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-100%);
   }
 }

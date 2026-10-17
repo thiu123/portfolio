@@ -37,7 +37,6 @@ const en = {
       "I build responsive, production-ready web apps with Vue, Nuxt, React and Next.js.",
     viewWork: "View work",
     getInTouch: "Get in touch",
-    portraitAlt: "Portrait of Bui Trung Hieu",
   },
   about: {
     title: "About me",
@@ -187,7 +186,6 @@ const vi: Translation = {
       "Tôi xây dựng các ứng dụng web responsive, sẵn sàng cho production với Vue, Nuxt, React và Next.js.",
     viewWork: "Xem dự án",
     getInTouch: "Liên hệ",
-    portraitAlt: "Ảnh chân dung Bui Trung Hieu",
   },
   about: {
     title: "Về tôi",

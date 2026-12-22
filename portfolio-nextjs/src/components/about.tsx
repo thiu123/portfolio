@@ -7,9 +7,9 @@ import { useLanguage } from "@/components/providers/language-provider";
 import { fadeUp, staggerContainer } from "@/lib/motion-variants";
 
 const metrics = [
-  { value: "1+", key: "experience" },
-  { value: "2", key: "companies" },
-  { value: "2", key: "projects" },
+  { value: "2", key: "experience" },
+  { value: "20+", key: "templates" },
+  { value: "4K", key: "clients" },
 ] as const;
 
 export default function About() {

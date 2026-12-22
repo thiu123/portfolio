@@ -11,7 +11,7 @@ const experiences = [
   {
     id: "smart-digitech",
     company: "Smart Digitech",
-    technologies: ["Nuxt 3", "Vue 3", "JavaScript", "Tailwind CSS", "Git"],
+    technologies: ["Nuxt 3", "Vue 3", "TypeScript", "Pinia", "Tailwind CSS", "Ant Design Vue", "Git"],
   },
   {
     id: "ploggvn",
@@ -63,20 +63,29 @@ export default function Experience() {
                 </div>
 
                 <div className="md:col-span-8">
-                  <ul className="space-y-3.5">
-                    {copy.description.map((line) => (
-                      <li
-                        key={line}
-                        className="flex gap-4 leading-relaxed text-fg-dim md:text-[1.0625rem]"
-                      >
-                        <span
-                          aria-hidden
-                          className="mt-[0.7em] size-1 shrink-0 rounded-full bg-fg-faint"
-                        />
-                        <span>{line}</span>
-                      </li>
+                  <div className="space-y-8">
+                    {copy.groups.map((group) => (
+                      <div key={group.title}>
+                        {group.title && (
+                          <h4 className="mb-3.5 font-semibold">{group.title}</h4>
+                        )}
+                        <ul className="space-y-3.5">
+                          {group.points.map((line) => (
+                            <li
+                              key={line}
+                              className="flex gap-4 leading-relaxed text-fg-dim md:text-[1.0625rem]"
+                            >
+                              <span
+                                aria-hidden
+                                className="mt-[0.7em] size-1 shrink-0 rounded-full bg-fg-faint"
+                              />
+                              <span>{line}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
                     ))}
-                  </ul>
+                  </div>
 
                   <ul className="mt-7 flex flex-wrap gap-2">
                     {exp.technologies.map((tech) => (

@@ -22,7 +22,7 @@ interface SkillCategory {
 const skillCategories: SkillCategory[] = [
   {
     id: "frameworks",
-    skills: ["React", "Next.js", "Vue.js", "Nuxt.js", "Redux", "Pinia", "Zustand"],
+    skills: ["React", "Next.js", "Vue.js", "Nuxt.js", "Pinia", "Zustand", "Redux", "Chart.js"],
     cell: "md:col-span-2 bg-surface",
     display: "tags",
     tone: "blue",
@@ -44,7 +44,8 @@ const skillCategories: SkillCategory[] = [
   },
   {
     id: "backend",
-    skills: ["Node.js", "NestJS", "Express", "MongoDB", "Redis", "Socket.IO", "REST APIs"],
+    skills: ["Node.js", "NestJS", "Express", "MySQL", "TypeORM", "MongoDB", "Redis",
+      "Socket.IO", "WebRTC", "REST APIs", "JWT", "OAuth 2.0"],
     cell: "bg-surface",
     display: "tags",
     tone: "yellow",
@@ -56,7 +57,10 @@ const skillCategories: SkillCategory[] = [
       "Ant Design",
       "Vuetify",
       "Framer Motion",
+      "Vite",
+      "Jest",
       "Git",
+      "GitHub",
       "Docker",
       "SEO",
       "Responsive Design",

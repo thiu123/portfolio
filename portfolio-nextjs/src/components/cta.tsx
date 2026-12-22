@@ -8,6 +8,7 @@ import {
   CheckIcon,
   CopyIcon,
 } from "@phosphor-icons/react";
+import { CvButtons } from "@/components/cv-buttons";
 import { SectionHeading } from "@/components/section-heading";
 import { useLanguage } from "@/components/providers/language-provider";
 import { fadeUp, staggerContainer } from "@/lib/motion-variants";
@@ -72,20 +73,23 @@ export default function Contact() {
               {EMAIL}
             </a>
 
-            <button
-              type="button"
-              onClick={handleCopy}
-              className="btn btn-primary"
-            >
-              {copied ? (
-                <CheckIcon aria-hidden className="size-4" />
-              ) : (
-                <CopyIcon aria-hidden className="size-4" />
-              )}
-              <span aria-live="polite">
-                {copied ? t.contact.copied : t.contact.copyEmail}
-              </span>
-            </button>
+            <div className="flex flex-wrap gap-3">
+              <button
+                type="button"
+                onClick={handleCopy}
+                className="btn btn-primary"
+              >
+                {copied ? (
+                  <CheckIcon aria-hidden className="size-4" />
+                ) : (
+                  <CopyIcon aria-hidden className="size-4" />
+                )}
+                <span aria-live="polite">
+                  {copied ? t.contact.copied : t.contact.copyEmail}
+                </span>
+              </button>
+              <CvButtons />
+            </div>
           </motion.div>
 
           <motion.dl

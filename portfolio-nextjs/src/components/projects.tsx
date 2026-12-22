@@ -24,21 +24,13 @@ const projects: readonly Project[] = [
   {
     id: "book-store",
     image: "/book_store.jpg",
-    technologies: [
-      "Nuxt 3",
-      "TypeScript",
-      "Pinia",
-      "Tailwind CSS",
-      "NestJS",
-      "MongoDB",
-      "Redis",
-    ],
+    technologies: ["Nuxt 3", "TypeScript", "Pinia", "Tailwind CSS", "NestJS", "MongoDB", "Redis", "Socket.IO", "Gemini API"],
     githubUrl: "https://github.com/thiu123/project_final",
   },
   {
     id: "realtime-chat",
     image: "/realtime_chat.jpg",
-    technologies: ["Next.js", "TypeScript", "Zustand", "NestJS", "Socket.IO", "MongoDB"],
+    technologies: ["Next.js", "TypeScript", "Zustand", "NestJS", "Socket.IO", "WebRTC", "MySQL", "TypeORM", "Docker"],
     githubUrl: "https://github.com/thiu123/realtime-chat",
   },
 ];

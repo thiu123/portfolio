@@ -1,6 +1,14 @@
 import type { ReactNode } from "react";
 import {
   SiAntdesign,
+  SiChartdotjs,
+  SiGithub,
+  SiJest,
+  SiJsonwebtokens,
+  SiMysql,
+  SiTypeorm,
+  SiVite,
+  SiWebrtc,
   SiBootstrap,
   SiDocker,
   SiExpress,
@@ -35,6 +43,15 @@ import { MdDevices } from "react-icons/md";
  */
 export const TECH_ICONS: Record<string, ReactNode> = {
   React: <SiReact />,
+  "Ant Design Vue": <SiAntdesign />,
+  "Chart.js": <SiChartdotjs />,
+  GitHub: <SiGithub />,
+  Jest: <SiJest />,
+  JWT: <SiJsonwebtokens />,
+  MySQL: <SiMysql />,
+  TypeORM: <SiTypeorm />,
+  Vite: <SiVite />,
+  WebRTC: <SiWebrtc />,
   "Next.js": <SiNextdotjs />,
   NextJS: <SiNextdotjs />,
   "Vue.js": <SiVuedotjs />,

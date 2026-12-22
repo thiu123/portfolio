@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowDownIcon, ArrowUpRightIcon } from "@phosphor-icons/react";
+import { ArrowDownIcon } from "@phosphor-icons/react";
+import { CvButtons } from "@/components/cv-buttons";
 import { Marquee } from "@/components/marquee";
 import { useLanguage } from "@/components/providers/language-provider";
 import { fadeUp, staggerContainer, EASE } from "@/lib/motion-variants";
@@ -48,21 +49,18 @@ export default function Hero() {
 
           <motion.div
             variants={fadeUp}
-            className="mt-10 grid grid-cols-1 gap-8 md:mt-14 md:grid-cols-12 md:items-end"
+            className="mt-10 grid grid-cols-1 gap-8 md:mt-14 lg:grid-cols-12 lg:items-end"
           >
-            <p className="max-w-[44ch] text-lg leading-relaxed text-fg-dim md:col-span-7 md:text-xl">
+            <p className="max-w-[44ch] text-lg leading-relaxed text-fg-dim md:text-xl lg:col-span-6">
               <span className="font-medium text-fg">{t.hero.role}</span>{" "}
               {t.hero.description}
             </p>
-            <div className="flex flex-wrap gap-3 md:col-span-5 md:justify-end">
+            <div className="flex flex-wrap gap-3 lg:col-span-6 lg:justify-end">
               <Link href="#projects" className="btn btn-primary">
                 {t.hero.viewWork}
                 <ArrowDownIcon aria-hidden className="size-4" />
               </Link>
-              <Link href="#contact" className="btn btn-secondary">
-                {t.hero.getInTouch}
-                <ArrowUpRightIcon aria-hidden className="size-4" />
-              </Link>
+              <CvButtons />
             </div>
           </motion.div>
         </motion.div>

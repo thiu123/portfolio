@@ -1,10 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
-import { SectionHeading } from "@/components/section-heading";
 import { useLanguage } from "@/components/providers/language-provider";
-import { fadeUp, staggerContainer } from "@/lib/motion-variants";
 
 const metrics = [
   { value: "2", key: "experience" },
@@ -17,75 +14,42 @@ export default function About() {
 
   return (
     <section id="about" aria-labelledby="about-title" className="section">
-      <div className="container-content">
-        <SectionHeading
-          id="about-title"
-          title={t.about.title}
-          subtitle={t.about.subtitle}
-        />
+      <div className="container-content grid items-center gap-x-8 gap-y-10 lg:grid-cols-12">
+        <div className="picture reveal aspect-[4/3] lg:col-span-5 lg:aspect-[4/5]">
+          <Image
+            src="/avatar.jpg"
+            alt={t.about.photoAlt}
+            width={1274}
+            height={1280}
+            sizes="(min-width: 1304px) 498px, (min-width: 1024px) 40vw, 100vw"
+            className="size-full object-cover object-[22%_72%]"
+          />
+        </div>
 
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-12">
-          <motion.div
-            className="card relative aspect-[4/5] overflow-hidden sm:aspect-[16/11] lg:col-span-5 lg:aspect-[4/5]"
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.3 }}
-          >
-            <Image
-              src="/avatar.jpg"
-              alt={t.about.photoAlt}
-              fill
-              sizes="(min-width: 1024px) 40vw, 100vw"
-              className="photo-muted object-cover object-[30%_70%]"
-            />
-          </motion.div>
+        <div className="lg:col-span-7 lg:pl-12">
+          <h2 id="about-title" className="type-section">
+            {t.about.title}
+          </h2>
+          <p className="mt-6 max-w-[34ch] font-display text-title font-medium leading-snug tracking-(--tracking-title)">
+            {t.about.paragraphLead}
+          </p>
+          <div className="mt-6 max-w-[60ch] space-y-4 text-ink-2">
+            <p>{t.about.paragraphOne}</p>
+            <p>{t.about.paragraphTwo}</p>
+          </div>
 
-          <motion.div
-            className="flex flex-col lg:col-span-7"
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.25 }}
-          >
-            <motion.p
-              variants={fadeUp}
-              className="text-xl font-medium leading-[1.45] tracking-[-0.01em] md:text-2xl"
-            >
-              {t.about.paragraphLead}
-            </motion.p>
-
-            <motion.div
-              variants={fadeUp}
-              className="mt-6 max-w-[62ch] space-y-4 text-base leading-relaxed text-fg-dim md:text-[1.0625rem]"
-            >
-              <p>{t.about.paragraphOne}</p>
-              <p>{t.about.paragraphTwo}</p>
-            </motion.div>
-
-            <motion.dl
-              variants={fadeUp}
-              className="mt-12 grid grid-cols-3 border-t border-border pt-8 lg:mt-auto"
-            >
-              {metrics.map((metric, index) => (
-                <div
-                  key={metric.key}
-                  // justify-end on a reversed column pins the numbers to the
-                  // top so they align even when a label wraps to two lines
-                  className={`flex flex-col-reverse justify-end gap-2 ${
-                    index > 0 ? "border-l border-border pl-5 md:pl-8" : ""
-                  }`}
-                >
-                  <dt className="text-sm leading-snug text-fg-dim">
-                    {t.about.metrics[metric.key]}
-                  </dt>
-                  <dd className="text-3xl font-semibold tracking-[-0.02em] md:text-4xl">
-                    {metric.value}
-                  </dd>
-                </div>
-              ))}
-            </motion.dl>
-          </motion.div>
+          <dl className="mt-12 grid grid-cols-3 gap-x-4 border-t border-rule pt-6 sm:gap-x-8">
+            {metrics.map((metric) => (
+              <div key={metric.key} className="flex flex-col-reverse justify-end gap-1">
+                <dt className="text-sm leading-snug text-muted">
+                  {t.about.metrics[metric.key]}
+                </dt>
+                <dd className="font-display text-[clamp(1.875rem,2vw+1rem,2.75rem)] font-medium leading-tight tracking-(--tracking-display) tabular-nums">
+                  {metric.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </section>

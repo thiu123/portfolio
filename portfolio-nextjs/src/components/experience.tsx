@@ -1,10 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { SectionHeading } from "@/components/section-heading";
-import { TechChip } from "@/components/tech-chip";
 import { useLanguage } from "@/components/providers/language-provider";
-import { fadeUp } from "@/lib/motion-variants";
 import type { Translation } from "@/lib/i18n/dictionaries";
 
 const experiences = [
@@ -37,63 +34,47 @@ export default function Experience() {
         <SectionHeading
           id="experience-title"
           title={t.experience.title}
-          count={experiences.length}
           subtitle={t.experience.subtitle}
+          split="third"
         />
 
-        <ol className="border-t border-border">
+        <ol>
           {experiences.map((exp) => {
             const copy = t.experience.items[exp.id];
 
             return (
-              <motion.li
+              <li
                 key={exp.id}
-                variants={fadeUp}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.2 }}
-                className="grid grid-cols-1 gap-6 border-b border-border py-10 md:grid-cols-12 md:gap-12 md:py-14"
+                className="grid gap-x-8 gap-y-8 border-t border-rule py-10 last:pb-0 lg:grid-cols-12 lg:py-14"
               >
-                <div className="md:sticky md:top-28 md:col-span-4 md:self-start">
-                  <p className="text-sm text-fg-dim">{copy.period}</p>
-                  <h3 className="mt-2 text-2xl font-semibold tracking-[-0.02em]">
-                    {exp.company}
-                  </h3>
-                  <p className="mt-1.5 text-fg-dim">{copy.role}</p>
+                <div className="lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
+                  <h3 className="type-title">{exp.company}</h3>
+                  <p className="mt-1 text-ink-2">{copy.role}</p>
+                  <p className="tabular-nums text-muted">{copy.period}</p>
+                  <p className="mt-5 max-w-[32ch] text-sm text-muted">
+                    {exp.technologies.join(", ")}
+                  </p>
                 </div>
 
-                <div className="md:col-span-8">
-                  <div className="space-y-8">
-                    {copy.groups.map((group) => (
-                      <div key={group.title}>
-                        {group.title && (
-                          <h4 className="mb-3.5 font-semibold">{group.title}</h4>
-                        )}
-                        <ul className="space-y-3.5">
-                          {group.points.map((line) => (
-                            <li
-                              key={line}
-                              className="flex gap-4 leading-relaxed text-fg-dim md:text-[1.0625rem]"
-                            >
-                              <span
-                                aria-hidden
-                                className="mt-[0.7em] size-1 shrink-0 rounded-full bg-fg-faint"
-                              />
-                              <span>{line}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    ))}
-                  </div>
-
-                  <ul className="mt-7 flex flex-wrap gap-2">
-                    {exp.technologies.map((tech) => (
-                      <TechChip key={tech} name={tech} />
-                    ))}
-                  </ul>
+                <div className="space-y-10 lg:col-span-8">
+                  {copy.groups.map((group) => (
+                    <div key={group.title} className="reveal">
+                      {group.title && (
+                        <h4 className="mb-3 text-[1.1875rem] font-semibold leading-snug">
+                          {group.title}
+                        </h4>
+                      )}
+                      <ul className="max-w-[68ch] list-disc space-y-2.5 pl-5 text-ink-2 marker:text-muted">
+                        {group.points.map((line) => (
+                          <li key={line} className="pl-1">
+                            {line}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
                 </div>
-              </motion.li>
+              </li>
             );
           })}
         </ol>

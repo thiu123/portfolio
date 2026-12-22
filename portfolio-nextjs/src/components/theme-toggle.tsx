@@ -26,12 +26,12 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
       {/* Render a stable placeholder until the stored theme is known */}
       {mounted ? (
         isDark ? (
-          <SunIcon aria-hidden className="size-4" />
+          <SunIcon aria-hidden className="size-5" />
         ) : (
-          <MoonIcon aria-hidden className="size-4" />
+          <MoonIcon aria-hidden className="size-5" />
         )
       ) : (
-        <span className="size-4" />
+        <span className="size-5" />
       )}
     </button>
   );

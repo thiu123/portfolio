@@ -45,11 +45,12 @@ const en = {
   about: {
     title: "About me",
     subtitle: "Frontend engineer, product-minded, detail-obsessed.",
+    portraitAlt: "Portrait of Bui Trung Hieu",
     photoAlt: "Bui Trung Hieu at a mountain lookout above the city at night",
     paragraphLead:
-      "I'm a frontend developer who treats every interface as a product, not just a screen.",
+      "I’m a frontend developer who treats every interface as a product, not just a screen.",
     paragraphOne:
-      "I started building for the web at university, where interactive UI became the thing I couldn't stop tinkering with. At work I ship Vue 3 and Nuxt 3, from website templates to an ecommerce admin dashboard; on my own time I build full-stack apps with React, Next.js, TypeScript and NestJS.",
+      "I started building for the web at university, where interactive UI became the thing I couldn’t stop tinkering with. At work I ship Vue 3 and Nuxt 3, from website templates to an ecommerce admin dashboard; on my own time I build full-stack apps with React, Next.js, TypeScript and NestJS.",
     paragraphTwo:
       "Great frontend work is invisible. Users should feel the quality without ever noticing the craft.",
     metrics: {
@@ -68,18 +69,30 @@ const en = {
       "book-store": {
         title: "THBookStore",
         description:
-          "My final-year project: a store for print books and eBooks with reviews, vouchers and an admin panel. Full eBooks are streamed to buyers only, VNPay, MoMo and COD payments are verified and settled once, and a Gemini advisor recommends only titles in the catalogue.",
+          "My final-year project: a store for print books and eBooks with reviews, vouchers and an admin panel.",
+        highlights: [
+          "Full eBooks are streamed to buyers only.",
+          "VNPay, MoMo and COD payments are verified and settled once.",
+          "A Gemini advisor recommends only titles in the catalogue.",
+        ],
       },
       "realtime-chat": {
         title: "Realtime Chat",
         description:
-          "A Slack-style team messaging app: channels with admin permissions, direct messages, reactions, pins, search, file attachments, voice and video calls over WebRTC, presence and read receipts, with rotating refresh tokens and rate limiting.",
+          "A Slack-style team messaging app: channels with admin permissions, direct messages, reactions, pins, search and file attachments.",
+        highlights: [
+          "Voice and video calls over WebRTC.",
+          "Presence and read receipts.",
+          "Rotating refresh tokens and rate limiting.",
+        ],
       },
     },
   },
   skills: {
     title: "Skills",
     subtitle: "The tools I use to build modern web applications.",
+    primary: "Main stack",
+    secondary: "Also work with",
     categories: {
       frameworks: "Frameworks & Libraries",
       languages: "Languages & Styling",
@@ -143,28 +156,31 @@ const en = {
     certifications: {
       fullstack: {
         title: "The Complete Full-Stack Web Development Bootcamp",
-        meta: "Udemy, 62 hours · Sep 2026",
+        issuer: "Udemy, 62 hours",
+        date: "Sep 2026",
       },
       responsive: {
         title: "Responsive Web Design",
-        meta: "freeCodeCamp, 300 hours · Jun 2025",
+        issuer: "freeCodeCamp, 300 hours",
+        date: "Jun 2025",
       },
       english: {
         title: "English, VSTEP B2",
-        meta: "VSTEP",
+        issuer: "VSTEP",
+        date: "",
       },
     },
     viewCredential: "View credential",
   },
   contact: {
     title: "Contact",
-    headline: "Let's work together.",
+    headline: "Let’s work together.",
     description:
-      "I'm currently looking for new opportunities. My inbox is always open for a question or a good project.",
+      "I’m currently looking for new opportunities. My inbox is always open for a question or a good project.",
     copyEmail: "Copy email",
     copied: "Copied",
     copySuccess: "Email address copied to clipboard",
-    copyFailed: "Couldn't copy automatically. Here is the address:",
+    copyFailed: "Couldn’t copy automatically. Here is the address:",
     phone: "Phone",
     location: "Location",
     locationValue: "Ho Chi Minh City, Vietnam",
@@ -216,6 +232,7 @@ const vi: Translation = {
   about: {
     title: "Về tôi",
     subtitle: "Lập trình viên frontend, tư duy sản phẩm, tỉ mỉ từng chi tiết.",
+    portraitAlt: "Ảnh chân dung Bui Trung Hieu",
     photoAlt: "Bui Trung Hieu trên đài ngắm cảnh, phía sau là thành phố về đêm",
     paragraphLead:
       "Tôi là một lập trình viên frontend, luôn xem mỗi giao diện là một sản phẩm chứ không chỉ là một màn hình.",
@@ -239,18 +256,30 @@ const vi: Translation = {
       "book-store": {
         title: "THBookStore",
         description:
-          "Đồ án tốt nghiệp: cửa hàng bán sách giấy và eBook có đánh giá, voucher và trang quản trị. eBook đầy đủ chỉ stream cho người đã mua, thanh toán VNPay, MoMo và COD được xác minh và chỉ ghi nhận một lần, trợ lý Gemini chỉ gợi ý sách có trong kho.",
+          "Đồ án tốt nghiệp: cửa hàng bán sách giấy và eBook có đánh giá, voucher và trang quản trị.",
+        highlights: [
+          "eBook đầy đủ chỉ stream cho người đã mua.",
+          "Thanh toán VNPay, MoMo và COD được xác minh và chỉ ghi nhận một lần.",
+          "Trợ lý Gemini chỉ gợi ý sách có trong kho.",
+        ],
       },
       "realtime-chat": {
         title: "Realtime Chat",
         description:
-          "Ứng dụng nhắn tin nhóm kiểu Slack: kênh có phân quyền admin, nhắn tin riêng, reaction, ghim, tìm kiếm, đính kèm file, gọi thoại và video qua WebRTC, trạng thái online và đã xem, refresh token xoay vòng và rate limit.",
+          "Ứng dụng nhắn tin nhóm kiểu Slack: kênh có phân quyền admin, nhắn tin riêng, reaction, ghim, tìm kiếm và đính kèm file.",
+        highlights: [
+          "Gọi thoại và video qua WebRTC.",
+          "Trạng thái online và đã xem.",
+          "Refresh token xoay vòng và rate limit.",
+        ],
       },
     },
   },
   skills: {
     title: "Kỹ năng",
     subtitle: "Những công cụ tôi dùng để xây dựng ứng dụng web hiện đại.",
+    primary: "Stack chính",
+    secondary: "Cũng sử dụng",
     categories: {
       frameworks: "Framework & Thư viện",
       languages: "Ngôn ngữ & Styling",
@@ -314,15 +343,18 @@ const vi: Translation = {
     certifications: {
       fullstack: {
         title: "The Complete Full-Stack Web Development Bootcamp",
-        meta: "Udemy, 62 giờ · 09/2026",
+        issuer: "Udemy, 62 giờ",
+        date: "09/2026",
       },
       responsive: {
         title: "Responsive Web Design",
-        meta: "freeCodeCamp, 300 giờ · 06/2025",
+        issuer: "freeCodeCamp, 300 giờ",
+        date: "06/2025",
       },
       english: {
         title: "Tiếng Anh, VSTEP B2",
-        meta: "VSTEP",
+        issuer: "VSTEP",
+        date: "",
       },
     },
     viewCredential: "Xem chứng chỉ",

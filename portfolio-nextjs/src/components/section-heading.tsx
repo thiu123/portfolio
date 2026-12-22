@@ -1,59 +1,41 @@
-"use client";
-
 import type { ReactNode } from "react";
-import { motion } from "framer-motion";
-import { fadeUp, staggerContainer } from "@/lib/motion-variants";
 
 interface SectionHeadingProps {
   /** Id of the <h2>, referenced by the section's aria-labelledby */
   id: string;
   title: string;
-  /** Optional item count rendered as a quiet pill beside the title */
-  count?: number;
   subtitle?: ReactNode;
+  /** Column split of the content below, so the summary lines up with it */
+  split?: "half" | "third";
+  /** Bottom margin; the first section sits tighter than the rest */
   className?: string;
 }
 
-/** Clear, calm section headline so each block announces what it shows. */
+/** Section title with its one-line summary on the same baseline. */
 export function SectionHeading({
   id,
   title,
-  count,
   subtitle,
-  className = "",
+  split = "half",
+  className = "mb-10 md:mb-12",
 }: SectionHeadingProps) {
   return (
-    <motion.header
-      className={`mb-12 md:mb-16 ${className}`}
-      variants={staggerContainer}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.4 }}
+    <header
+      className={`reveal grid gap-x-8 gap-y-3 lg:grid-cols-12 lg:items-baseline ${className}`}
     >
-      <motion.h2
+      <h2
         id={id}
-        variants={fadeUp}
-        className="flex items-center gap-3"
+        className={`type-section ${split === "half" ? "lg:col-span-6" : "lg:col-span-4"}`}
       >
-        <span className="heading-section">{title}</span>
-        {count !== undefined && (
-          <span
-            aria-hidden
-            className="rounded-full border border-border bg-surface px-2.5 py-0.5 text-sm font-medium text-fg-dim"
-          >
-            {count}
-          </span>
-        )}
-      </motion.h2>
-
+        {title}
+      </h2>
       {subtitle && (
-        <motion.p
-          variants={fadeUp}
-          className="mt-4 max-w-[56ch] text-base leading-relaxed text-fg-dim md:text-lg"
+        <p
+          className={`type-lead max-w-[60ch] ${split === "half" ? "lg:col-span-6" : "lg:col-span-8"}`}
         >
           {subtitle}
-        </motion.p>
+        </p>
       )}
-    </motion.header>
+    </header>
   );
 }

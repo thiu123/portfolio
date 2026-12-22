@@ -12,10 +12,11 @@ const Toaster = ({ ...props }: ToasterProps) => {
       className="toaster group"
       style={
         {
-          "--normal-bg": "var(--surface)",
-          "--normal-text": "var(--fg)",
-          "--normal-border": "var(--border)",
-          "--border-radius": "var(--radius-button)",
+          "--normal-bg": "var(--color-paper)",
+          "--normal-text": "var(--color-ink)",
+          "--normal-border": "var(--color-rule)",
+          "--border-radius": "var(--radius-control)",
+          fontFamily: "var(--font-body)",
         } as React.CSSProperties
       }
       {...props}

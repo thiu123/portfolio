@@ -1,24 +1,22 @@
 import type React from "react";
 import type { Metadata } from "next";
-import { Mona_Sans, JetBrains_Mono } from "next/font/google";
+import { Hanken_Grotesk, Wix_Madefor_Display } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { LanguageProvider } from "@/components/providers/language-provider";
 
-// Variable font with both weight and width axes: the hero name and the
-// section headlines animate / stretch along them.
-const monaSans = Mona_Sans({
+// Both faces draw Vietnamese diacritics natively, which the VI version needs.
+const display = Wix_Madefor_Display({
   subsets: ["latin", "vietnamese"],
-  axes: ["wdth"],
   display: "swap",
-  variable: "--font-mona-sans",
+  variable: "--font-madefor",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const body = Hanken_Grotesk({
   subsets: ["latin", "vietnamese"],
   display: "swap",
-  variable: "--font-jetbrains-mono",
+  variable: "--font-hanken",
 });
 
 export const metadata: Metadata = {
@@ -51,7 +49,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${monaSans.variable} ${jetbrainsMono.variable}`}
+      className={`${display.variable} ${body.variable}`}
       suppressHydrationWarning
     >
       <body>

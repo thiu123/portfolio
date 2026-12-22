@@ -1,143 +1,95 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { SectionHeading } from "@/components/section-heading";
-import { TechChip, type TagTone } from "@/components/tech-chip";
 import { useLanguage } from "@/components/providers/language-provider";
-import { fadeUp, staggerContainer } from "@/lib/motion-variants";
 import { TECH_ICONS } from "@/lib/tech-icons";
 import type { Translation } from "@/lib/i18n/dictionaries";
 
-interface SkillCategory {
-  id: keyof Translation["skills"]["categories"];
-  skills: string[];
-  cell: string;
-  /** The tall cell lists its items vertically to use the extra height */
-  display: "tags" | "list";
-  tone: TagTone;
-}
+const primary = ["Vue.js", "Nuxt.js", "TypeScript", "JavaScript"] as const;
 
-// Bento: frameworks wide on top, languages as a tall list on the right,
-// backend and tools share the second row.
-const skillCategories: SkillCategory[] = [
-  {
-    id: "frameworks",
-    skills: ["React", "Next.js", "Vue.js", "Nuxt.js", "Pinia", "Zustand", "Redux", "Chart.js"],
-    cell: "md:col-span-2 bg-surface",
-    display: "tags",
-    tone: "blue",
-  },
+const secondary = [
+  "React",
+  "Next.js",
+  "Node.js",
+  "Express",
+  "MongoDB",
+  "SQL Server",
+] as const;
+
+// Everything else, set as plain text so it can be skimmed or skipped
+const supporting: readonly {
+  id: keyof Translation["skills"]["categories"];
+  skills: readonly string[];
+}[] = [
+  { id: "frameworks", skills: ["Pinia", "Zustand", "Redux", "Chart.js"] },
   {
     id: "languages",
-    skills: [
-      "TypeScript",
-      "JavaScript",
-      "HTML5",
-      "CSS3",
-      "Tailwind CSS",
-      "Sass",
-      "Bootstrap",
-    ],
-    cell: "md:row-span-2 bg-bg-subtle",
-    display: "list",
-    tone: "neutral",
+    skills: ["HTML5", "CSS3", "Tailwind CSS", "Sass", "Bootstrap"],
   },
   {
     id: "backend",
-    skills: ["Node.js", "NestJS", "Express", "MySQL", "TypeORM", "MongoDB", "Redis",
-      "Socket.IO", "WebRTC", "REST APIs", "JWT", "OAuth 2.0"],
-    cell: "bg-surface",
-    display: "tags",
-    tone: "yellow",
+    skills: ["NestJS", "MySQL", "TypeORM", "Redis", "Socket.IO", "WebRTC", "REST APIs", "JWT", "OAuth 2.0"],
   },
   {
     id: "tools",
-    skills: [
-      "Shadcn/ui",
-      "Ant Design",
-      "Vuetify",
-      "Framer Motion",
-      "Vite",
-      "Jest",
-      "Git",
-      "GitHub",
-      "Docker",
-      "SEO",
-      "Responsive Design",
-    ],
-    cell: "bg-surface",
-    display: "tags",
-    tone: "green",
+    skills: ["Shadcn/ui", "Ant Design", "Vuetify", "Framer Motion", "Vite", "Jest", "Git", "GitHub", "Docker", "SEO", "Responsive Design"],
   },
 ];
-
-const totalSkills = skillCategories.reduce(
-  (sum, category) => sum + category.skills.length,
-  0
-);
 
 export default function Skills() {
   const { t } = useLanguage();
 
   return (
     <section id="skills" aria-labelledby="skills-title" className="section">
-      <div className="container-content">
-        <SectionHeading
-          id="skills-title"
-          title={t.skills.title}
-          count={totalSkills}
-          subtitle={t.skills.subtitle}
-        />
+      <div className="bg-paper-2 py-20 lg:py-28">
+        <div className="container-content grid gap-x-8 gap-y-14 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <h2 id="skills-title" className="type-section">
+              {t.skills.title}
+            </h2>
+            <p className="type-lead mt-4 max-w-[34ch]">{t.skills.subtitle}</p>
+          </div>
 
-        <motion.div
-          className="grid grid-cols-1 gap-4 md:grid-cols-3"
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-        >
-          {skillCategories.map((category) => (
-            <motion.div
-              key={category.id}
-              variants={fadeUp}
-              className={`rounded-card border border-border p-6 shadow-[var(--shadow-soft)] md:p-8 ${category.cell}`}
-            >
-              <div className="flex items-baseline justify-between gap-4">
-                <h3 className="text-lg font-semibold tracking-[-0.01em]">
-                  {t.skills.categories[category.id]}
-                </h3>
-                <span className="text-sm text-fg-faint">
-                  {category.skills.length}
-                </span>
-              </div>
+          <div className="lg:col-span-7">
+            <h3 className="font-body text-md font-semibold">{t.skills.primary}</h3>
+            <ul className="mt-4 grid gap-x-8 sm:grid-cols-2">
+              {primary.map((name) => (
+                <li
+                  key={name}
+                  className="flex items-center gap-4 border-t border-rule py-4 font-display text-[clamp(1.625rem,1.2vw+1.2rem,2.25rem)] font-medium leading-tight tracking-(--tracking-title)"
+                >
+                  <span aria-hidden className="text-[0.72em] text-accent">
+                    {TECH_ICONS[name]}
+                  </span>
+                  {name}
+                </li>
+              ))}
+            </ul>
 
-              {category.display === "list" ? (
-                <ul className="mt-5 divide-y divide-border">
-                  {category.skills.map((skill) => (
-                    <li
-                      key={skill}
-                      className="flex items-center gap-3 py-2.5 text-[0.9375rem]"
-                    >
-                      <span
-                        aria-hidden
-                        className="flex size-7 items-center justify-center rounded-[8px] border border-border bg-surface text-sm text-fg-dim"
-                      >
-                        {TECH_ICONS[skill]}
-                      </span>
-                      {skill}
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <ul className="mt-6 flex flex-wrap gap-2">
-                  {category.skills.map((skill) => (
-                    <TechChip key={skill} name={skill} tone={category.tone} />
-                  ))}
-                </ul>
-              )}
-            </motion.div>
-          ))}
-        </motion.div>
+            <h3 className="mt-12 font-body text-md font-semibold">
+              {t.skills.secondary}
+            </h3>
+            <ul className="mt-3 grid grid-cols-2 gap-x-8 gap-y-2 sm:grid-cols-3">
+              {secondary.map((name) => (
+                <li key={name} className="text-lg">
+                  {name}
+                </li>
+              ))}
+            </ul>
+
+            <dl className="mt-12 grid gap-x-8 gap-y-6 sm:grid-cols-2">
+              {supporting.map((group) => (
+                <div key={group.id}>
+                  <dt className="text-sm font-semibold">
+                    {t.skills.categories[group.id]}
+                  </dt>
+                  <dd className="mt-1 text-sm text-muted">
+                    {group.skills.join(", ")}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
       </div>
     </section>
   );

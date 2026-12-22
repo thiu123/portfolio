@@ -2,18 +2,16 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { ArrowUpRightIcon, GithubLogoIcon } from "@phosphor-icons/react";
 import { SectionHeading } from "@/components/section-heading";
-import { TechChip } from "@/components/tech-chip";
 import { useLanguage } from "@/components/providers/language-provider";
-import { fadeUp } from "@/lib/motion-variants";
 import { GITHUB_URL } from "@/lib/site";
 import type { Translation } from "@/lib/i18n/dictionaries";
 
 interface Project {
   id: keyof Translation["projects"]["items"];
   image: string;
+  /** Phones crop into the screenshot instead of shrinking it; this picks the part */
+  phoneCrop: string;
   technologies: readonly string[];
   githubUrl: string;
   /** Only set when a deployed demo exists, separate from the repository */
@@ -24,147 +22,192 @@ const projects: readonly Project[] = [
   {
     id: "book-store",
     image: "/book_store.jpg",
+    phoneCrop: "max-sm:object-[88%_0%]",
     technologies: ["Nuxt 3", "TypeScript", "Pinia", "Tailwind CSS", "NestJS", "MongoDB", "Redis", "Socket.IO", "Gemini API"],
     githubUrl: "https://github.com/thiu123/project_final",
   },
   {
     id: "realtime-chat",
-    image: "/realtime_chat.jpg",
+    image: "/realtime_chat_app.jpg",
+    phoneCrop: "max-sm:object-[52%_0%]",
     technologies: ["Next.js", "TypeScript", "Zustand", "NestJS", "Socket.IO", "WebRTC", "MySQL", "TypeORM", "Docker"],
     githubUrl: "https://github.com/thiu123/realtime-chat",
   },
 ];
 
+function ProjectShot({
+  project,
+  title,
+  lead,
+  className,
+}: {
+  project: Project;
+  title: string;
+  lead: boolean;
+  className: string;
+}) {
+  return (
+    // Same destination as the title link, so it stays out of the tab order
+    <Link
+      href={project.liveUrl ?? project.githubUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      tabIndex={-1}
+      aria-hidden
+      className={`picture ${className}`}
+    >
+      <Image
+        src={project.image}
+        alt={title}
+        width={2880}
+        height={1800}
+        priority={lead}
+        sizes={
+          lead
+            ? "(min-width: 1304px) 1240px, (min-width: 640px) 100vw, 200vw"
+            : "(min-width: 1304px) 816px, (min-width: 1024px) 66vw, (min-width: 640px) 100vw, 200vw"
+        }
+        className={`size-full object-cover object-top ${project.phoneCrop}`}
+      />
+    </Link>
+  );
+}
+
+function ProjectLinks({ project }: { project: Project }) {
+  const { t } = useLanguage();
+
+  return (
+    <p className="flex flex-wrap gap-x-6 gap-y-2 font-medium">
+      {project.liveUrl && (
+        <Link
+          href={project.liveUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="link"
+        >
+          {t.projects.live}
+        </Link>
+      )}
+      <Link
+        href={project.githubUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="link"
+      >
+        {t.projects.source}
+      </Link>
+    </p>
+  );
+}
+
+function ProjectTitle({ project, title }: { project: Project; title: string }) {
+  return (
+    <h3 className="type-title">
+      <Link
+        href={project.liveUrl ?? project.githubUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="transition-colors duration-200 hover:text-accent"
+      >
+        {title}
+      </Link>
+    </h3>
+  );
+}
+
+function Highlights({ items }: { items: readonly string[] }) {
+  return (
+    <ul className="divide-y divide-rule border-y border-rule">
+      {items.map((item) => (
+        <li key={item} className="py-3 leading-normal">
+          {item}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export default function Projects() {
   const { t } = useLanguage();
 
   return (
-    <section id="projects" aria-labelledby="projects-title" className="section">
+    <section
+      id="projects"
+      aria-labelledby="projects-title"
+      className="pt-16 lg:pt-14"
+    >
       <div className="container-content">
         <SectionHeading
           id="projects-title"
           title={t.projects.title}
-          count={projects.length}
           subtitle={t.projects.subtitle}
+          className="mb-8 lg:mb-6"
         />
 
-        {/* One project per row: full-width screenshot, 7/5 text split below */}
-        <div className="grid grid-cols-1 gap-16 md:gap-20">
-          {projects.map((project) => {
+        <div className="space-y-20 lg:space-y-32">
+          {projects.map((project, index) => {
             const copy = t.projects.items[project.id];
-            const primaryUrl = project.liveUrl ?? project.githubUrl;
+            const technologies = project.technologies.join(", ");
+
+            // The lead project runs the full width with its details beneath;
+            // the rest set the details beside a narrower picture.
+            if (index === 0) {
+              return (
+                <article key={project.id}>
+                  <ProjectShot
+                    project={project}
+                    title={copy.title}
+                    lead
+                    className="aspect-[4/5] sm:aspect-[16/9]"
+                  />
+                  <div className="reveal mt-8 grid gap-x-8 gap-y-6 lg:mt-10 lg:grid-cols-12">
+                    <div className="space-y-4 lg:col-span-6 lg:pr-8">
+                      <ProjectTitle project={project} title={copy.title} />
+                      <p className="max-w-[52ch] text-ink-2">{copy.description}</p>
+                      <p className="max-w-[52ch] text-sm text-muted">{technologies}</p>
+                      <ProjectLinks project={project} />
+                    </div>
+                    <div className="lg:col-span-6">
+                      <Highlights items={copy.highlights} />
+                    </div>
+                  </div>
+                </article>
+              );
+            }
 
             return (
-              <motion.article
+              <article
                 key={project.id}
-                className="group"
-                variants={fadeUp}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.2 }}
+                className="grid items-center gap-x-8 gap-y-8 lg:grid-cols-12"
               >
-                {/* Screenshot framed in a minimal browser window */}
-                <Link
-                  href={primaryUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  tabIndex={-1}
-                  aria-hidden
-                  className="card card-hover block overflow-hidden"
-                >
-                  <div className="flex h-8 items-center gap-1.5 border-b border-border px-4">
-                    <span className="window-dot" />
-                    <span className="window-dot" />
-                    <span className="window-dot" />
-                  </div>
-                  <div className="relative aspect-[16/10] bg-bg-subtle md:aspect-[2/1]">
-                    <Image
-                      src={project.image}
-                      alt={copy.title}
-                      fill
-                      sizes="(min-width: 1120px) 1056px, 100vw"
-                      className="photo-muted object-cover object-top group-hover:[filter:none]"
-                    />
-                  </div>
-                </Link>
-
-                <div className="mt-6 grid grid-cols-1 gap-x-10 md:grid-cols-12">
-                  <div className="md:col-span-7">
-                    <div className="flex items-start justify-between gap-6">
-                      <h3 className="text-xl font-semibold tracking-[-0.015em] md:text-2xl">
-                        <Link
-                          href={primaryUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="hover:underline hover:decoration-1 hover:underline-offset-4"
-                        >
-                          {copy.title}
-                        </Link>
-                      </h3>
-                      <ArrowUpRightIcon
-                        aria-hidden
-                        className="mt-1 size-5 shrink-0 text-fg-faint transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-fg md:hidden"
-                      />
-                    </div>
-
-                    <p className="mt-3 max-w-[60ch] leading-relaxed text-fg-dim">
-                      {copy.description}
-                    </p>
-                  </div>
-
-                  <div className="md:col-span-5">
-                    <ul className="mt-5 flex flex-wrap gap-2 md:mt-5">
-                      {project.technologies.map((tech) => (
-                        <TechChip key={tech} name={tech} />
-                      ))}
-                    </ul>
-
-                    <div className="mt-6 flex flex-wrap items-center gap-6 text-sm font-medium">
-                      {project.liveUrl && (
-                        <Link
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="link-underline inline-flex items-center gap-1.5"
-                        >
-                          {t.projects.live}
-                          <ArrowUpRightIcon aria-hidden className="size-3.5" />
-                        </Link>
-                      )}
-                      <Link
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="link-underline inline-flex items-center gap-1.5 text-fg-dim hover:text-fg"
-                      >
-                        <GithubLogoIcon aria-hidden className="size-4" />
-                        {t.projects.source}
-                      </Link>
-                    </div>
-                  </div>
+                <ProjectShot
+                  project={project}
+                  title={copy.title}
+                  lead={false}
+                  className="reveal aspect-[4/5] sm:aspect-[16/10] lg:order-2 lg:col-span-8"
+                />
+                <div className="reveal space-y-4 lg:col-span-4 lg:pr-4">
+                  <ProjectTitle project={project} title={copy.title} />
+                  <p className="text-ink-2">{copy.description}</p>
+                  <Highlights items={copy.highlights} />
+                  <p className="text-sm text-muted">{technologies}</p>
+                  <ProjectLinks project={project} />
                 </div>
-              </motion.article>
+              </article>
             );
           })}
         </div>
 
-        <motion.div
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="mt-16 border-t border-border pt-8 md:mt-20"
-        >
+        <p className="mt-16 font-medium lg:mt-20">
           <Link
             href={GITHUB_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="link-underline inline-flex items-center gap-2 font-medium"
+            className="link"
           >
             {t.projects.viewAll}
-            <ArrowUpRightIcon aria-hidden className="size-4" />
           </Link>
-        </motion.div>
+        </p>
       </div>
     </section>
   );

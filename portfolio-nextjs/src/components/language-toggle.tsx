@@ -8,7 +8,7 @@ export function LanguageToggle({ className = "" }: { className?: string }) {
 
   return (
     <div
-      className={`inline-flex h-9 items-center gap-0.5 rounded-button border border-border bg-surface p-0.5 ${className}`}
+      className={`inline-flex items-center ${className}`}
       role="group"
       aria-label="Language"
     >
@@ -21,8 +21,8 @@ export function LanguageToggle({ className = "" }: { className?: string }) {
             onClick={() => setLanguage(code)}
             aria-pressed={active}
             title={dictionaries[code].meta.name}
-            className={`h-full rounded-[7px] px-2 text-xs font-semibold transition-colors ${
-              active ? "bg-bg-subtle text-fg" : "text-fg-dim hover:text-fg"
+            className={`h-11 min-w-9 rounded-control px-2 text-sm transition-colors duration-200 ${
+              active ? "font-semibold text-ink" : "text-muted hover:text-ink"
             }`}
           >
             {dictionaries[code].meta.label}

@@ -2,24 +2,19 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import {
-  motion,
-  AnimatePresence,
-  useScroll,
-  useMotionValueEvent,
-} from "framer-motion";
-import { EASE } from "@/lib/motion-variants";
-import { OWNER_NAME } from "@/lib/site";
+import { ListIcon, XIcon } from "@phosphor-icons/react";
+import { EMAIL, OWNER_NAME } from "@/lib/site";
 import { useLanguage } from "@/components/providers/language-provider";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { LanguageToggle } from "@/components/language-toggle";
 import type { Translation } from "@/lib/i18n/dictionaries";
 
+// Same order as the sections on the page
 const navItems = [
-  { href: "#about", key: "about" },
   { href: "#projects", key: "projects" },
-  { href: "#skills", key: "skills" },
   { href: "#experience", key: "experience" },
+  { href: "#skills", key: "skills" },
+  { href: "#about", key: "about" },
   { href: "#education", key: "education" },
   { href: "#contact", key: "contact" },
 ] as const satisfies readonly {
@@ -33,12 +28,14 @@ export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("#home");
-  const { scrollY } = useScroll();
   const { t } = useLanguage();
 
-  useMotionValueEvent(scrollY, "change", (latest) => {
-    setScrolled(latest > 24);
-  });
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     const elements = sectionIds
@@ -61,118 +58,111 @@ export default function Navigation() {
     return () => observer.disconnect();
   }, []);
 
+  // While the menu covers the page: no scrolling behind it, Escape closes it,
+  // and growing past the breakpoint closes it too.
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const root = document.documentElement;
+    const desktop = window.matchMedia("(min-width: 64rem)");
+    const close = () => setIsOpen(false);
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") close();
+    };
+
+    root.style.overflowY = "hidden";
+    window.addEventListener("keydown", onKeyDown);
+    desktop.addEventListener("change", close);
+    return () => {
+      root.style.overflowY = "";
+      window.removeEventListener("keydown", onKeyDown);
+      desktop.removeEventListener("change", close);
+    };
+  }, [isOpen]);
+
   return (
-    <motion.header
-      className={`fixed inset-x-0 top-0 z-40 border-b transition-colors duration-300 ${
-        scrolled || isOpen
-          ? "border-border bg-nav-bg backdrop-blur-md"
-          : "border-transparent"
+    <header
+      className={`sticky top-0 z-(--z-nav) border-b bg-paper transition-colors duration-200 ${
+        scrolled || isOpen ? "border-rule" : "border-transparent"
       }`}
-      initial={{ y: -72 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.6, ease: EASE }}
     >
       <nav aria-label="Primary" className="container-content">
-        <div className="flex h-16 items-center justify-between gap-6">
+        <div className="flex h-(--nav-height) items-center justify-between gap-6">
           <Link
             href="#home"
-            className="text-[0.9375rem] font-semibold tracking-[-0.01em]"
+            onClick={() => setIsOpen(false)}
+            className="whitespace-nowrap font-display text-[1.125rem] font-semibold tracking-(--tracking-title)"
           >
             {OWNER_NAME}
           </Link>
 
-          <ul className="hidden items-center gap-1 lg:flex">
-            {navItems.map((item) => {
-              const active = activeSection === item.href;
-              return (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    aria-current={active ? "true" : undefined}
-                    className={`relative block rounded-full px-3 py-1.5 text-sm transition-colors ${
-                      active ? "text-fg" : "text-fg-dim hover:text-fg"
-                    }`}
-                  >
-                    {active && (
-                      <motion.span
-                        layoutId="nav-active"
-                        className="absolute inset-0 rounded-full bg-fg/[0.06]"
-                        transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                      />
-                    )}
-                    <span className="relative">{t.nav[item.key]}</span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
+          <div className="flex items-center gap-1 lg:gap-6">
+            <ul className="hidden items-center lg:flex">
+              {navItems.map((item) => {
+                const active = activeSection === item.href;
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      aria-current={active ? "true" : undefined}
+                      className={`block whitespace-nowrap px-3 py-2.5 text-sm transition-colors duration-200 hover:text-ink ${
+                        active ? "text-accent" : "text-muted"
+                      }`}
+                    >
+                      {t.nav[item.key]}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
 
-          <div className="flex items-center gap-2">
-            <LanguageToggle />
-            <ThemeToggle />
-            <button
-              type="button"
-              className="icon-btn lg:hidden"
-              onClick={() => setIsOpen((value) => !value)}
-              aria-label={isOpen ? t.nav.closeMenu : t.nav.openMenu}
-              aria-expanded={isOpen}
-              aria-controls="mobile-menu"
-            >
-              <span aria-hidden className="flex h-3 w-4 flex-col justify-between">
-                <motion.span
-                  className="block h-[1.5px] w-full bg-fg"
-                  animate={isOpen ? { rotate: 45, y: 5.25 } : { rotate: 0, y: 0 }}
-                  transition={{ duration: 0.3, ease: EASE }}
-                />
-                <motion.span
-                  className="block h-[1.5px] w-full bg-fg"
-                  animate={isOpen ? { opacity: 0 } : { opacity: 1 }}
-                  transition={{ duration: 0.2 }}
-                />
-                <motion.span
-                  className="block h-[1.5px] w-full bg-fg"
-                  animate={isOpen ? { rotate: -45, y: -5.25 } : { rotate: 0, y: 0 }}
-                  transition={{ duration: 0.3, ease: EASE }}
-                />
-              </span>
-            </button>
+            <div className="-mr-3 flex items-center">
+              <LanguageToggle />
+              <ThemeToggle />
+              <button
+                type="button"
+                className="icon-btn lg:hidden"
+                onClick={() => setIsOpen((value) => !value)}
+                aria-label={isOpen ? t.nav.closeMenu : t.nav.openMenu}
+                aria-expanded={isOpen}
+                aria-controls="mobile-menu"
+              >
+                {isOpen ? (
+                  <XIcon aria-hidden className="size-6" />
+                ) : (
+                  <ListIcon aria-hidden className="size-6" />
+                )}
+              </button>
+            </div>
           </div>
         </div>
 
-        <AnimatePresence>
-          {isOpen && (
-            <motion.ul
-              id="mobile-menu"
-              className="pb-8 pt-4 lg:hidden"
-              initial={{ opacity: 0, y: -8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.25, ease: EASE }}
-            >
-              {navItems.map((item, index) => (
-                <motion.li
-                  key={item.href}
-                  initial={{ opacity: 0, x: -12 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.3, delay: index * 0.04, ease: EASE }}
-                >
+        {isOpen && (
+          <div
+            id="mobile-menu"
+            className="menu-panel absolute inset-x-0 top-full flex h-[calc(100dvh-var(--nav-height))] flex-col justify-between gap-10 overflow-y-auto bg-paper px-(--gutter) pb-10 pt-4 lg:hidden"
+          >
+            <ul>
+              {navItems.map((item) => (
+                <li key={item.href} className="border-b border-rule">
                   <Link
                     href={item.href}
                     onClick={() => setIsOpen(false)}
-                    className={`block py-2 text-2xl font-medium tracking-[-0.02em] transition-colors ${
-                      activeSection === item.href
-                        ? "text-fg"
-                        : "text-fg-dim hover:text-fg"
+                    className={`block py-3.5 font-display text-[1.75rem] font-medium leading-tight tracking-(--tracking-title) ${
+                      activeSection === item.href ? "text-accent" : "text-ink"
                     }`}
                   >
                     {t.nav[item.key]}
                   </Link>
-                </motion.li>
+                </li>
               ))}
-            </motion.ul>
-          )}
-        </AnimatePresence>
+            </ul>
+            <a href={`mailto:${EMAIL}`} className="link self-start">
+              {EMAIL}
+            </a>
+          </div>
+        )}
       </nav>
-    </motion.header>
+    </header>
   );
 }

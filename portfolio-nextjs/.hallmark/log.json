@@ -1,0 +1,34 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "page",
+  "shape": "Work First",
+  "theme": "custom",
+  "axes": "light/geometric-sans/chromatic-green",
+  "hero": "name and role statement, portrait right, first project rising",
+  "nav": "edge-aligned",
+  "footer": "colophon in closing band",
+  "imagery": "product screenshots, owner photographs",
+  "photos": [],
+  "entry": "fade rise",
+  "fingerprint": "work-first",
+  "sections": [
+   "hero",
+   "showcase",
+   "split",
+   "rows",
+   "skills band",
+   "about split",
+   "index",
+   "contact band"
+  ],
+  "signature": "THBookStore on the first screen",
+  "waived": [
+   "44c",
+   "59"
+  ],
+  "prompt": "premium developer portfolio redesign",
+  "date": "2026-12-22"
+ }
+]

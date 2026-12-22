@@ -1,6 +1,5 @@
 "use client";
 
-import { LazyMotion, MotionConfig, domMax } from "framer-motion";
 import { IconContext } from "@phosphor-icons/react";
 import Hero from "@/components/hero";
 import About from "@/components/about";
@@ -20,30 +19,25 @@ export default function Home() {
   const { t } = useLanguage();
 
   return (
-    // reducedMotion="user" turns transform animations into instant changes
-    // for visitors who ask the OS for less motion.
-    <MotionConfig reducedMotion="user">
-      <LazyMotion features={domMax}>
-        <IconContext.Provider value={ICON_DEFAULTS}>
-          <a
-            href="#main"
-            className="sr-only z-50 rounded-button bg-cta px-4 py-2 font-medium text-cta-fg focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
-          >
-            {t.nav.skip}
-          </a>
-          <Navigation />
-          <main id="main">
-            <Hero />
-            <About />
-            <Projects />
-            <Skills />
-            <Experience />
-            <Education />
-            <Contact />
-          </main>
-          <Footer />
-        </IconContext.Provider>
-      </LazyMotion>
-    </MotionConfig>
+    <IconContext.Provider value={ICON_DEFAULTS}>
+      <a
+        href="#main"
+        className="btn btn-primary sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-(--z-skip) focus:inline-flex focus:px-6"
+      >
+        {t.nav.skip}
+      </a>
+      <Navigation />
+      {/* The work comes straight after the introduction, then the person */}
+      <main id="main">
+        <Hero />
+        <Projects />
+        <Experience />
+        <Skills />
+        <About />
+        <Education />
+        <Contact />
+      </main>
+      <Footer />
+    </IconContext.Provider>
   );
 }

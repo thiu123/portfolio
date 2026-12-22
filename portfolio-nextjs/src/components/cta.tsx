@@ -2,16 +2,9 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import {
-  ArrowUpRightIcon,
-  CheckIcon,
-  CopyIcon,
-} from "@phosphor-icons/react";
-import { CvButtons } from "@/components/cv-buttons";
-import { SectionHeading } from "@/components/section-heading";
+import { CheckIcon, CopyIcon } from "@phosphor-icons/react";
+import { DownloadCvButton, ViewCvButton } from "@/components/cv-buttons";
 import { useLanguage } from "@/components/providers/language-provider";
-import { fadeUp, staggerContainer } from "@/lib/motion-variants";
 import {
   EMAIL,
   GITHUB_HANDLE,
@@ -42,102 +35,78 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="section">
-      <div className="container-content">
-        <SectionHeading
-          id="contact-title"
-          title={t.contact.title}
-          subtitle={
-            <>
-              <span className="font-medium text-fg">{t.contact.headline}</span>{" "}
-              {t.contact.description}
-            </>
-          }
-        />
+    <section
+      id="contact"
+      aria-labelledby="contact-title"
+      className="band mt-(--section-gap)"
+    >
+      <div className="container-content pb-20 pt-20 lg:pb-28 lg:pt-32">
+        <h2 id="contact-title" className="type-display">
+          {t.contact.headline}
+        </h2>
+        <p className="type-lead mt-5 max-w-[48ch]">{t.contact.description}</p>
 
-        <motion.div
-          className="card p-6 md:p-10"
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.3 }}
-        >
-          <motion.div
-            variants={fadeUp}
-            className="flex flex-col items-start gap-6"
-          >
-            <a
-              href={`mailto:${EMAIL}`}
-              className="link-underline text-[clamp(1.25rem,3.6vw,2.25rem)] font-semibold leading-tight tracking-[-0.02em] [overflow-wrap:anywhere]"
-            >
-              {EMAIL}
-            </a>
+        <p className="mt-12 font-display text-[clamp(1.25rem,3.4vw,2.5rem)] font-medium leading-tight tracking-(--tracking-title) lg:mt-16">
+          <a href={`mailto:${EMAIL}`} className="link [overflow-wrap:anywhere]">
+            {EMAIL}
+          </a>
+        </p>
 
-            <div className="flex flex-wrap gap-3">
-              <button
-                type="button"
-                onClick={handleCopy}
-                className="btn btn-primary"
+        <div className="mt-8 flex flex-wrap gap-3">
+          <button type="button" onClick={handleCopy} className="btn btn-primary">
+            {copied ? (
+              <CheckIcon aria-hidden className="size-[18px]" />
+            ) : (
+              <CopyIcon aria-hidden className="size-[18px]" />
+            )}
+            <span aria-live="polite">
+              {copied ? t.contact.copied : t.contact.copyEmail}
+            </span>
+          </button>
+          <ViewCvButton />
+          <DownloadCvButton />
+        </div>
+
+        <dl className="mt-16 grid gap-x-8 gap-y-6 border-t border-rule pt-8 sm:grid-cols-2 lg:mt-24 lg:grid-cols-4">
+          <div>
+            <dt className="text-sm text-muted">{t.contact.phone}</dt>
+            <dd className="mt-1">
+              <a href={PHONE_HREF} className="link">
+                {PHONE}
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt className="text-sm text-muted">{t.contact.location}</dt>
+            <dd className="mt-1">{t.contact.locationValue}</dd>
+          </div>
+          <div>
+            <dt className="text-sm text-muted">{t.contact.github}</dt>
+            <dd className="mt-1">
+              <Link
+                href={GITHUB_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link"
               >
-                {copied ? (
-                  <CheckIcon aria-hidden className="size-4" />
-                ) : (
-                  <CopyIcon aria-hidden className="size-4" />
-                )}
-                <span aria-live="polite">
-                  {copied ? t.contact.copied : t.contact.copyEmail}
-                </span>
-              </button>
-              <CvButtons />
-            </div>
-          </motion.div>
-
-          <motion.dl
-            variants={fadeUp}
-            className="mt-10 grid grid-cols-1 gap-6 border-t border-border pt-8 sm:grid-cols-2 lg:grid-cols-4"
-          >
-            <div>
-              <dt className="text-sm text-fg-dim">{t.contact.phone}</dt>
-              <dd className="mt-1.5 font-medium">
-                <a href={PHONE_HREF} className="link-underline">
-                  {PHONE}
-                </a>
-              </dd>
-            </div>
-            <div>
-              <dt className="text-sm text-fg-dim">{t.contact.location}</dt>
-              <dd className="mt-1.5 font-medium">{t.contact.locationValue}</dd>
-            </div>
-            <div>
-              <dt className="text-sm text-fg-dim">{t.contact.github}</dt>
-              <dd className="mt-1.5 font-medium">
-                <Link
-                  href={GITHUB_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="link-underline inline-flex items-center gap-1"
-                >
-                  {GITHUB_HANDLE}
-                  <ArrowUpRightIcon aria-hidden className="size-3.5" />
-                </Link>
-              </dd>
-            </div>
-            <div>
-              <dt className="text-sm text-fg-dim">{t.contact.linkedin}</dt>
-              <dd className="mt-1.5 font-medium">
-                <Link
-                  href={LINKEDIN_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="link-underline inline-flex items-center gap-1 break-all"
-                >
-                  {LINKEDIN_HANDLE.replace("linkedin.com/in/", "in/")}
-                  <ArrowUpRightIcon aria-hidden className="size-3.5 shrink-0" />
-                </Link>
-              </dd>
-            </div>
-          </motion.dl>
-        </motion.div>
+                {GITHUB_HANDLE}
+              </Link>
+            </dd>
+          </div>
+          <div>
+            <dt className="text-sm text-muted">{t.contact.linkedin}</dt>
+            <dd className="mt-1">
+              <Link
+                href={LINKEDIN_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link break-all"
+              >
+                {LINKEDIN_HANDLE.replace("linkedin.com/in/", "in/")}
+              </Link>
+            </dd>
+          </div>
+        </dl>
       </div>
     </section>
   );

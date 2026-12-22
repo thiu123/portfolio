@@ -1,197 +1,62 @@
+/* Hallmark · shape: Work First · genre: modern-minimal · theme: custom · redesign: full · job: hire · idea: "The work speaks first: a calm typographic introduction with the first real product already rising into the first screen." · vibe: "quiet, exact, young, well made"
+ * paper: oklch(98.6% 0.0015 165) · accent: oklch(47% 0.11 160) · display: Wix Madefor Display · body: Hanken Grotesk · hero: name and role as one two-line statement, small portrait at the right edge · nav: edge-aligned, name left, destinations and controls right · footer: colophon inside the closing band · imagery: the owner's product screenshots and photographs · signature: THBookStore rising into the first screen
+ * axes: light/geometric-sans/chromatic-green · posture: Restrained · modes: light+dark · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R5 V4 · weakest: S, a type-led hero could be any developer; brought the real product onto the first screen and took the accent from the owner's main tool */
+/* Hallmark · finish-review: subagent · 6 findings · 6 resolved */
+/* Hallmark · waive 44c · custom hero, portrait anchored to the right edge as a byline picture · the hero ends early on purpose so the first project screenshot rises into the first screen */
+/* Hallmark · waive 59 · one 56px seam between hero and projects, every other gap 112px or more · hero and projects read as one opening, so the first project sits close under the introduction */
+/* Hallmark · dropped {primaryUrl} · the variable was inlined in projects.tsx; both project links are still on the page */
 @import "tailwindcss";
+@import "./tokens.css";
+@import "./base.css" layer(base);
 
 /* ==========================================================================
-   DESIGN SYSTEM: soft minimalism, editorial / document style
-   Warm monochrome canvas, hairline borders, near-flat surfaces with a barely
-   there shadow, soft charcoal text and CTA, washed-out pastels reserved for
-   tags and status. No gradients. Headings are
-   semibold and moderately sized so the page reads calm, not loud.
-   Light is the default; dark mirrors it in warm charcoal.
+   Tokens live in tokens.css, element defaults in base.css. This file holds
+   only the parts several sections share; layout is Tailwind in the components.
 
-   Raw tokens live on :root (light) and html.dark (dark). `@theme inline`
-   maps them into Tailwind utilities so they resolve through var() at runtime.
-
-   Shape rule: cards 16px, buttons / controls / icon tiles 10px, media and
-   small tiles inside cards 10px, tags full pill. Nothing else.
-
-   Z-index scale: nav 40, skip link 50, toasts (sonner) above.
-   ========================================================================== */
-
-:root {
-  color-scheme: light;
-
-  --bg: #fbfbfa;
-  --bg-subtle: #f7f6f3;
-  --surface: #ffffff;
-  --nav-bg: rgba(251, 251, 250, 0.8);
-
-  /* fg 14:1, fg-dim 5.2:1 against --bg. fg-faint is decorative only. */
-  --fg: #2a2926;
-  --fg-dim: #6b6a65;
-  --fg-faint: #a8a7a2;
-
-  --border: #ecebe7;
-  --border-strong: #dcdbd6;
-
-  --cta-bg: #2a2926;
-  --cta-fg: #fbfbfa;
-  --cta-hover: #3d3c38;
-
-  --tag-neutral-bg: #f1f1ef;
-  --tag-neutral-fg: #55544f;
-  --tag-blue-bg: #e1f3fe;
-  --tag-blue-fg: #1f6c9f;
-  --tag-green-bg: #edf3ec;
-  --tag-green-fg: #346538;
-  --tag-yellow-bg: #fbf3db;
-  --tag-yellow-fg: #956400;
-
-  --shadow-soft: 0 1px 2px rgba(42, 41, 38, 0.04);
-  --shadow-lift: 0 1px 2px rgba(42, 41, 38, 0.04), 0 12px 32px -18px rgba(42, 41, 38, 0.16);
-  --window-dot: #e5e4e0;
-}
-
-html.dark {
-  color-scheme: dark;
-
-  --bg: #191919;
-  --bg-subtle: #1f1f1f;
-  --surface: #202020;
-  --nav-bg: rgba(25, 25, 25, 0.8);
-
-  /* fg 13.9:1, fg-dim 6.2:1 against --bg */
-  --fg: #e6e5e2;
-  --fg-dim: #9b9a97;
-  --fg-faint: #5f5e5b;
-
-  --border: #2c2c2b;
-  --border-strong: #3b3b39;
-
-  --cta-bg: #e6e5e2;
-  --cta-fg: #191919;
-  --cta-hover: #cfceca;
-
-  --tag-neutral-bg: #2a2a29;
-  --tag-neutral-fg: #bdbcb8;
-  --tag-blue-bg: #1c3040;
-  --tag-blue-fg: #8dc7ee;
-  --tag-green-bg: #1f3120;
-  --tag-green-fg: #9bcb98;
-  --tag-yellow-bg: #362c19;
-  --tag-yellow-fg: #e3b65c;
-
-  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.2);
-  --shadow-lift: 0 1px 2px rgba(0, 0, 0, 0.2), 0 12px 32px -18px rgba(0, 0, 0, 0.6);
-  --window-dot: #3a3a38;
-}
-
-@theme inline {
-  --color-bg: var(--bg);
-  --color-bg-subtle: var(--bg-subtle);
-  --color-surface: var(--surface);
-  --color-nav-bg: var(--nav-bg);
-
-  --color-fg: var(--fg);
-  --color-fg-dim: var(--fg-dim);
-  --color-fg-faint: var(--fg-faint);
-
-  --color-border: var(--border);
-  --color-border-strong: var(--border-strong);
-
-  --color-cta: var(--cta-bg);
-  --color-cta-fg: var(--cta-fg);
-
-  --font-sans: var(--font-mona-sans), "Helvetica Neue", system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), "SF Mono", ui-monospace, monospace;
-
-  --radius-card: 16px;
-  --radius-media: 10px;
-  --radius-button: 10px;
-}
-
-/* ==========================================================================
-   BASE
-   ========================================================================== */
-
-@layer base {
-  html {
-    scroll-behavior: smooth;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
-
-  body {
-    min-height: 100dvh;
-    font-family: var(--font-sans);
-    font-size: 16px;
-    line-height: 1.65;
-    color: var(--fg);
-    background-color: var(--bg);
-    transition: background-color 0.3s ease, color 0.3s ease;
-  }
-
-  /* Sections sit below the fixed 64px nav when reached through anchors */
-  section[id] {
-    scroll-margin-top: 4rem;
-  }
-
-  p {
-    text-wrap: pretty;
-  }
-
-  ::selection {
-    background-color: var(--tag-yellow-bg);
-    color: var(--fg);
-  }
-
-  :focus-visible {
-    outline: 2px solid var(--fg);
-    outline-offset: 3px;
-    border-radius: 6px;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-  }
-}
-
-/* ==========================================================================
-   COMPONENTS
+   Shape rule: controls 10px, pictures 14px, nothing else is boxed.
    ========================================================================== */
 
 @layer components {
   .container-content {
     width: 100%;
-    max-width: 1120px;
+    max-width: var(--container);
     margin-inline: auto;
-    padding-inline: 1.25rem;
+    padding-inline: var(--gutter);
   }
 
-  @media (min-width: 768px) {
-    .container-content {
-      padding-inline: 2rem;
-    }
-  }
-
-  /* Macro whitespace between sections */
   .section {
-    padding-block: 5.5rem;
+    padding-top: var(--section-gap);
   }
 
-  @media (min-width: 768px) {
-    .section {
-      padding-block: 7.5rem;
-    }
+  /* ── Type ── */
+  .type-display {
+    font-family: var(--font-display);
+    font-size: var(--text-display);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: var(--tracking-display);
+    word-spacing: 0.05em;
   }
 
-  /* Section headline: clear but calm, semibold with gentle tracking */
-  .heading-section {
-    font-size: clamp(2rem, 4.2vw, 3rem);
-    font-weight: 600;
-    line-height: 1.1;
-    letter-spacing: -0.025em;
+  .type-section {
+    font-size: var(--text-section);
+    line-height: 1.12;
+    letter-spacing: var(--tracking-display);
+    word-spacing: 0.05em;
+  }
+
+  .type-title {
+    font-size: var(--text-title);
+    line-height: 1.25;
+    letter-spacing: var(--tracking-title);
+    word-spacing: 0.05em;
+  }
+
+  .type-lead {
+    font-size: var(--text-lead);
+    line-height: 1.55;
+    color: var(--color-ink-2);
   }
 
   /* ── Buttons ── */
@@ -200,166 +65,146 @@ html.dark {
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    height: 2.75rem;
-    padding-inline: 1.25rem;
-    border-radius: var(--radius-button);
+    min-height: 48px;
+    padding-inline: var(--space-lg);
     border: 1px solid transparent;
-    font-size: 0.9375rem;
+    border-radius: var(--radius-control);
+    font-size: 1rem;
     font-weight: 500;
+    line-height: 1;
     white-space: nowrap;
-    box-shadow: var(--shadow-soft);
     transition:
-      background-color 0.2s ease,
-      border-color 0.2s ease,
-      transform 0.15s ease;
+      background-color var(--dur-short) var(--ease-out),
+      border-color var(--dur-short) var(--ease-out),
+      transform var(--dur-micro) var(--ease-out);
   }
 
   .btn:active {
-    transform: scale(0.98);
+    transform: translateY(1px);
+  }
+
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
   }
 
   .btn-primary {
-    background-color: var(--cta-bg);
-    color: var(--cta-fg);
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
   }
 
   .btn-primary:hover {
-    background-color: var(--cta-hover);
+    background: var(--color-accent-hover);
   }
 
-  .btn-secondary {
-    background-color: var(--surface);
-    border-color: var(--border);
-    color: var(--fg);
+  .btn-quiet {
+    border-color: var(--color-rule);
+    color: var(--color-ink);
   }
 
-  .btn-secondary:hover {
-    background-color: var(--bg-subtle);
-    border-color: var(--border-strong);
+  .btn-quiet:hover {
+    border-color: var(--color-muted);
   }
 
+  /* Square control in the nav */
   .icon-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 2.25rem;
-    height: 2.25rem;
-    border-radius: var(--radius-button);
-    border: 1px solid var(--border);
-    background-color: var(--surface);
-    color: var(--fg-dim);
-    transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-control);
+    color: var(--color-ink-2);
+    transition: background-color var(--dur-short) var(--ease-out);
   }
 
   .icon-btn:hover {
-    background-color: var(--bg-subtle);
-    color: var(--fg);
+    background: var(--color-paper-3);
   }
 
   .icon-btn:active {
-    transform: scale(0.96);
+    transform: translateY(1px);
   }
 
-  /* ── Tags: pill, small sentence case, washed-out pastel ── */
-  .tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.375rem;
-    padding: 0.3125rem 0.75rem;
-    border-radius: 9999px;
-    font-size: 0.8125rem;
-    font-weight: 500;
-    line-height: 1.125rem;
-    background-color: var(--tag-neutral-bg);
-    color: var(--tag-neutral-fg);
-  }
-
-  .tag-blue {
-    background-color: var(--tag-blue-bg);
-    color: var(--tag-blue-fg);
-  }
-
-  .tag-green {
-    background-color: var(--tag-green-bg);
-    color: var(--tag-green-fg);
-  }
-
-  .tag-yellow {
-    background-color: var(--tag-yellow-bg);
-    color: var(--tag-yellow-fg);
-  }
-
-  /* ── Soft card: hairline border, barely-there shadow, gentle lift on hover ── */
-  .card {
-    border: 1px solid var(--border);
-    border-radius: var(--radius-card);
-    background-color: var(--surface);
-    box-shadow: var(--shadow-soft);
-    transition: box-shadow 0.3s ease, border-color 0.3s ease;
-  }
-
-  .card-hover:hover {
-    box-shadow: var(--shadow-lift);
-    border-color: var(--border-strong);
-  }
-
-  /* ── Underline that fades in on hover ── */
-  .link-underline {
+  /* ── Text link: a quiet rule that takes the accent on hover ── */
+  .link {
     text-decoration-line: underline;
     text-decoration-thickness: 1px;
-    text-underline-offset: 0.25em;
-    text-decoration-color: var(--border-strong);
-    transition: text-decoration-color 0.2s ease, color 0.2s ease;
+    text-underline-offset: 0.22em;
+    text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+    transition:
+      color var(--dur-short) var(--ease-out),
+      text-decoration-color var(--dur-short) var(--ease-out);
   }
 
-  .link-underline:hover {
+  .link:hover {
+    color: var(--color-accent);
     text-decoration-color: currentColor;
   }
 
-  /* Photos are toned down to sit inside the monochrome palette */
-  .photo-muted {
-    filter: saturate(0.8) sepia(0.06);
-    transition: filter 0.4s ease;
-  }
-
-  .window-dot {
-    width: 0.5625rem;
-    height: 0.5625rem;
-    border-radius: 9999px;
-    background-color: var(--window-dot);
-  }
-
-  /* ── Marquee: the only looping motion on the page. Slow, pauses on hover,
-     edges fade into the canvas. It keeps running for reduced motion (many
-     Windows machines report it just because animation effects are off),
-     only at half speed. ── */
-  .marquee {
-    display: flex;
+  /* ── Pictures: clipped, with a hairline so light screenshots keep an edge ── */
+  .picture {
+    position: relative;
+    display: block;
     overflow: hidden;
-    user-select: none;
-    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+    border-radius: var(--radius-media);
+    background: var(--color-paper-2);
   }
 
-  .marquee-track {
-    display: flex;
-    flex-shrink: 0;
-    min-width: 100%;
-    animation: marquee 45s linear infinite;
+  .picture::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid color-mix(in oklab, var(--color-ink) 11%, transparent);
+    border-radius: inherit;
+    pointer-events: none;
+    transition: border-color var(--dur-short) var(--ease-out);
   }
 
-  .marquee:hover .marquee-track {
-    animation-play-state: paused;
+  a.picture:hover::after {
+    border-color: color-mix(in oklab, var(--color-ink) 38%, transparent);
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .marquee-track {
-      animation-duration: 90s;
+  /* ── The closing band re-points the palette for everything inside it ── */
+  .band {
+    --color-paper: var(--band);
+    --color-ink: var(--band-ink);
+    --color-ink-2: var(--band-ink-2);
+    --color-muted: var(--band-muted);
+    --color-rule: var(--band-rule);
+    --color-accent: var(--band-accent);
+    --color-accent-hover: var(--band-accent-hover);
+    --color-accent-ink: var(--band-accent-ink);
+    --color-focus: var(--band-accent);
+    background: var(--band);
+    color: var(--band-ink);
+  }
+
+  /* ── Motion: one entrance and one scroll reveal, both CSS only.
+     Without support, without script or in print the content is simply there. ── */
+  @media (prefers-reduced-motion: no-preference) {
+    .enter {
+      animation: rise var(--dur-long) var(--ease-out) backwards;
+      animation-delay: calc(var(--i, 0) * 70ms);
+    }
+
+    .menu-panel {
+      animation: rise var(--dur-short) var(--ease-out);
+    }
+
+    @supports (animation-timeline: view()) {
+      .reveal {
+        animation: rise linear backwards;
+        animation-timeline: view();
+        animation-range: entry 0px entry 180px;
+      }
     }
   }
 }
 
-@keyframes marquee {
-  to {
-    transform: translateX(-100%);
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
   }
 }

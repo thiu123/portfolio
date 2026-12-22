@@ -110,7 +110,7 @@ export const TECH_COLORS: Record<string, string> = {
   "Node.js": "#5FA04E",
   MongoDB: "#47A248",
   "SQL Server": "#CC2927",
-  Pinia: "#FFD859",
+  Pinia: "#D9A400",
   Zustand: "#8B6B4A",
   Redux: "#764ABC",
   "Chart.js": "#FF6384",

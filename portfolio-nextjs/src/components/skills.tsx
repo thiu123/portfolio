@@ -89,7 +89,7 @@ export default function Skills() {
                     <ul className="flex flex-wrap gap-x-4 gap-y-2">
                       {group.skills.map((name) => (
                         <li key={name} className="flex items-center gap-1.5">
-                          <span aria-hidden className="shrink-0 text-base text-ink" style={{ color: TECH_COLORS[name] }}>
+                          <span aria-hidden className="shrink-0 text-base" style={{ color: TECH_COLORS[name] ?? "var(--color-ink)" }}>
                             {TECH_ICONS[name]}
                           </span>
                           {name}

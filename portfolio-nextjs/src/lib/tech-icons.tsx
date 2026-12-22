@@ -33,7 +33,9 @@ import {
   SiVuedotjs,
   SiVuetify,
 } from "react-icons/si";
-import { TbApi, TbSeo } from "react-icons/tb";
+import { TbApi, TbBrandOauth, TbSeo } from "react-icons/tb";
+import { DiMsqlServer } from "react-icons/di";
+import { GiBearFace, GiPineapple } from "react-icons/gi";
 import { MdDevices } from "react-icons/md";
 
 /**
@@ -62,7 +64,10 @@ export const TECH_ICONS: Record<string, ReactNode> = {
   Nuxt: <SiNuxtdotjs />,
   "Nuxt 3": <SiNuxtdotjs />,
   Redux: <SiRedux />,
-  Pinia: <SiVuedotjs />,
+  Pinia: <GiPineapple />,
+  Zustand: <GiBearFace />,
+  "SQL Server": <DiMsqlServer />,
+  "OAuth 2.0": <TbBrandOauth />,
   TypeScript: <SiTypescript />,
   JavaScript: <SiJavascript />,
   HTML: <SiHtml5 />,
@@ -89,4 +94,42 @@ export const TECH_ICONS: Record<string, ReactNode> = {
   Express: <SiExpress />,
   Redis: <SiRedis />,
   "Socket.IO": <SiSocketdotio />,
+};
+
+/**
+ * Official brand colours. Marks that are black by brand (Next.js, Express,
+ * Shadcn/ui, Socket.IO, JWT, ...) are left out so they follow the text colour
+ * and stay visible in dark mode.
+ */
+export const TECH_COLORS: Record<string, string> = {
+  "Vue.js": "#4FC08D",
+  "Nuxt.js": "#00DC82",
+  TypeScript: "#3178C6",
+  JavaScript: "#F7DF1E",
+  React: "#61DAFB",
+  "Node.js": "#5FA04E",
+  MongoDB: "#47A248",
+  "SQL Server": "#CC2927",
+  Pinia: "#FFD859",
+  Zustand: "#8B6B4A",
+  Redux: "#764ABC",
+  "Chart.js": "#FF6384",
+  HTML5: "#E34F26",
+  CSS3: "#1572B6",
+  "Tailwind CSS": "#06B6D4",
+  Sass: "#CC6699",
+  Bootstrap: "#7952B3",
+  NestJS: "#E0234E",
+  MySQL: "#4479A1",
+  TypeORM: "#FE0803",
+  Redis: "#FF4438",
+  WebRTC: "#FF6600",
+  "OAuth 2.0": "#EB5424",
+  "Ant Design": "#1677FF",
+  Vuetify: "#1867C0",
+  "Framer Motion": "#0055FF",
+  Vite: "#646CFF",
+  Jest: "#C21325",
+  Git: "#F05032",
+  Docker: "#2496ED",
 };

@@ -1,7 +1,7 @@
 "use client";
 
 import { useLanguage } from "@/components/providers/language-provider";
-import { TECH_ICONS } from "@/lib/tech-icons";
+import { TECH_COLORS, TECH_ICONS } from "@/lib/tech-icons";
 import type { Translation } from "@/lib/i18n/dictionaries";
 
 const primary = ["Vue.js", "Nuxt.js", "TypeScript", "JavaScript"] as const;
@@ -15,7 +15,7 @@ const secondary = [
   "SQL Server",
 ] as const;
 
-// Everything else, set as plain text so it can be skimmed or skipped
+// Everything else, set small so it can be skimmed or skipped
 const supporting: readonly {
   id: keyof Translation["skills"]["categories"];
   skills: readonly string[];
@@ -57,7 +57,7 @@ export default function Skills() {
                   key={name}
                   className="flex items-center gap-4 border-t border-rule py-4 font-display text-[clamp(1.625rem,1.2vw+1.2rem,2.25rem)] font-medium leading-tight tracking-(--tracking-title)"
                 >
-                  <span aria-hidden className="text-[0.72em] text-accent">
+                  <span aria-hidden className="text-[0.72em]" style={{ color: TECH_COLORS[name] }}>
                     {TECH_ICONS[name]}
                   </span>
                   {name}
@@ -70,7 +70,10 @@ export default function Skills() {
             </h3>
             <ul className="mt-3 grid grid-cols-2 gap-x-8 gap-y-2 sm:grid-cols-3">
               {secondary.map((name) => (
-                <li key={name} className="text-lg">
+                <li key={name} className="flex items-center gap-2.5 text-lg">
+                  <span aria-hidden className="shrink-0" style={{ color: TECH_COLORS[name] }}>
+                    {TECH_ICONS[name]}
+                  </span>
                   {name}
                 </li>
               ))}
@@ -82,8 +85,17 @@ export default function Skills() {
                   <dt className="text-sm font-semibold">
                     {t.skills.categories[group.id]}
                   </dt>
-                  <dd className="mt-1 text-sm text-muted">
-                    {group.skills.join(", ")}
+                  <dd className="mt-2 text-sm text-muted">
+                    <ul className="flex flex-wrap gap-x-4 gap-y-2">
+                      {group.skills.map((name) => (
+                        <li key={name} className="flex items-center gap-1.5">
+                          <span aria-hidden className="shrink-0 text-base text-ink" style={{ color: TECH_COLORS[name] }}>
+                            {TECH_ICONS[name]}
+                          </span>
+                          {name}
+                        </li>
+                      ))}
+                    </ul>
                   </dd>
                 </div>
               ))}

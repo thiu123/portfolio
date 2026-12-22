@@ -32,9 +32,9 @@ const en = {
   hero: {
     availability: "Open to new opportunities",
     location: "Ho Chi Minh City, Vietnam",
-    role: "Frontend developer who ships product.",
+    role: "Frontend developer, growing into full-stack.",
     description:
-      "2 years with Vue 3 and Nuxt 3, plus full-stack projects in Next.js and NestJS with real-time features and online payments.",
+      "I have spent 2 years building production interfaces with Vue\u00a03 and Nuxt\u00a03. Outside work I am going deeper into backend with NestJS, SQL and real-time systems.",
     viewWork: "View work",
     getInTouch: "Get in touch",
   },
@@ -44,15 +44,15 @@ const en = {
   },
   about: {
     title: "About me",
-    subtitle: "Frontend engineer, product-minded, detail-obsessed.",
+    subtitle: "Frontend by profession, backend in progress.",
     portraitAlt: "Portrait of Bui Trung Hieu",
     photoAlt: "Bui Trung Hieu at a mountain lookout above the city at night",
     paragraphLead:
-      "I’m a frontend developer who treats every interface as a product, not just a screen.",
+      "Frontend is my specialty. Backend is what I am working on to become a full-stack developer.",
     paragraphOne:
-      "I started building for the web at university, where interactive UI became the thing I couldn’t stop tinkering with. At work I ship Vue 3 and Nuxt 3, from website templates to an ecommerce admin dashboard; on my own time I build full-stack apps with React, Next.js, TypeScript and NestJS.",
+      "At Smart Digitech I work in Vue\u00a03 and Nuxt\u00a03, on website templates and a multi-store ecommerce dashboard with orders, inventory, shipping and POS. I wrote most of that dashboard’s frontend, so much of my day goes into complex forms, large tables and keeping shared components consistent.",
     paragraphTwo:
-      "Great frontend work is invisible. Users should feel the quality without ever noticing the craft.",
+      "I learn backend by building complete products. THBookStore covered payments, stock and file access control; Realtime Chat covered WebSockets, WebRTC and token-based authentication. Both run on NestJS, one with MongoDB and the other with MySQL.",
     metrics: {
       experience: "Years of professional experience",
       templates: "Website templates built",
@@ -61,7 +61,7 @@ const en = {
   },
   projects: {
     title: "Projects",
-    subtitle: "Things I have designed, built and shipped.",
+    subtitle: "Two full-stack projects, from interface to database.",
     viewAll: "All projects on GitHub",
     live: "Live demo",
     source: "Source code",
@@ -69,28 +69,28 @@ const en = {
       "book-store": {
         title: "THBookStore",
         description:
-          "My final-year project: a store for print books and eBooks with reviews, vouchers and an admin panel.",
+          "My final-year project: an online store for print books and eBooks, with an in-browser reader, vouchers, reviews and an admin panel for stock and orders.",
         highlights: [
-          "Full eBooks are streamed to buyers only.",
-          "VNPay, MoMo and COD payments are verified and settled once.",
-          "A Gemini advisor recommends only titles in the catalogue.",
+          "Full eBooks stream through the API to buyers only; everyone else gets a preview.",
+          "VNPay and MoMo callbacks are checked for signature and amount, and each payment settles once.",
+          "The Gemini book advisor recommends only titles in the catalogue.",
         ],
       },
       "realtime-chat": {
         title: "Realtime Chat",
         description:
-          "A Slack-style team messaging app: channels with admin permissions, direct messages, reactions, pins, search and file attachments.",
+          "A Slack-style messaging app for teams, with public and private channels, direct messages, replies, reactions, search and file sharing.",
         highlights: [
-          "Voice and video calls over WebRTC.",
-          "Presence and read receipts.",
-          "Rotating refresh tokens and rate limiting.",
+          "Voice and video calls over WebRTC, with Socket.IO for signalling.",
+          "Online presence, typing indicators and read receipts in real time.",
+          "Rotating refresh tokens with reuse detection, plus rate limiting on sign-in.",
         ],
       },
     },
   },
   skills: {
     title: "Skills",
-    subtitle: "The tools I use to build modern web applications.",
+    subtitle: "Vue and Nuxt at work, React and NestJS in my own projects.",
     primary: "Main stack",
     secondary: "Also work with",
     categories: {
@@ -102,7 +102,7 @@ const en = {
   },
   experience: {
     title: "Experience",
-    subtitle: "Where I have worked and what I shipped there.",
+    subtitle: "Two years of frontend work on products with real customers.",
     items: {
       "smart-digitech": {
         period: "Jun 2025 - Present",
@@ -145,7 +145,7 @@ const en = {
   },
   education: {
     title: "Education",
-    subtitle: "Where I studied and what I have been certified in.",
+    subtitle: "My degree, certifications and English level.",
     degree: {
       field: "BSc (Hons) Computing",
       period: "Jan 2022 - Jan 2026",
@@ -174,9 +174,9 @@ const en = {
   },
   contact: {
     title: "Contact",
-    headline: "Let’s work together.",
+    headline: "Let’s talk.",
     description:
-      "I’m currently looking for new opportunities. My inbox is always open for a question or a good project.",
+      "I am looking for a frontend role, ideally on a team where I can also take on backend work. Email is the quickest way to reach me.",
     copyEmail: "Copy email",
     copied: "Copied",
     copySuccess: "Email address copied to clipboard",
@@ -219,9 +219,9 @@ const vi: Translation = {
   hero: {
     availability: "Sẵn sàng cho cơ hội mới",
     location: "TP. Hồ Chí Minh, Việt Nam",
-    role: "Lập trình viên frontend tạo ra sản phẩm thật.",
+    role: "Frontend developer, đang tiến tới fullstack.",
     description:
-      "2 năm làm Vue 3 và Nuxt 3, cùng các dự án full-stack bằng Next.js và NestJS có tính năng realtime và thanh toán online.",
+      "Tôi có 2 năm xây dựng giao diện cho sản phẩm thực tế bằng Vue\u00a03 và Nuxt\u00a03. Ngoài công việc, tôi tập trung học sâu backend với NestJS, SQL và hệ thống realtime.",
     viewWork: "Xem dự án",
     getInTouch: "Liên hệ",
   },
@@ -231,15 +231,15 @@ const vi: Translation = {
   },
   about: {
     title: "Về tôi",
-    subtitle: "Lập trình viên frontend, tư duy sản phẩm, tỉ mỉ từng chi tiết.",
+    subtitle: "Chuyên frontend, đang mở rộng sang backend.",
     portraitAlt: "Ảnh chân dung Bui Trung Hieu",
     photoAlt: "Bui Trung Hieu trên đài ngắm cảnh, phía sau là thành phố về đêm",
     paragraphLead:
-      "Tôi là một lập trình viên frontend, luôn xem mỗi giao diện là một sản phẩm chứ không chỉ là một màn hình.",
+      "Frontend là chuyên môn chính của tôi. Backend là phần tôi đang đầu tư để trở thành fullstack developer.",
     paragraphOne:
-      "Tôi bắt đầu làm web từ thời đại học, khi giao diện tương tác trở thành thứ tôi mày mò mãi không chán. Ở công ty tôi làm với Vue 3 và Nuxt 3, từ template website đến dashboard quản trị ecommerce; ngoài giờ tôi xây dựng các ứng dụng full-stack bằng React, Next.js, TypeScript và NestJS.",
+      "Tại Smart Digitech, tôi dùng Vue\u00a03 và Nuxt\u00a03 để làm template website và dashboard ecommerce đa cửa hàng, gồm đơn hàng, kho, vận chuyển và POS. Tôi viết phần lớn frontend của dashboard này, nên công việc hằng ngày xoay quanh form phức tạp, bảng dữ liệu lớn và việc giữ các component dùng chung nhất quán.",
     paragraphTwo:
-      "Frontend tốt là thứ người dùng không nhận ra. Họ chỉ cần cảm nhận được chất lượng mà không phải để ý đến kỹ thuật phía sau.",
+      "Tôi học backend bằng cách làm sản phẩm hoàn chỉnh. Với THBookStore, tôi xử lý thanh toán, tồn kho và quyền truy cập file. Với Realtime Chat, tôi làm việc với WebSocket, WebRTC và xác thực bằng token. Cả hai đều chạy trên NestJS, một dự án dùng MongoDB, dự án còn lại dùng MySQL.",
     metrics: {
       experience: "Năm kinh nghiệm đi làm",
       templates: "Template website đã làm",
@@ -248,7 +248,7 @@ const vi: Translation = {
   },
   projects: {
     title: "Dự án",
-    subtitle: "Những sản phẩm tôi đã thiết kế, xây dựng và đưa vào sử dụng.",
+    subtitle: "Hai dự án fullstack, làm từ giao diện đến cơ sở dữ liệu.",
     viewAll: "Tất cả dự án trên GitHub",
     live: "Xem demo",
     source: "Mã nguồn",
@@ -256,28 +256,28 @@ const vi: Translation = {
       "book-store": {
         title: "THBookStore",
         description:
-          "Đồ án tốt nghiệp: cửa hàng bán sách giấy và eBook có đánh giá, voucher và trang quản trị.",
+          "Đồ án tốt nghiệp: cửa hàng trực tuyến bán sách giấy và eBook, có trình đọc sách trên web, voucher, đánh giá và trang quản trị kho, đơn hàng.",
         highlights: [
-          "eBook đầy đủ chỉ stream cho người đã mua.",
-          "Thanh toán VNPay, MoMo và COD được xác minh và chỉ ghi nhận một lần.",
-          "Trợ lý Gemini chỉ gợi ý sách có trong kho.",
+          "Bản eBook đầy đủ được stream qua API cho người đã mua, người khác chỉ xem được bản đọc thử.",
+          "Callback của VNPay và MoMo được kiểm tra chữ ký và số tiền, mỗi giao dịch chỉ ghi nhận một lần.",
+          "Trợ lý Gemini chỉ gợi ý những sách cửa hàng đang có.",
         ],
       },
       "realtime-chat": {
         title: "Realtime Chat",
         description:
-          "Ứng dụng nhắn tin nhóm kiểu Slack: kênh có phân quyền admin, nhắn tin riêng, reaction, ghim, tìm kiếm và đính kèm file.",
+          "Ứng dụng nhắn tin cho nhóm làm việc theo kiểu Slack, có kênh công khai và riêng tư, tin nhắn trực tiếp, trả lời, reaction, tìm kiếm và gửi file.",
         highlights: [
-          "Gọi thoại và video qua WebRTC.",
-          "Trạng thái online và đã xem.",
-          "Refresh token xoay vòng và rate limit.",
+          "Gọi thoại và video qua WebRTC, signalling bằng Socket.IO.",
+          "Trạng thái online, đang gõ và đã xem cập nhật theo thời gian thực.",
+          "Refresh token xoay vòng, phát hiện token bị dùng lại và giới hạn tần suất đăng nhập.",
         ],
       },
     },
   },
   skills: {
     title: "Kỹ năng",
-    subtitle: "Những công cụ tôi dùng để xây dựng ứng dụng web hiện đại.",
+    subtitle: "Vue và Nuxt trong công việc, React và NestJS trong dự án cá nhân.",
     primary: "Stack chính",
     secondary: "Cũng sử dụng",
     categories: {
@@ -289,7 +289,7 @@ const vi: Translation = {
   },
   experience: {
     title: "Kinh nghiệm",
-    subtitle: "Nơi tôi đã làm việc và những gì tôi đã xây dựng.",
+    subtitle: "Hai năm làm frontend cho các sản phẩm có khách hàng thật.",
     items: {
       "smart-digitech": {
         period: "06/2025 - Hiện tại",
@@ -332,7 +332,7 @@ const vi: Translation = {
   },
   education: {
     title: "Học vấn",
-    subtitle: "Nơi tôi đã học và các chứng chỉ tôi đạt được.",
+    subtitle: "Bằng đại học, chứng chỉ và trình độ tiếng Anh.",
     degree: {
       field: "BSc (Hons) Computing",
       period: "01/2022 - 01/2026",
@@ -361,9 +361,9 @@ const vi: Translation = {
   },
   contact: {
     title: "Liên hệ",
-    headline: "Cùng hợp tác nhé.",
+    headline: "Hãy liên hệ với tôi.",
     description:
-      "Tôi đang tìm kiếm những cơ hội mới. Hộp thư của tôi luôn mở cho một câu hỏi hoặc một dự án thú vị.",
+      "Tôi đang tìm vị trí frontend, ưu tiên những nơi có cơ hội tham gia cả backend. Email là cách liên hệ nhanh nhất.",
     copyEmail: "Sao chép email",
     copied: "Đã chép",
     copySuccess: "Đã sao chép địa chỉ email",

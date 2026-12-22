@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://portfolio-pied-beta-32.vercel.app"),
   title: "Bui Trung Hieu | Frontend Developer",
   description:
-    "Frontend Developer building responsive, SEO-friendly web apps with Vue 3, Nuxt 3, React and Next.js. Projects, experience and skills.",
+    "Frontend developer with 2 years in Vue 3 and Nuxt 3, growing into full-stack with NestJS. Projects, experience and skills.",
   keywords: [
     "Frontend Developer",
     "React",
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Bui Trung Hieu | Frontend Developer",
     description:
-      "Frontend Developer specializing in React, Next.js, Vue.js, and modern web technologies.",
+      "Frontend developer with 2 years in Vue 3 and Nuxt 3, growing into full-stack with NestJS.",
     type: "website",
   },
 };

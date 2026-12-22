@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useLanguage } from "@/components/providers/language-provider";
 import { OWNER_NAME } from "@/lib/site";
 
@@ -14,9 +13,9 @@ export default function Footer() {
         <p>
           © {new Date().getFullYear()} {OWNER_NAME}. {t.footer.builtWith}.
         </p>
-        <Link href="#home" className="link self-start">
+        <a href="#home" className="link self-start">
           {t.footer.backToTop}
-        </Link>
+        </a>
       </div>
     </footer>
   );

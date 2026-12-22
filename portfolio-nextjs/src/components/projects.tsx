@@ -54,6 +54,7 @@ function ProjectShot({
       rel="noopener noreferrer"
       tabIndex={-1}
       aria-hidden
+      data-grow
       className={`picture ${className}`}
     >
       <Image
@@ -184,7 +185,7 @@ export default function Projects() {
                   project={project}
                   title={copy.title}
                   lead={false}
-                  className="reveal aspect-[4/5] sm:aspect-[16/10] lg:order-2 lg:col-span-8"
+                  className="aspect-[4/5] sm:aspect-[16/10] lg:order-2 lg:col-span-8"
                 />
                 <div className="reveal space-y-4 lg:col-span-4 lg:pr-4">
                   <ProjectTitle project={project} title={copy.title} />

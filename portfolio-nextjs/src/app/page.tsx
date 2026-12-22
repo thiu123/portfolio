@@ -10,6 +10,7 @@ import Education from "@/components/education";
 import Contact from "@/components/cta";
 import Footer from "@/components/footer";
 import Navigation from "@/components/navigation";
+import { ScrollEffects } from "@/components/scroll-effects";
 import { useLanguage } from "@/components/providers/language-provider";
 
 // One icon weight for the whole page
@@ -38,6 +39,7 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
+      <ScrollEffects />
     </IconContext.Provider>
   );
 }

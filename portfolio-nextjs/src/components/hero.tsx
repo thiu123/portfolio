@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { DownloadCvLink, ViewCvButton } from "@/components/cv-buttons";
 import { useLanguage } from "@/components/providers/language-provider";
 import { OWNER_NAME } from "@/lib/site";
@@ -35,18 +34,18 @@ export default function Hero() {
           </span>
           <figcaption className="text-sm leading-normal">
             <span className="block text-muted">{t.hero.location}</span>
-            <Link href="#contact" className="link font-medium text-accent">
+            <a href="#contact" className="link font-medium text-accent">
               {t.hero.availability}
-            </Link>
+            </a>
           </figcaption>
         </figure>
 
         <div className="enter md:col-start-1 [--i:2]">
           <p className="type-lead max-w-[52ch]">{t.hero.description}</p>
           <div className="mt-6 flex flex-wrap items-center gap-3">
-            <Link href="#projects" className="btn btn-primary">
+            <a href="#projects" className="btn btn-primary">
               {t.hero.viewWork}
-            </Link>
+            </a>
             <ViewCvButton />
             <DownloadCvLink />
           </div>

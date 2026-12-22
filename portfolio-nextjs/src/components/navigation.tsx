@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import { motion, useReducedMotion } from "framer-motion";
+import { ScrollProgress } from "@/components/scroll-progress";
 import { ListIcon, XIcon } from "@phosphor-icons/react";
 import { EMAIL, OWNER_NAME } from "@/lib/site";
 import { useLanguage } from "@/components/providers/language-provider";
@@ -29,6 +30,7 @@ export default function Navigation() {
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("#home");
   const { t } = useLanguage();
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -88,13 +90,13 @@ export default function Navigation() {
     >
       <nav aria-label="Primary" className="container-content">
         <div className="flex h-(--nav-height) items-center justify-between gap-6">
-          <Link
+          <a
             href="#home"
             onClick={() => setIsOpen(false)}
             className="whitespace-nowrap font-display text-[1.125rem] font-semibold tracking-(--tracking-title)"
           >
             {OWNER_NAME}
-          </Link>
+          </a>
 
           <div className="flex items-center gap-1 lg:gap-6">
             <ul className="hidden items-center lg:flex">
@@ -102,15 +104,28 @@ export default function Navigation() {
                 const active = activeSection === item.href;
                 return (
                   <li key={item.href}>
-                    <Link
+                    <a
                       href={item.href}
                       aria-current={active ? "true" : undefined}
-                      className={`block whitespace-nowrap px-3 py-2.5 text-sm transition-colors duration-200 hover:text-ink ${
+                      className={`relative block whitespace-nowrap px-3 py-2.5 text-sm transition-colors duration-200 hover:text-ink ${
                         active ? "text-accent" : "text-muted"
                       }`}
                     >
                       {t.nav[item.key]}
-                    </Link>
+                      {active && (
+                        <motion.span
+                          aria-hidden
+                          layoutId="nav-underline"
+                          className="absolute inset-x-3 bottom-1 h-px"
+                          style={{ background: "var(--color-accent)" }}
+                          transition={
+                            reduceMotion
+                              ? { duration: 0 }
+                              : { type: "spring", stiffness: 380, damping: 32 }
+                          }
+                        />
+                      )}
+                    </a>
                   </li>
                 );
               })}
@@ -141,11 +156,12 @@ export default function Navigation() {
           <div
             id="mobile-menu"
             className="menu-panel absolute inset-x-0 top-full flex h-[calc(100dvh-var(--nav-height))] flex-col justify-between gap-10 overflow-y-auto bg-paper px-(--gutter) pb-10 pt-4 lg:hidden"
+            data-lenis-prevent
           >
             <ul>
               {navItems.map((item) => (
                 <li key={item.href} className="border-b border-rule">
-                  <Link
+                  <a
                     href={item.href}
                     onClick={() => setIsOpen(false)}
                     className={`block py-3.5 font-display text-[1.75rem] font-medium leading-tight tracking-(--tracking-title) ${
@@ -153,7 +169,7 @@ export default function Navigation() {
                     }`}
                   >
                     {t.nav[item.key]}
-                  </Link>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -163,6 +179,7 @@ export default function Navigation() {
           </div>
         )}
       </nav>
+      <ScrollProgress />
     </header>
   );
 }

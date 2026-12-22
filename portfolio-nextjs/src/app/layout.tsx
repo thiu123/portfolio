@@ -5,6 +5,7 @@ import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { LanguageProvider } from "@/components/providers/language-provider";
+import { SmoothScrollProvider } from "@/components/providers/smooth-scroll-provider";
 
 // Both faces draw Vietnamese diacritics natively, which the VI version needs.
 const display = Wix_Madefor_Display({
@@ -55,7 +56,7 @@ export default function RootLayout({
       <body>
         <ThemeProvider>
           <LanguageProvider>
-            {children}
+            <SmoothScrollProvider>{children}</SmoothScrollProvider>
             <Toaster position="bottom-center" />
           </LanguageProvider>
         </ThemeProvider>

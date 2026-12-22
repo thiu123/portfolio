@@ -51,7 +51,7 @@ export default function Skills() {
 
           <div className="lg:col-span-7">
             <h3 className="font-body text-md font-semibold">{t.skills.primary}</h3>
-            <ul className="mt-4 grid gap-x-8 sm:grid-cols-2">
+            <ul data-stagger className="mt-4 grid gap-x-8 sm:grid-cols-2">
               {primary.map((name) => (
                 <li
                   key={name}
@@ -68,7 +68,7 @@ export default function Skills() {
             <h3 className="mt-12 font-body text-md font-semibold">
               {t.skills.secondary}
             </h3>
-            <ul className="mt-3 grid grid-cols-2 gap-x-8 gap-y-2 sm:grid-cols-3">
+            <ul data-stagger className="mt-3 grid grid-cols-2 gap-x-8 gap-y-2 sm:grid-cols-3">
               {secondary.map((name) => (
                 <li key={name} className="flex items-center gap-2.5 text-lg">
                   <span aria-hidden className="shrink-0" style={{ color: TECH_COLORS[name] }}>
@@ -86,7 +86,7 @@ export default function Skills() {
                     {t.skills.categories[group.id]}
                   </dt>
                   <dd className="mt-2 text-sm text-muted">
-                    <ul className="flex flex-wrap gap-x-4 gap-y-2">
+                    <ul data-stagger className="flex flex-wrap gap-x-4 gap-y-2">
                       {group.skills.map((name) => (
                         <li key={name} className="flex items-center gap-1.5">
                           <span aria-hidden className="shrink-0 text-base" style={{ color: TECH_COLORS[name] ?? "var(--color-ink)" }}>

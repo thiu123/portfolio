@@ -4,7 +4,7 @@ import { useLanguage } from "@/components/providers/language-provider";
 import { TECH_COLORS, TECH_ICONS } from "@/lib/tech-icons";
 import type { Translation } from "@/lib/i18n/dictionaries";
 
-const primary = ["Vue.js", "Nuxt.js", "TypeScript", "JavaScript"] as const;
+export const primary = ["Vue.js", "Nuxt.js", "TypeScript", "JavaScript"] as const;
 
 const secondary = [
   "React",

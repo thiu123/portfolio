@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Bui Trung Hieu - Frontend Developer CV</title>
+<!-- Source of public/Bui-Trung-Hieu-Frontend-Developer-CV.pdf.
+     Rebuild (from this folder's parent, one line):
+     chrome --headless --no-pdf-header-footer --print-to-pdf="%CD%\public\Bui-Trung-Hieu-Frontend-Developer-CV.pdf" "%CD%\cv\cv.html" -->
+<style>
+  @page { size: A4; margin: 11mm 13mm; }
+  body { margin: 0; font: 10.2pt/1.24 "Times New Roman", serif; color: #000; }
+  a { color: inherit; text-decoration: none; }
+  h1 { margin: 0; font-size: 18pt; text-align: center; }
+  header p { margin: 1px 0 0; text-align: center; }
+  h2 { margin: 7px 0 3px; font-size: 11pt; text-align: center; border-bottom: 1px solid #000; }
+  .row { display: flex; justify-content: space-between; gap: 12px; }
+  .row > :last-child { white-space: nowrap; }
+  h3 { margin: 3px 0 0; font-size: inherit; font-style: italic; }
+  ul { margin: 0; padding-left: 16px; }
+  p { margin: 0; }
+  .entry + .entry { margin-top: 5px; }
+</style>
+
+<header>
+  <h1>Bui Trung Hieu</h1>
+  <p>Ho Chi Minh City, Vietnam • +84 971 450 800 • <a href="mailto:buitrunghieu.dev@gmail.com">buitrunghieu.dev@gmail.com</a></p>
+  <p><a href="https://buitrunghieu-portfolio.vercel.app/">buitrunghieu-portfolio.vercel.app</a> • <a href="https://linkedin.com/in/bui-hieu-b84b2b277">linkedin.com/in/bui-hieu-b84b2b277</a> • <a href="https://github.com/thiu123">github.com/thiu123</a></p>
+</header>
+
+<h2>Education</h2>
+<div class="row"><b>University of Greenwich (Vietnam)</b><span>Ho Chi Minh City, Vietnam</span></div>
+<div class="row"><span>BSc (Hons) Computing. Final-year project: THBookStore (see Projects)</span><span>Jan 2022 – Jan 2026</span></div>
+
+<h2>Experience</h2>
+<div class="entry">
+  <div class="row"><b>Smart Digitech</b><span>Ho Chi Minh City, Vietnam</span></div>
+  <div class="row"><i>Frontend Developer</i><span>Jun 2025 – Present</span></div>
+
+  <div class="row"><h3>Multi-tenant ecommerce admin dashboard (Vue 3, TypeScript, Vite, Pinia, Ant Design Vue)</h3><span>Mar 2026 – Dec 2026</span></div>
+  <ul>
+    <li>Developed most of the frontend of a shop back office embedded as an iframe in the Newzen platform: about 90% of 705 commits, 369 Vue components, 67 routes and 40 Pinia stores</li>
+    <li>Built catalog (multi-option variants, auto-saving inline edits, SKU/barcode validation), inventory (purchase orders, transfers, approved stock counts, oversell handling) and website, POS and sales-staff orders with returns and refunds</li>
+    <li>Delivered customer profiles, wholesale pricing, discounts, buy-X-get-Y promotions, reports, and tax, payment, shipping zone and POS settings</li>
+    <li>Integrated UPS, FedEx and GHTK shipping rates, Ably real-time notifications and a CopilotKit AI chat assistant</li>
+    <li>Built a shared data table and unsaved-changes guard, background Excel import/export with live progress, per-tab iframe authentication, dark mode, Vietnamese/English localisation, mobile layouts and barcode PDF printing</li>
+  </ul>
+
+  <h3>Website templates (Nuxt 3, Vue 3, Tailwind CSS)</h3>
+  <ul>
+    <li>Built and customised 20+ responsive templates for a platform serving about 4,000 clients, including nail salons, restaurants, dental, automotive, electronics and pets</li>
+    <li>Developed shared components and contact form, analytics and SEO plugins reused across all templates</li>
+    <li>Optimised templates for SEO, load speed and accessibility, and resolved client-reported UI bugs</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="row"><b>PloggVN</b><span>Ho Chi Minh City, Vietnam</span></div>
+  <div class="row"><i>Frontend Developer</i><span>Nov 2024 – May 2025</span></div>
+  <ul>
+    <li>Built and maintained responsive interfaces for two web products, Inservio and Synode</li>
+    <li>Delivered features from product requirements and integrated the frontend with backend APIs</li>
+    <li>Improved frontend performance and ran QA and UI validation to keep releases stable</li>
+  </ul>
+</div>
+
+<h2>Projects</h2>
+<div class="entry">
+  <div class="row"><span><b>Realtime Chat</b>, Slack-style team messaging app · <a href="https://github.com/thiu123/realtime-chat">github.com/thiu123/realtime-chat</a></span><span>Dec 2025 – Present</span></div>
+  <ul>
+    <li>Developed public and private channels, direct messages, replies, reactions, pins, search and file attachments</li>
+    <li>Implemented voice and video calls with WebRTC and Socket.IO signalling, plus typing indicators, presence and read receipts</li>
+    <li>Secured the app with rotating refresh tokens and reuse detection, authenticated sockets, rate limiting and user blocking</li>
+  </ul>
+  <p><i>Tech: Next.js, React, TypeScript, Zustand, Tailwind CSS, NestJS, Socket.IO, WebRTC, MySQL, TypeORM, Jest, Docker</i></p>
+</div>
+<div class="entry">
+  <div class="row"><span><b>THBookStore</b>, print and eBook store · <a href="https://github.com/thiu123/project_final">github.com/thiu123/project_final</a></span><span>Jun 2025 – Oct 2026</span></div>
+  <ul>
+    <li>Engineered a store with search, reviews, vouchers and Google sign-in; later migrated the backend from Express to NestJS</li>
+    <li>Restricted full eBooks to buyers by streaming files through the API, with auto-generated previews of up to 20 pages</li>
+    <li>Integrated VNPay, MoMo and cash on delivery, verifying signatures and amounts and settling each payment only once</li>
+    <li>Added a Gemini book advisor that uses tool calling to recommend only catalogue titles, with Redis rate limiting</li>
+    <li>Designed an admin panel for books, orders, inventory and users, with sales statistics and real-time new-order alerts</li>
+  </ul>
+  <p><i>Tech: Nuxt 3, TypeScript, Pinia, Tailwind CSS, NestJS, MongoDB, Redis, Socket.IO, Cloudinary, VNPay, MoMo, Gemini API</i></p>
+</div>
+
+<h2>Skills &amp; Certifications</h2>
+<p><b>Languages:</b> JavaScript (ES6+), TypeScript, HTML5, CSS3</p>
+<p><b>Frontend:</b> Vue 3, Nuxt 3, React, Next.js, Pinia, Zustand, Redux, Tailwind CSS, Sass, Bootstrap, Vuetify, Ant Design Vue, shadcn/ui, Vite, Chart.js</p>
+<p><b>Backend:</b> Node.js, NestJS, Express, MySQL, SQL Server, TypeORM, MongoDB, Redis, Socket.IO, WebRTC, REST APIs, JWT, OAuth 2.0</p>
+<p><b>Practices &amp; tools:</b> Responsive design, SEO, web performance, accessibility, Jest, Git, GitHub, Docker, Agile</p>
+<p><b>Certifications:</b> <a href="https://www.udemy.com/certificate/UC-8a754403-a353-4290-9a3e-ec6c1cdfbfb7/"><u>The Complete Full-Stack Web Development Bootcamp</u></a>, Udemy (Sep 2026); <a href="https://www.freecodecamp.org/certification/fcc-84c38982-ed2b-41e7-997f-c5469638419d/responsive-web-design"><u>Responsive Web Design</u></a>, freeCodeCamp (Jun 2025)</p>
+<p><b>English:</b> VSTEP B2</p>
+</html>

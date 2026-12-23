@@ -13,6 +13,8 @@ interface Project {
   /** Phones crop into the screenshot instead of shrinking it; this picks the part */
   phoneCrop: string;
   technologies: readonly string[];
+  /** Client, API, database: the order a request travels */
+  architecture: readonly [string, string, string];
   githubUrl: string;
   /** Only set when a deployed demo exists, separate from the repository */
   liveUrl?: string;
@@ -24,6 +26,7 @@ const projects: readonly Project[] = [
     image: "/book_store.jpg",
     phoneCrop: "max-sm:object-[88%_0%]",
     technologies: ["Nuxt 3", "TypeScript", "Pinia", "Tailwind CSS", "NestJS", "MongoDB", "Redis", "Socket.IO", "Gemini API"],
+    architecture: ["Nuxt 3", "NestJS", "MongoDB · Redis"],
     githubUrl: "https://github.com/thiu123/project_final",
   },
   {
@@ -31,6 +34,7 @@ const projects: readonly Project[] = [
     image: "/realtime_chat_app.jpg",
     phoneCrop: "max-sm:object-[52%_0%]",
     technologies: ["Next.js", "TypeScript", "Zustand", "NestJS", "Socket.IO", "WebRTC", "MySQL", "TypeORM", "Docker"],
+    architecture: ["Next.js", "NestJS · Socket.IO", "MySQL"],
     githubUrl: "https://github.com/thiu123/realtime-chat",
   },
 ];
@@ -127,6 +131,39 @@ function Highlights({ items }: { items: readonly string[] }) {
   );
 }
 
+const layers = ["Client", "API", "Database"] as const;
+
+/** Stacks in a narrow column and runs left to right in a wide one. */
+function Architecture({ project }: { project: Project }) {
+  const { t } = useLanguage();
+
+  return (
+    <div className="@container">
+      <ol
+        aria-label={t.projects.architecture}
+        className="flex flex-col gap-2 font-mono text-sm @lg:flex-row @lg:items-center"
+      >
+        {project.architecture.map((name, index) => (
+          <li key={name} className="contents">
+            {index > 0 && (
+              <span aria-hidden className="self-center text-muted @max-lg:rotate-90">
+                →
+              </span>
+            )}
+            <span
+              className="arch-node flex-1 rounded-(--radius-control) border px-3 py-2"
+              style={{ "--i": index } as React.CSSProperties}
+            >
+              <span className="block text-muted">{layers[index]}</span>
+              {name}
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
 export default function Projects() {
   const { t } = useLanguage();
 
@@ -171,6 +208,9 @@ export default function Projects() {
                       <Highlights items={copy.highlights} />
                     </div>
                   </div>
+                  <div className="mt-8">
+                    <Architecture project={project} />
+                  </div>
                 </article>
               );
             }
@@ -190,6 +230,7 @@ export default function Projects() {
                   <ProjectTitle project={project} title={copy.title} />
                   <p className="text-ink-2">{copy.description}</p>
                   <Highlights items={copy.highlights} />
+                  <Architecture project={project} />
                   <p className="text-sm text-muted">{technologies}</p>
                   <ProjectLinks project={project} />
                 </div>

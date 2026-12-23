@@ -20,7 +20,7 @@ const body = Hanken_Grotesk({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://portfolio-pied-beta-32.vercel.app"),
+  metadataBase: new URL("https://buitrunghieu-portfolio.vercel.app"),
   title: "Bui Trung Hieu | Frontend Developer",
   description:
     "Frontend developer with 2 years in Vue 3 and Nuxt 3, growing into full-stack with NestJS. Projects, experience and skills.",

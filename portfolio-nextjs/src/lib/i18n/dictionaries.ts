@@ -37,6 +37,7 @@ const en = {
       "I have spent 2 years building production interfaces with Vue\u00a03 and Nuxt\u00a03. Outside work I am going deeper into backend with NestJS, SQL and real-time systems.",
     viewWork: "View work",
     getInTouch: "Get in touch",
+    terminal: "Quick facts terminal",
   },
   cv: {
     view: "View CV",
@@ -65,6 +66,7 @@ const en = {
     viewAll: "All projects on GitHub",
     live: "Live demo",
     source: "Source code",
+    architecture: "Architecture",
     items: {
       "book-store": {
         title: "THBookStore",
@@ -117,12 +119,14 @@ const en = {
             ],
           },
           {
-            title: "Multi-store ecommerce admin dashboard",
+            title: "Multi-tenant ecommerce admin dashboard (Frontend Developer, Mar - Dec 2026)",
             points: [
-              "Developed most of the back office embedded in the Newzen platform: about 90% of commits, across 369 components and 67 routes.",
-              "Delivered products, inventory, orders and returns, customers, wholesale, promotions, reports, tax, shipping and POS modules.",
-              "Integrated UPS, FedEx and GHTK shipping, Ably real-time notifications and a CopilotKit AI copilot.",
-              "Created shared tables, forms and background import/export, with dark mode and Vietnamese/English localisation.",
+              "Developed most of the frontend of a back office where shops manage catalog, stock, orders and customers, embedded as an iframe in the Newzen platform: about 90% of 705 commits, 369 Vue components, 67 routes and 40 Pinia stores.",
+              "Built catalog (multi-option variants, auto-saving inline edits, SKU/barcode validation), inventory (purchase orders, transfers, stock counts with approval, oversell handling) and website, POS and sales-staff orders with returns and refunds.",
+              "Delivered customer profiles, wholesale pricing, discounts, buy-X-get-Y promotions, reports, and tax, payment, shipping zone and POS settings.",
+              "Integrated UPS, FedEx and GHTK shipping rates, Ably real-time notifications and a CopilotKit AI chat assistant.",
+              "Built a shared data table and unsaved-changes guard, background Excel import/export with live progress, iframe authentication with per-tab sessions, dark mode, Vietnamese/English localisation, mobile layouts and barcode PDF printing.",
+              "Stack: Vue\u00a03, TypeScript, Vite, Pinia, Vue Router, Ant Design Vue, Tailwind CSS, SCSS, Axios, vue-i18n, Chart.js, CKEditor 5, Ably, CopilotKit, jsPDF.",
             ],
           },
         ],
@@ -224,6 +228,7 @@ const vi: Translation = {
       "Tôi có 2 năm xây dựng giao diện cho sản phẩm thực tế bằng Vue\u00a03 và Nuxt\u00a03. Ngoài công việc, tôi tập trung học sâu backend với NestJS, SQL và hệ thống realtime.",
     viewWork: "Xem dự án",
     getInTouch: "Liên hệ",
+    terminal: "Terminal thông tin nhanh",
   },
   cv: {
     view: "Xem CV",
@@ -252,6 +257,7 @@ const vi: Translation = {
     viewAll: "Tất cả dự án trên GitHub",
     live: "Xem demo",
     source: "Mã nguồn",
+    architecture: "Kiến trúc",
     items: {
       "book-store": {
         title: "THBookStore",
@@ -304,12 +310,14 @@ const vi: Translation = {
             ],
           },
           {
-            title: "Dashboard quản trị ecommerce đa cửa hàng",
+            title: "Dashboard quản trị ecommerce multi-tenant (Frontend Developer, 03/2026 - 12/2026)",
             points: [
-              "Phát triển phần lớn back office nằm trong nền tảng Newzen: khoảng 90% số commit, 369 component và 67 route.",
-              "Hoàn thiện các module sản phẩm, kho, đơn hàng và trả hàng, khách hàng, bán sỉ, khuyến mãi, báo cáo, thuế, vận chuyển và POS.",
-              "Tích hợp vận chuyển UPS, FedEx, GHTK, thông báo realtime qua Ably và trợ lý AI CopilotKit.",
-              "Xây dựng bảng, form và import/export chạy nền dùng chung, có dark mode và song ngữ Việt/Anh.",
+              "Phát triển phần lớn frontend cho back office nơi các shop quản lý sản phẩm, tồn kho, đơn hàng và khách hàng, nhúng dạng iframe trong nền tảng Newzen: khoảng 90% trên 705 commit, 369 component Vue, 67 route và 40 Pinia store.",
+              "Xây dựng module sản phẩm (biến thể nhiều tùy chọn, sửa trực tiếp tự lưu, kiểm tra SKU/barcode), kho (đơn mua hàng, chuyển kho, kiểm kho có duyệt, xử lý bán vượt tồn) và đơn hàng website, POS, nhân viên bán hàng kèm trả hàng, hoàn tiền.",
+              "Hoàn thiện hồ sơ khách hàng, giá bán sỉ, giảm giá, khuyến mãi mua X tặng Y, báo cáo và cấu hình thuế, thanh toán, khu vực vận chuyển, POS.",
+              "Tích hợp phí vận chuyển UPS, FedEx, GHTK, thông báo realtime qua Ably và trợ lý chat AI CopilotKit.",
+              "Xây dựng bảng dữ liệu dùng chung và cảnh báo chưa lưu, import/export Excel chạy nền có tiến độ realtime, xác thực qua iframe với session riêng từng tab, dark mode, song ngữ Việt/Anh, giao diện mobile và in PDF kèm barcode.",
+              "Công nghệ: Vue\u00a03, TypeScript, Vite, Pinia, Vue Router, Ant Design Vue, Tailwind CSS, SCSS, Axios, vue-i18n, Chart.js, CKEditor 5, Ably, CopilotKit, jsPDF.",
             ],
           },
         ],

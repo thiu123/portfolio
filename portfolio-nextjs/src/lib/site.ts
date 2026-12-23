@@ -9,7 +9,7 @@ export const GITHUB_HANDLE = "github.com/thiu123";
 export const LINKEDIN_URL = "https://www.linkedin.com/in/bui-hieu-b84b2b277/";
 export const LINKEDIN_HANDLE = "linkedin.com/in/bui-hieu-b84b2b277";
 export const CV_URL = "/Bui-Trung-Hieu-Frontend-Developer-CV.pdf";
-export const SITE_URL = "https://portfolio-pied-beta-32.vercel.app";
+export const SITE_URL = "https://buitrunghieu-portfolio.vercel.app";
 
 /** Copies the email address and reports the outcome through a toast. */
 export async function copyEmail(messages: {

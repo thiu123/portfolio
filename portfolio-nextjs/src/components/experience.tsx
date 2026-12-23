@@ -38,14 +38,14 @@ export default function Experience() {
           split="third"
         />
 
-        <ol>
+        <ol className="pipeline">
           {experiences.map((exp) => {
             const copy = t.experience.items[exp.id];
 
             return (
               <li
                 key={exp.id}
-                className="grid gap-x-8 gap-y-8 border-t border-rule py-10 last:pb-0 lg:grid-cols-12 lg:py-14"
+                className="pipeline-stage grid gap-x-8 gap-y-8 border-t border-rule py-10 last:pb-0 lg:grid-cols-12 lg:py-14"
               >
                 <div className="lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
                   <h3 className="type-title">{exp.company}</h3>

@@ -1,7 +1,9 @@
 "use client";
 
+import gsap from "gsap";
 import { SectionHeading } from "@/components/section-heading";
 import { useLanguage } from "@/components/providers/language-provider";
+import { useScrollMotion } from "@/hooks/use-scroll-motion";
 import type { Translation } from "@/lib/i18n/dictionaries";
 
 const experiences = [
@@ -21,6 +23,51 @@ const experiences = [
   technologies: readonly string[];
 }[];
 
+// The ecommerce dashboard at Smart Digitech, measured from its repository
+const stats = [
+  { key: "commits", value: 90, prefix: "~", suffix: "%" },
+  { key: "components", value: 369 },
+  { key: "routes", value: 67 },
+  { key: "stores", value: 40 },
+] as const satisfies readonly {
+  key: keyof Translation["experience"]["stats"];
+  value: number;
+  prefix?: string;
+  suffix?: string;
+}[];
+
+/** Server-rendered with the final numbers; they count up once when they arrive. */
+function DashboardStats() {
+  const { t } = useLanguage();
+  const ref = useScrollMotion<HTMLDListElement>((list) => {
+    gsap.from(list.querySelectorAll("[data-count-up]"), {
+      textContent: 0,
+      snap: { textContent: 1 },
+      duration: 1.2,
+      ease: "power2.out",
+      stagger: 0.1,
+      scrollTrigger: { trigger: list, start: "top 85%" },
+    });
+  });
+
+  return (
+    <dl ref={ref} className="grid grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-4">
+      {stats.map((stat) => (
+        <div key={stat.key} className="flex flex-col-reverse justify-end gap-2">
+          <dt className="max-w-[18ch] text-sm leading-snug text-muted">
+            {t.experience.stats[stat.key]}
+          </dt>
+          <dd className="font-display text-[clamp(2.5rem,4.4vw,4rem)] font-medium leading-none tracking-(--tracking-display) tabular-nums">
+            {"prefix" in stat && <span className="text-accent">{stat.prefix}</span>}
+            <span data-count-up>{stat.value}</span>
+            {"suffix" in stat && <span className="text-accent">{stat.suffix}</span>}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 export default function Experience() {
   const { t } = useLanguage();
 
@@ -35,7 +82,6 @@ export default function Experience() {
           id="experience-title"
           title={t.experience.title}
           subtitle={t.experience.subtitle}
-          split="third"
         />
 
         <ol className="pipeline">
@@ -57,6 +103,7 @@ export default function Experience() {
                 </div>
 
                 <div className="space-y-10 lg:col-span-8">
+                  {exp.id === "smart-digitech" && <DashboardStats />}
                   {copy.groups.map((group) => (
                     <div key={group.title} className="reveal">
                       {group.title && (

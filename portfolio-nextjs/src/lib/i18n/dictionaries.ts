@@ -105,6 +105,12 @@ const en = {
   experience: {
     title: "Experience",
     subtitle: "Two years of frontend work on products with real customers.",
+    stats: {
+      commits: "of the dashboard’s 705 commits",
+      components: "Vue components",
+      routes: "routes",
+      stores: "Pinia stores",
+    },
     items: {
       "smart-digitech": {
         period: "Jun 2025 - Present",
@@ -121,7 +127,7 @@ const en = {
           {
             title: "Multi-tenant ecommerce admin dashboard (Frontend Developer, Mar - Dec 2026)",
             points: [
-              "Developed most of the frontend of a back office where shops manage catalog, stock, orders and customers, embedded as an iframe in the Newzen platform: about 90% of 705 commits, 369 Vue components, 67 routes and 40 Pinia stores.",
+              "Developed most of the frontend of a back office where shops manage catalog, stock, orders and customers, embedded as an iframe in the Newzen platform.",
               "Built catalog (multi-option variants, auto-saving inline edits, SKU/barcode validation), inventory (purchase orders, transfers, stock counts with approval, oversell handling) and website, POS and sales-staff orders with returns and refunds.",
               "Delivered customer profiles, wholesale pricing, discounts, buy-X-get-Y promotions, reports, and tax, payment, shipping zone and POS settings.",
               "Integrated UPS, FedEx and GHTK shipping rates, Ably real-time notifications and a CopilotKit AI chat assistant.",
@@ -296,6 +302,12 @@ const vi: Translation = {
   experience: {
     title: "Kinh nghiệm",
     subtitle: "Hai năm làm frontend cho các sản phẩm có khách hàng thật.",
+    stats: {
+      commits: "trong 705 commit của dashboard",
+      components: "component Vue",
+      routes: "route",
+      stores: "Pinia store",
+    },
     items: {
       "smart-digitech": {
         period: "06/2025 - Hiện tại",
@@ -312,7 +324,7 @@ const vi: Translation = {
           {
             title: "Dashboard quản trị ecommerce multi-tenant (Frontend Developer, 03/2026 - 12/2026)",
             points: [
-              "Phát triển phần lớn frontend cho back office nơi các shop quản lý sản phẩm, tồn kho, đơn hàng và khách hàng, nhúng dạng iframe trong nền tảng Newzen: khoảng 90% trên 705 commit, 369 component Vue, 67 route và 40 Pinia store.",
+              "Phát triển phần lớn frontend cho back office nơi các shop quản lý sản phẩm, tồn kho, đơn hàng và khách hàng, nhúng dạng iframe trong nền tảng Newzen.",
               "Xây dựng module sản phẩm (biến thể nhiều tùy chọn, sửa trực tiếp tự lưu, kiểm tra SKU/barcode), kho (đơn mua hàng, chuyển kho, kiểm kho có duyệt, xử lý bán vượt tồn) và đơn hàng website, POS, nhân viên bán hàng kèm trả hàng, hoàn tiền.",
               "Hoàn thiện hồ sơ khách hàng, giá bán sỉ, giảm giá, khuyến mãi mua X tặng Y, báo cáo và cấu hình thuế, thanh toán, khu vực vận chuyển, POS.",
               "Tích hợp phí vận chuyển UPS, FedEx, GHTK, thông báo realtime qua Ably và trợ lý chat AI CopilotKit.",

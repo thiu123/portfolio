@@ -2,8 +2,11 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import gsap from "gsap";
+import type { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SectionHeading } from "@/components/section-heading";
 import { useLanguage } from "@/components/providers/language-provider";
+import { useScrollMotion } from "@/hooks/use-scroll-motion";
 import { GITHUB_URL } from "@/lib/site";
 import type { Translation } from "@/lib/i18n/dictionaries";
 
@@ -58,7 +61,7 @@ function ProjectShot({
       rel="noopener noreferrer"
       tabIndex={-1}
       aria-hidden
-      className={`picture ${className}`}
+      className={`picture tilt group stage:animate-none ${className}`}
     >
       <Image
         src={project.image}
@@ -66,12 +69,9 @@ function ProjectShot({
         width={2880}
         height={1800}
         priority={lead}
-        sizes={
-          lead
-            ? "(min-width: 1304px) 1240px, (min-width: 640px) 100vw, 200vw"
-            : "(min-width: 1304px) 816px, (min-width: 1024px) 66vw, (min-width: 640px) 100vw, 200vw"
-        }
-        className={`size-full object-cover object-top ${project.phoneCrop}`}
+        sizes="(min-width: 1304px) 940px, (min-width: 1024px) 74vw, (min-width: 640px) 100vw, 200vw"
+        data-drift
+        className={`size-full object-cover object-top transition-[scale] duration-700 ease-out group-hover:scale-[1.03] stage:w-[112%] stage:max-w-none ${project.phoneCrop}`}
       />
     </Link>
   );
@@ -106,7 +106,7 @@ function ProjectLinks({ project }: { project: Project }) {
 
 function ProjectTitle({ project, title }: { project: Project; title: string }) {
   return (
-    <h3 className="type-title">
+    <h3 className="text-[clamp(3rem,13vw,7rem)] leading-none tracking-[-0.05em] stage:text-[min(10.5cqw,19svh)]">
       <Link
         href={project.liveUrl ?? project.githubUrl}
         target="_blank"
@@ -123,7 +123,11 @@ function Highlights({ items }: { items: readonly string[] }) {
   return (
     <ul className="divide-y divide-rule border-y border-rule">
       {items.map((item) => (
-        <li key={item} className="py-3 leading-normal">
+        <li
+          key={item}
+          data-step
+          className="py-4 font-display text-[clamp(1.1875rem,1.7vw,1.75rem)] leading-snug tracking-(--tracking-title) stage:py-5"
+        >
           {item}
         </li>
       ))}
@@ -151,7 +155,8 @@ function Architecture({ project }: { project: Project }) {
               </span>
             )}
             <span
-              className="arch-node flex-1 rounded-(--radius-control) border px-3 py-2"
+              data-step
+              className="arch-node stage:animate-none flex-1 rounded-(--radius-control) border px-3 py-2"
               style={{ "--i": index } as React.CSSProperties}
             >
               <span className="block text-muted">{layers[index]}</span>
@@ -164,92 +169,165 @@ function Architecture({ project }: { project: Project }) {
   );
 }
 
+// Same conditions as the `stage` variant in globals.css
+const STAGE =
+  "(min-width: 64rem) and (min-height: 38rem) and (prefers-reduced-motion: no-preference)";
+
+/** On a large screen the page holds still and scrolling runs the projects sideways. */
+function setupStage(stage: HTMLElement) {
+  const view = stage.querySelector<HTMLElement>("[data-view]")!;
+  const track = stage.querySelector<HTMLElement>("[data-track]")!;
+  const distance = () => track.scrollWidth - view.clientWidth;
+
+  const slide = gsap.to(track, {
+    x: () => -distance(),
+    ease: "none",
+    scrollTrigger: {
+      trigger: stage,
+      start: () => `top ${parseFloat(getComputedStyle(view).top)}`,
+      end: () => `+=${stage.offsetHeight - view.offsetHeight}`,
+      scrub: true,
+      invalidateOnRefresh: true,
+    },
+  });
+  const trigger = slide.scrollTrigger as ScrollTrigger;
+
+  gsap.from(stage.querySelector("[data-progress]"), {
+    scaleX: 0,
+    ease: "none",
+    scrollTrigger: { trigger: stage, start: () => trigger.start, end: () => trigger.end, scrub: true },
+  });
+
+  // Pictures drift slower than their frames
+  stage.querySelectorAll("[data-drift]").forEach((image) => {
+    gsap.to(image, {
+      xPercent: -10.5,
+      ease: "none",
+      scrollTrigger: {
+        trigger: image.parentElement,
+        containerAnimation: slide,
+        start: "left right",
+        end: "right left",
+        scrub: true,
+      },
+    });
+  });
+
+  // Points first, then the request path: client, API, database
+  stage.querySelectorAll("[data-detail]").forEach((detail) => {
+    gsap.from(detail.querySelectorAll("[data-step]"), {
+      opacity: 0.12,
+      ease: "none",
+      stagger: 0.5,
+      scrollTrigger: {
+        trigger: detail,
+        containerAnimation: slide,
+        start: "left 80%",
+        end: "left 40%",
+        scrub: true,
+      },
+    });
+  });
+
+  // The browser cannot scroll sideways to a focused link, so do it here
+  const onFocus = (event: FocusEvent) => {
+    const target = event.target as HTMLElement;
+    if (!target.matches(":focus-visible")) return;
+    const panel = target.closest<HTMLElement>("[data-panel]");
+    if (!panel) return;
+    const progress = Math.min(panel.offsetLeft / distance(), 1);
+    window.scrollTo({
+      top: trigger.start + (trigger.end - trigger.start) * progress,
+      behavior: "instant",
+    });
+  };
+  stage.addEventListener("focusin", onFocus);
+  return () => stage.removeEventListener("focusin", onFocus);
+}
+
 export default function Projects() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const stageRef = useScrollMotion<HTMLDivElement>(setupStage, language, STAGE);
 
   return (
     <section
       id="projects"
       aria-labelledby="projects-title"
-      className="pt-16 lg:pt-14"
+      className="pt-16 lg:pt-20"
     >
       <div className="container-content">
         <SectionHeading
           id="projects-title"
           title={t.projects.title}
           subtitle={t.projects.subtitle}
-          className="mb-8 lg:mb-6"
+          className="mb-10 lg:mb-12"
         />
+      </div>
 
-        <div className="space-y-20 lg:space-y-32">
-          {projects.map((project, index) => {
-            const copy = t.projects.items[project.id];
-            const technologies = project.technologies.join(", ");
+      <div ref={stageRef} className="stage:h-[300vw]">
+        <div
+          data-view
+          className="stage:@container stage:sticky stage:top-(--nav-height) stage:h-[calc(100svh-var(--nav-height))] stage:overflow-clip"
+        >
+          <div
+            data-track
+            className="space-y-24 stage:relative stage:flex stage:h-full stage:w-max stage:space-y-0"
+          >
+            {projects.map((project, index) => {
+              const copy = t.projects.items[project.id];
 
-            // The lead project runs the full width with its details beneath;
-            // the rest set the details beside a narrower picture.
-            if (index === 0) {
               return (
-                <article key={project.id}>
-                  <ProjectShot
-                    project={project}
-                    title={copy.title}
-                    lead
-                    className="aspect-[4/5] sm:aspect-[16/9]"
-                  />
-                  <div className="reveal mt-8 grid gap-x-8 gap-y-6 lg:mt-10 lg:grid-cols-12">
-                    <div className="space-y-4 lg:col-span-6 lg:pr-8">
-                      <ProjectTitle project={project} title={copy.title} />
-                      <p className="max-w-[52ch] text-ink-2">{copy.description}</p>
-                      <p className="max-w-[52ch] text-sm text-muted">{technologies}</p>
-                      <ProjectLinks project={project} />
-                    </div>
-                    <div className="lg:col-span-6">
-                      <Highlights items={copy.highlights} />
+                <article key={project.id} className="container-content stage:contents">
+                  <div
+                    data-panel
+                    className="flex flex-col gap-6 stage:h-full stage:w-[100cqw] stage:shrink-0 stage:px-[max(var(--gutter),calc((100cqw-var(--container))/2+var(--gutter)))] stage:pb-10 stage:pt-6"
+                  >
+                    <ProjectTitle project={project} title={copy.title} />
+                    <div className="grid gap-x-8 gap-y-6 lg:grid-cols-12 stage:min-h-0 stage:flex-1">
+                      <ProjectShot
+                        project={project}
+                        title={copy.title}
+                        lead={index === 0}
+                        className="aspect-[4/5] sm:aspect-[16/10] lg:col-span-9 stage:aspect-auto stage:h-full stage:min-h-0"
+                      />
+                      <div className="space-y-4 lg:col-span-3 lg:self-end">
+                        <p className="text-ink-2">{copy.description}</p>
+                        <ProjectLinks project={project} />
+                      </div>
                     </div>
                   </div>
-                  <div className="mt-8">
+
+                  <div
+                    data-panel
+                    data-detail
+                    className="mt-10 flex flex-col gap-8 stage:mt-0 stage:h-full stage:w-[64cqw] stage:shrink-0 stage:justify-center stage:px-(--gutter)"
+                  >
+                    <Highlights items={copy.highlights} />
                     <Architecture project={project} />
+                    <p className="text-sm text-muted">{project.technologies.join(", ")}</p>
                   </div>
                 </article>
               );
-            }
-
-            return (
-              <article
-                key={project.id}
-                className="grid items-center gap-x-8 gap-y-8 lg:grid-cols-12"
-              >
-                <ProjectShot
-                  project={project}
-                  title={copy.title}
-                  lead={false}
-                  className="reveal aspect-[4/5] sm:aspect-[16/10] lg:order-2 lg:col-span-8"
-                />
-                <div className="reveal space-y-4 lg:col-span-4 lg:pr-4">
-                  <ProjectTitle project={project} title={copy.title} />
-                  <p className="text-ink-2">{copy.description}</p>
-                  <Highlights items={copy.highlights} />
-                  <Architecture project={project} />
-                  <p className="text-sm text-muted">{technologies}</p>
-                  <ProjectLinks project={project} />
-                </div>
-              </article>
-            );
-          })}
+            })}
+          </div>
+          <span
+            data-progress
+            aria-hidden
+            className="absolute inset-x-0 bottom-0 hidden h-0.5 origin-left bg-accent stage:block"
+          />
         </div>
-
-        <p className="mt-16 font-medium lg:mt-20">
-          <Link
-            href={GITHUB_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="link"
-          >
-            {t.projects.viewAll}
-          </Link>
-        </p>
       </div>
+
+      <p className="container-content mt-16 font-medium lg:mt-20">
+        <Link
+          href={GITHUB_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="link"
+        >
+          {t.projects.viewAll}
+        </Link>
+      </p>
     </section>
   );
 }

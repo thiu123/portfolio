@@ -1,6 +1,7 @@
 "use client";
 
 import { IconContext } from "@phosphor-icons/react";
+import { SmoothScroll } from "@/components/effects";
 import Hero from "@/components/hero";
 import About from "@/components/about";
 import Projects from "@/components/projects";
@@ -26,6 +27,7 @@ export default function Home() {
       >
         {t.nav.skip}
       </a>
+      <SmoothScroll />
       <Navigation />
       {/* The work comes straight after the introduction, then the person */}
       <main id="main">

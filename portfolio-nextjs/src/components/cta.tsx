@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { CheckIcon, CopyIcon } from "@phosphor-icons/react";
+import { Headline } from "@/components/section-heading";
 import { DownloadCvButton, ViewCvButton } from "@/components/cv-buttons";
 import { useLanguage } from "@/components/providers/language-provider";
 import {
@@ -38,13 +39,15 @@ export default function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="band mt-(--section-gap)"
+      className="band band-open relative mt-(--section-gap)"
     >
-      <div className="container-content pb-20 pt-20 lg:pb-28 lg:pt-32">
-        <h2 id="contact-title" className="type-display">
-          {t.contact.headline}
-        </h2>
-        <p className="type-lead mt-5 max-w-[48ch]">{t.contact.description}</p>
+      <div className="container-content relative pb-20 pt-20 lg:pb-28 lg:pt-32">
+        <Headline
+          id="contact-title"
+          text={t.contact.headline}
+          className="text-[clamp(3.5rem,15vw,13.5rem)] leading-[0.95] tracking-[-0.05em]"
+        />
+        <p className="type-lead mt-12 max-w-[48ch]">{t.contact.description}</p>
 
         <p className="mt-12 font-display text-[clamp(1.25rem,3.4vw,2.5rem)] font-medium leading-tight tracking-(--tracking-title) lg:mt-16">
           <a href={`mailto:${EMAIL}`} className="link [overflow-wrap:anywhere]">

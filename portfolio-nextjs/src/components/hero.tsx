@@ -5,24 +5,18 @@ import Link from "next/link";
 import { DownloadCvLink, ViewCvButton } from "@/components/cv-buttons";
 import { useLanguage } from "@/components/providers/language-provider";
 import { Terminal } from "@/components/terminal";
+import { useFlyingName } from "@/hooks/use-flying-name";
 import { OWNER_NAME } from "@/lib/site";
 
 export default function Hero() {
   const { t } = useLanguage();
+  const nameRef = useFlyingName();
 
   return (
-    <section id="home" aria-labelledby="hero-title">
-      <div className="container-content grid gap-x-8 gap-y-8 pt-8 lg:grid-cols-[minmax(0,1fr)_380px]">
-        <div className="lg:col-start-1">
-          <h1 id="hero-title" className="enter type-display">
-            {OWNER_NAME}
-          </h1>
-          <p className="enter type-display max-w-[19ch] text-balance text-muted [--i:1]">
-            {t.hero.role}
-          </p>
-        </div>
-
-        <figure className="enter -order-1 flex items-center gap-4 lg:col-start-1">
+    <section id="home" aria-labelledby="hero-title" className="relative">
+      {/* One screen: the name is the picture, everything else sits under it */}
+      <div className="container-content relative flex min-h-[calc(100svh-var(--nav-height))] flex-col justify-center gap-8 py-10">
+        <figure className="enter flex items-center gap-4">
           <span className="picture aspect-square w-[72px] shrink-0">
             <Image
               src="/avatar1.jpg"
@@ -42,18 +36,38 @@ export default function Hero() {
           </figcaption>
         </figure>
 
-        <div className="enter lg:col-start-1 [--i:2]">
-          <p className="type-lead max-w-[52ch]">{t.hero.description}</p>
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            <Link href="#projects" className="btn btn-primary">
-              {t.hero.viewWork}
-            </Link>
-            <ViewCvButton />
-            <DownloadCvLink />
-          </div>
+        {/* On the first visit the name is also the loading bar: see Intro in globals.css */}
+        <div className="relative w-fit max-w-full">
+          <h1
+            ref={nameRef}
+            id="hero-title"
+            data-name={OWNER_NAME}
+            className="hero-name w-fit max-w-full text-balance text-[clamp(3.5rem,min(12.5vw,22svh),10.5rem)] leading-[0.95] tracking-(--tracking-display)"
+          >
+            {OWNER_NAME}
+          </h1>
+          <p aria-hidden="true" className="intro-status font-mono text-sm text-muted">
+            $ npm run portfolio
+          </p>
         </div>
 
-        <Terminal className="enter self-center [--i:3] lg:col-start-2 lg:row-span-3 lg:row-start-1" />
+        <div className="grid items-end gap-x-8 gap-y-8 lg:grid-cols-[minmax(0,1fr)_380px]">
+          <div className="enter [--i:2]">
+            <p className="type-section max-w-[20ch] text-balance font-display text-muted">
+              {t.hero.role}
+            </p>
+            <p className="type-lead mt-4 max-w-[52ch]">{t.hero.description}</p>
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <Link href="#projects" className="btn btn-primary">
+                {t.hero.viewWork}
+              </Link>
+              <ViewCvButton />
+              <DownloadCvLink />
+            </div>
+          </div>
+
+          <Terminal className="enter [--i:3]" />
+        </div>
       </div>
     </section>
   );

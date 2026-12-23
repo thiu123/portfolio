@@ -82,13 +82,15 @@ export default function Navigation() {
 
   return (
     <header
-      className={`sticky top-0 z-(--z-nav) border-b bg-paper transition-colors duration-200 ${
+      className={`appear sticky top-0 z-(--z-nav) border-b bg-paper transition-colors duration-200 ${
         scrolled || isOpen ? "border-rule" : "border-transparent"
       }`}
     >
+      <span aria-hidden className="progress" />
       <nav aria-label="Primary" className="container-content">
         <div className="flex h-(--nav-height) items-center justify-between gap-6">
           <Link
+            data-brand
             href="#home"
             onClick={() => setIsOpen(false)}
             className="whitespace-nowrap font-display text-[1.125rem] font-semibold tracking-(--tracking-title)"
@@ -140,6 +142,7 @@ export default function Navigation() {
         {isOpen && (
           <div
             id="mobile-menu"
+            data-lenis-prevent
             className="menu-panel absolute inset-x-0 top-full flex h-[calc(100dvh-var(--nav-height))] flex-col justify-between gap-10 overflow-y-auto bg-paper px-(--gutter) pb-10 pt-4 lg:hidden"
           >
             <ul>

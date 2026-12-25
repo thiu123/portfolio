@@ -21,22 +21,25 @@ const body = Hanken_Grotesk({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://buitrunghieu-portfolio.vercel.app"),
-  title: "Bui Trung Hieu | Frontend Developer",
+  title: "Bui Trung Hieu | Full-stack Developer, Frontend-focused",
   description:
-    "Frontend developer with 2 years in Vue 3 and Nuxt 3, growing into full-stack with NestJS. Projects, experience and skills.",
+    "Full-stack developer with 2 years of professional frontend experience in Vue 3 and Nuxt 3, building personal projects end to end with NestJS. Projects, experience and skills.",
   keywords: [
+    "Full-stack Developer",
     "Frontend Developer",
     "React",
     "Next.js",
     "Vue.js",
+    "Nuxt",
+    "NestJS",
     "TypeScript",
     "Portfolio",
   ],
   authors: [{ name: "Bui Trung Hieu" }],
   openGraph: {
-    title: "Bui Trung Hieu | Frontend Developer",
+    title: "Bui Trung Hieu | Full-stack Developer, Frontend-focused",
     description:
-      "Frontend developer with 2 years in Vue 3 and Nuxt 3, growing into full-stack with NestJS.",
+      "Full-stack developer with 2 years of professional frontend experience in Vue 3 and Nuxt 3, building personal projects end to end with NestJS.",
     type: "website",
   },
 };

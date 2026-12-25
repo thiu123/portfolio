@@ -13,9 +13,9 @@ const secondary = [
   "React",
   "Next.js",
   "Node.js",
-  "Express",
+  "NestJS",
+  "MySQL",
   "MongoDB",
-  "SQL Server",
 ] as const;
 
 // Everything else, set small so it can be skimmed or skipped
@@ -23,18 +23,18 @@ const supporting: readonly {
   id: keyof Translation["skills"]["categories"];
   skills: readonly string[];
 }[] = [
-  { id: "frameworks", skills: ["Pinia", "Zustand", "Redux", "Chart.js"] },
+  { id: "frameworks", skills: ["Pinia", "Zustand", "Redux", "Socket.IO", "WebRTC", "Chart.js"] },
   {
     id: "languages",
     skills: ["HTML5", "CSS3", "Tailwind CSS", "Sass", "Bootstrap"],
   },
   {
     id: "backend",
-    skills: ["NestJS", "MySQL", "TypeORM", "Redis", "Socket.IO", "WebRTC", "REST APIs", "JWT", "OAuth 2.0"],
+    skills: ["REST APIs", "JWT", "TypeORM"],
   },
   {
     id: "tools",
-    skills: ["Shadcn/ui", "Ant Design", "Vuetify", "Framer Motion", "Vite", "Jest", "Git", "GitHub", "Docker", "SEO", "Responsive Design"],
+    skills: ["Shadcn/ui", "Ant Design", "Vuetify", "Vite", "Git", "GitHub", "SEO", "Responsive Design"],
   },
 ];
 

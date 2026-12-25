@@ -22,13 +22,20 @@
 
 <header>
   <h1>Bui Trung Hieu</h1>
+  <p><b>Full-stack Developer, frontend-focused</b> (Vue 3, Nuxt 3, TypeScript, NestJS)</p>
   <p>Ho Chi Minh City, Vietnam • +84 971 450 800 • <a href="mailto:buitrunghieu.dev@gmail.com">buitrunghieu.dev@gmail.com</a></p>
   <p><a href="https://buitrunghieu-portfolio.vercel.app/">buitrunghieu-portfolio.vercel.app</a> • <a href="https://linkedin.com/in/bui-hieu-b84b2b277">linkedin.com/in/bui-hieu-b84b2b277</a> • <a href="https://github.com/thiu123">github.com/thiu123</a></p>
 </header>
 
-<h2>Education</h2>
-<div class="row"><b>University of Greenwich (Vietnam)</b><span>Ho Chi Minh City, Vietnam</span></div>
-<div class="row"><span>BSc (Hons) Computing. Final-year project: THBookStore (see Projects)</span><span>Jan 2022 – Jan 2026</span></div>
+<h2>Summary</h2>
+<p>Full-stack developer with 2 years of professional frontend experience in Vue 3, Nuxt 3 and TypeScript, including a large ecommerce dashboard and 20+ website templates. Builds personal projects end to end with Next.js, Nuxt 3 and NestJS.</p>
+
+<h2>Skills</h2>
+<p><b>Core:</b> Vue 3, Nuxt 3, TypeScript, JavaScript (ES6+), HTML5, CSS3; also React and Next.js</p>
+<p><b>State &amp; data:</b> Pinia, Zustand, Redux, Axios, REST API integration, Socket.IO, WebRTC</p>
+<p><b>UI &amp; styling:</b> Tailwind CSS, Sass, Ant Design Vue, shadcn/ui, Vuetify, Bootstrap, Chart.js, responsive design, dark mode</p>
+<p><b>Quality &amp; tools:</b> Accessibility, technical SEO, web performance, localisation (vue-i18n), Vite, Git, GitHub, Agile</p>
+<p><b>Backend:</b> Node.js, NestJS, REST APIs, JWT authentication, MySQL (TypeORM), MongoDB (Mongoose)</p>
 
 <h2>Experience</h2>
 <div class="entry">
@@ -38,10 +45,11 @@
   <div class="row"><h3>Multi-tenant ecommerce admin dashboard (Vue 3, TypeScript, Vite, Pinia, Ant Design Vue)</h3><span>Mar 2026 – Dec 2026</span></div>
   <ul>
     <li>Developed most of the frontend of a shop back office embedded as an iframe in the Newzen platform: about 90% of 705 commits, 369 Vue components, 67 routes and 40 Pinia stores</li>
-    <li>Built catalog (multi-option variants, auto-saving inline edits, SKU/barcode validation), inventory (purchase orders, transfers, approved stock counts, oversell handling) and website, POS and sales-staff orders with returns and refunds</li>
-    <li>Delivered customer profiles, wholesale pricing, discounts, buy-X-get-Y promotions, reports, and tax, payment, shipping zone and POS settings</li>
+    <li>Built the shared data table and unsaved-changes guard, plus dark mode, Vietnamese/English localisation and mobile layouts</li>
+    <li>Built complex forms and tables for catalog (multi-option variants, auto-saving inline edits, SKU/barcode validation), inventory (purchase orders, transfers, stock counts) and website, POS and sales-staff orders with returns and refunds</li>
+    <li>Delivered screens for customer profiles, wholesale pricing, discounts, buy-X-get-Y promotions, reports and settings</li>
     <li>Integrated UPS, FedEx and GHTK shipping rates, Ably real-time notifications and a CopilotKit AI chat assistant</li>
-    <li>Built a shared data table and unsaved-changes guard, background Excel import/export with live progress, per-tab iframe authentication, dark mode, Vietnamese/English localisation, mobile layouts and barcode PDF printing</li>
+    <li>Implemented per-tab iframe authentication, Excel import/export with live progress and barcode PDF printing</li>
   </ul>
 
   <h3>Website templates (Nuxt 3, Vue 3, Tailwind CSS)</h3>
@@ -61,33 +69,34 @@
   </ul>
 </div>
 
+
 <h2>Projects</h2>
 <div class="entry">
   <div class="row"><span><b>Realtime Chat</b>, Slack-style team messaging app · <a href="https://github.com/thiu123/realtime-chat">github.com/thiu123/realtime-chat</a></span><span>Dec 2025 – Present</span></div>
   <ul>
-    <li>Developed public and private channels, direct messages, replies, reactions, pins, search and file attachments</li>
-    <li>Implemented voice and video calls with WebRTC and Socket.IO signalling, plus typing indicators, presence and read receipts</li>
-    <li>Secured the app with rotating refresh tokens and reuse detection, authenticated sockets, rate limiting and user blocking</li>
+    <li>Built the Next.js interface, with custom hooks feeding socket events and REST data into Zustand stores</li>
+    <li>Implemented infinite message history that holds the reader’s scroll position, and jump-to-message from search results</li>
+    <li>Built a composer with keyboard-driven @mentions, saved drafts, drag-and-drop files and upload progress</li>
+    <li>Added one-to-one voice and video calls with WebRTC, plus typing indicators, presence and read receipts</li>
+    <li>Built the NestJS backend with REST APIs, JWT authentication and MySQL storage through TypeORM</li>
   </ul>
-  <p><i>Tech: Next.js, React, TypeScript, Zustand, Tailwind CSS, NestJS, Socket.IO, WebRTC, MySQL, TypeORM, Jest, Docker</i></p>
+  <p><i>Tech: Next.js, React, TypeScript, Zustand, Tailwind CSS, shadcn/ui, Socket.IO, WebRTC, NestJS, MySQL</i></p>
 </div>
 <div class="entry">
-  <div class="row"><span><b>THBookStore</b>, print and eBook store · <a href="https://github.com/thiu123/project_final">github.com/thiu123/project_final</a></span><span>Jun 2025 – Oct 2026</span></div>
+  <div class="row"><span><b>THBookStore</b>, print and eBook store (final-year project) · <a href="https://github.com/thiu123/project_final">github.com/thiu123/project_final</a></span><span>Jun 2025 – Oct 2026</span></div>
   <ul>
-    <li>Engineered a store with search, reviews, vouchers and Google sign-in; later migrated the backend from Express to NestJS</li>
-    <li>Restricted full eBooks to buyers by streaming files through the API, with auto-generated previews of up to 20 pages</li>
-    <li>Integrated VNPay, MoMo and cash on delivery, verifying signatures and amounts and settling each payment only once</li>
-    <li>Added a Gemini book advisor that uses tool calling to recommend only catalogue titles, with Redis rate limiting</li>
-    <li>Designed an admin panel for books, orders, inventory and users, with sales statistics and real-time new-order alerts</li>
+    <li>Built the storefront in Nuxt 3: debounced live search, category and price filters, loading skeletons, reviews and favourites</li>
+    <li>Created an in-browser eBook reader with PDF.js, including a preview mode that ends with a purchase prompt</li>
+    <li>Developed the checkout with form validation, vouchers, and VNPay and cash-on-delivery payment options</li>
+    <li>Built an admin panel for books, orders, inventory and vouchers, with sales statistics and real-time new-order alerts</li>
+    <li>Built the REST API in NestJS and MongoDB for books, orders and users, with admin-only routes</li>
   </ul>
-  <p><i>Tech: Nuxt 3, TypeScript, Pinia, Tailwind CSS, NestJS, MongoDB, Redis, Socket.IO, Cloudinary, VNPay, MoMo, Gemini API</i></p>
+  <p><i>Tech: Nuxt 3, Vue 3, TypeScript, Pinia, Tailwind CSS, shadcn-vue, PDF.js, Socket.IO, NestJS, MongoDB</i></p>
 </div>
 
-<h2>Skills &amp; Certifications</h2>
-<p><b>Languages:</b> JavaScript (ES6+), TypeScript, HTML5, CSS3</p>
-<p><b>Frontend:</b> Vue 3, Nuxt 3, React, Next.js, Pinia, Zustand, Redux, Tailwind CSS, Sass, Bootstrap, Vuetify, Ant Design Vue, shadcn/ui, Vite, Chart.js</p>
-<p><b>Backend:</b> Node.js, NestJS, Express, MySQL, SQL Server, TypeORM, MongoDB, Redis, Socket.IO, WebRTC, REST APIs, JWT, OAuth 2.0</p>
-<p><b>Practices &amp; tools:</b> Responsive design, SEO, web performance, accessibility, Jest, Git, GitHub, Docker, Agile</p>
-<p><b>Certifications:</b> <a href="https://www.udemy.com/certificate/UC-8a754403-a353-4290-9a3e-ec6c1cdfbfb7/"><u>The Complete Full-Stack Web Development Bootcamp</u></a>, Udemy (Sep 2026); <a href="https://www.freecodecamp.org/certification/fcc-84c38982-ed2b-41e7-997f-c5469638419d/responsive-web-design"><u>Responsive Web Design</u></a>, freeCodeCamp (Jun 2025)</p>
-<p><b>English:</b> VSTEP B2</p>
+<h2>Education &amp; Certifications</h2>
+<div class="row"><b>University of Greenwich (Vietnam)</b><span>Ho Chi Minh City, Vietnam</span></div>
+<div class="row"><span>BSc (Hons) Computing</span><span>Jan 2022 – Jan 2026</span></div>
+
+<p><b>Certifications:</b> <a href="https://www.freecodecamp.org/certification/fcc-84c38982-ed2b-41e7-997f-c5469638419d/responsive-web-design"><u>Responsive Web Design</u></a>, freeCodeCamp (Jun 2025); <a href="https://www.udemy.com/certificate/UC-8a754403-a353-4290-9a3e-ec6c1cdfbfb7/"><u>The Complete Full-Stack Web Development Bootcamp</u></a>, Udemy (Sep 2026) • <b>English:</b> VSTEP B2</p>
 </html>

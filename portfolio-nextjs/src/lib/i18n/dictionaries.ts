@@ -32,9 +32,9 @@ const en = {
   hero: {
     availability: "Open to new opportunities",
     location: "Ho Chi Minh City, Vietnam",
-    role: "Frontend developer, growing into full-stack.",
+    role: "Full-stack developer, frontend-focused.",
     description:
-      "I have spent 2 years building production interfaces with Vue\u00a03 and Nuxt\u00a03. Outside work I am going deeper into backend with NestJS, SQL and real-time systems.",
+      "I have 2 years of professional frontend experience with Vue\u00a03, Nuxt\u00a03 and TypeScript. In my own projects I build end to end with Next.js, Nuxt\u00a03 and NestJS.",
     viewWork: "View work",
     getInTouch: "Get in touch",
     terminal: "Quick facts terminal",
@@ -45,15 +45,15 @@ const en = {
   },
   about: {
     title: "About me",
-    subtitle: "Frontend by profession, backend in progress.",
+    subtitle: "Frontend at work, full-stack in my own projects.",
     portraitAlt: "Portrait of Bui Trung Hieu",
     photoAlt: "Bui Trung Hieu at a mountain lookout above the city at night",
     paragraphLead:
-      "Frontend is my specialty. Backend is what I am working on to become a full-stack developer.",
+      "Frontend is my specialty, and I can build the API and database behind it.",
     paragraphOne:
       "At Smart Digitech I work in Vue\u00a03 and Nuxt\u00a03, on website templates and a multi-store ecommerce dashboard with orders, inventory, shipping and POS. I wrote most of that dashboard’s frontend, so much of my day goes into complex forms, large tables and keeping shared components consistent.",
     paragraphTwo:
-      "I learn backend by building complete products. THBookStore covered payments, stock and file access control; Realtime Chat covered WebSockets, WebRTC and token-based authentication. Both run on NestJS, one with MongoDB and the other with MySQL.",
+      "In my own projects I handle both sides. THBookStore pairs a Nuxt\u00a03 storefront with a NestJS and MongoDB API; Realtime Chat pairs a Next.js interface with NestJS and MySQL.",
     metrics: {
       experience: "Years of professional experience",
       templates: "Website templates built",
@@ -71,11 +71,11 @@ const en = {
       "book-store": {
         title: "THBookStore",
         description:
-          "My final-year project: an online store for print books and eBooks, with an in-browser reader, vouchers, reviews and an admin panel for stock and orders.",
+          "My final-year project: an online store for print books and eBooks, with vouchers, reviews and an admin panel for stock and orders.",
         highlights: [
-          "Full eBooks stream through the API to buyers only; everyone else gets a preview.",
-          "VNPay and MoMo callbacks are checked for signature and amount, and each payment settles once.",
-          "The Gemini book advisor recommends only titles in the catalogue.",
+          "An in-browser eBook reader built with PDF.js, with a preview mode that ends in a purchase prompt.",
+          "Live search, category and price filters, and a checkout with vouchers, VNPay and cash on delivery.",
+          "A NestJS and MongoDB REST API for books, orders and users, with admin-only routes.",
         ],
       },
       "realtime-chat": {
@@ -83,9 +83,9 @@ const en = {
         description:
           "A Slack-style messaging app for teams, with public and private channels, direct messages, replies, reactions, search and file sharing.",
         highlights: [
-          "Voice and video calls over WebRTC, with Socket.IO for signalling.",
-          "Online presence, typing indicators and read receipts in real time.",
-          "Rotating refresh tokens with reuse detection, plus rate limiting on sign-in.",
+          "Infinite message history that holds your scroll position, with jump-to-message from search.",
+          "One-to-one voice and video calls over WebRTC, plus presence, typing indicators and read receipts.",
+          "A NestJS backend with REST APIs, JWT authentication and MySQL.",
         ],
       },
     },
@@ -186,7 +186,7 @@ const en = {
     title: "Contact",
     headline: "Let’s talk.",
     description:
-      "I am looking for a frontend role, ideally on a team where I can also take on backend work. Email is the quickest way to reach me.",
+      "I am looking for a frontend-focused full-stack role. Email is the quickest way to reach me.",
     copyEmail: "Copy email",
     copied: "Copied",
     copySuccess: "Email address copied to clipboard",
@@ -229,9 +229,9 @@ const vi: Translation = {
   hero: {
     availability: "Sẵn sàng cho cơ hội mới",
     location: "TP. Hồ Chí Minh, Việt Nam",
-    role: "Frontend developer, đang tiến tới fullstack.",
+    role: "Fullstack developer, thiên về frontend.",
     description:
-      "Tôi có 2 năm xây dựng giao diện cho sản phẩm thực tế bằng Vue\u00a03 và Nuxt\u00a03. Ngoài công việc, tôi tập trung học sâu backend với NestJS, SQL và hệ thống realtime.",
+      "Tôi có 2 năm kinh nghiệm frontend tại công ty với Vue\u00a03, Nuxt\u00a03 và TypeScript. Ở dự án cá nhân, tôi tự làm từ giao diện đến API bằng Next.js, Nuxt\u00a03 và NestJS.",
     viewWork: "Xem dự án",
     getInTouch: "Liên hệ",
     terminal: "Terminal thông tin nhanh",
@@ -242,15 +242,15 @@ const vi: Translation = {
   },
   about: {
     title: "Về tôi",
-    subtitle: "Chuyên frontend, đang mở rộng sang backend.",
+    subtitle: "Frontend trong công việc, fullstack trong dự án cá nhân.",
     portraitAlt: "Ảnh chân dung Bui Trung Hieu",
     photoAlt: "Bui Trung Hieu trên đài ngắm cảnh, phía sau là thành phố về đêm",
     paragraphLead:
-      "Frontend là chuyên môn chính của tôi. Backend là phần tôi đang đầu tư để trở thành fullstack developer.",
+      "Frontend là chuyên môn chính của tôi, và tôi tự làm được API cùng cơ sở dữ liệu phía sau.",
     paragraphOne:
       "Tại Smart Digitech, tôi dùng Vue\u00a03 và Nuxt\u00a03 để làm template website và dashboard ecommerce đa cửa hàng, gồm đơn hàng, kho, vận chuyển và POS. Tôi viết phần lớn frontend của dashboard này, nên công việc hằng ngày xoay quanh form phức tạp, bảng dữ liệu lớn và việc giữ các component dùng chung nhất quán.",
     paragraphTwo:
-      "Tôi học backend bằng cách làm sản phẩm hoàn chỉnh. Với THBookStore, tôi xử lý thanh toán, tồn kho và quyền truy cập file. Với Realtime Chat, tôi làm việc với WebSocket, WebRTC và xác thực bằng token. Cả hai đều chạy trên NestJS, một dự án dùng MongoDB, dự án còn lại dùng MySQL.",
+      "Ở dự án cá nhân, tôi làm cả hai phía. THBookStore có giao diện Nuxt\u00a03 và API NestJS dùng MongoDB. Realtime Chat có giao diện Next.js và backend NestJS dùng MySQL.",
     metrics: {
       experience: "Năm kinh nghiệm đi làm",
       templates: "Template website đã làm",
@@ -268,11 +268,11 @@ const vi: Translation = {
       "book-store": {
         title: "THBookStore",
         description:
-          "Đồ án tốt nghiệp: cửa hàng trực tuyến bán sách giấy và eBook, có trình đọc sách trên web, voucher, đánh giá và trang quản trị kho, đơn hàng.",
+          "Đồ án tốt nghiệp: cửa hàng trực tuyến bán sách giấy và eBook, có voucher, đánh giá và trang quản trị kho, đơn hàng.",
         highlights: [
-          "Bản eBook đầy đủ được stream qua API cho người đã mua, người khác chỉ xem được bản đọc thử.",
-          "Callback của VNPay và MoMo được kiểm tra chữ ký và số tiền, mỗi giao dịch chỉ ghi nhận một lần.",
-          "Trợ lý Gemini chỉ gợi ý những sách cửa hàng đang có.",
+          "Trình đọc eBook ngay trên web bằng PDF.js, hết bản đọc thử sẽ hiện lời mời mua sách.",
+          "Tìm kiếm tức thì, lọc theo thể loại và giá, thanh toán bằng VNPay hoặc COD kèm voucher.",
+          "REST API bằng NestJS và MongoDB cho sách, đơn hàng, người dùng, có route riêng cho admin.",
         ],
       },
       "realtime-chat": {
@@ -280,9 +280,9 @@ const vi: Translation = {
         description:
           "Ứng dụng nhắn tin cho nhóm làm việc theo kiểu Slack, có kênh công khai và riêng tư, tin nhắn trực tiếp, trả lời, reaction, tìm kiếm và gửi file.",
         highlights: [
-          "Gọi thoại và video qua WebRTC, signalling bằng Socket.IO.",
-          "Trạng thái online, đang gõ và đã xem cập nhật theo thời gian thực.",
-          "Refresh token xoay vòng, phát hiện token bị dùng lại và giới hạn tần suất đăng nhập.",
+          "Cuộn vô hạn để xem tin cũ mà vẫn giữ vị trí đang đọc, nhảy tới tin nhắn từ kết quả tìm kiếm.",
+          "Gọi thoại và video 1-1 qua WebRTC, kèm trạng thái online, đang gõ và đã xem.",
+          "Backend NestJS với REST API, xác thực JWT và MySQL.",
         ],
       },
     },
@@ -383,7 +383,7 @@ const vi: Translation = {
     title: "Liên hệ",
     headline: "Hãy liên hệ với tôi.",
     description:
-      "Tôi đang tìm vị trí frontend, ưu tiên những nơi có cơ hội tham gia cả backend. Email là cách liên hệ nhanh nhất.",
+      "Tôi đang tìm vị trí fullstack thiên về frontend. Email là cách liên hệ nhanh nhất.",
     copyEmail: "Sao chép email",
     copied: "Đã chép",
     copySuccess: "Đã sao chép địa chỉ email",

@@ -25,10 +25,10 @@ const experiences = [
 
 // The ecommerce dashboard at Smart Digitech, measured from its repository
 const stats = [
-  { key: "commits", value: 90, prefix: "~", suffix: "%" },
-  { key: "components", value: 369 },
-  { key: "routes", value: 67 },
-  { key: "stores", value: 40 },
+  { key: "code", value: 91, prefix: "~", suffix: "%" },
+  { key: "components", value: 382 },
+  { key: "routes", value: 71 },
+  { key: "apiCalls", value: 373 },
 ] as const satisfies readonly {
   key: keyof Translation["experience"]["stats"];
   value: number;

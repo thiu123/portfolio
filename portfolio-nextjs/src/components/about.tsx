@@ -8,7 +8,7 @@ import { useScrollMotion } from "@/hooks/use-scroll-motion";
 
 const metrics = [
   { value: "2", key: "experience" },
-  { value: "20+", key: "templates" },
+  { value: "70+", key: "templates" },
   { value: "4K", key: "clients" },
 ] as const;
 

@@ -56,7 +56,7 @@ const en = {
       "In my own projects I handle both sides. THBookStore pairs a Nuxt\u00a03 storefront with a NestJS and MongoDB API; Realtime Chat pairs a Next.js interface with NestJS and MySQL.",
     metrics: {
       experience: "Years of professional experience",
-      templates: "Website templates built",
+      templates: "Website templates built or updated",
       clients: "Clients on the platform",
     },
   },
@@ -119,9 +119,19 @@ const en = {
           {
             title: "Website templates",
             points: [
-              "Built and customised 20+ responsive templates for a platform serving about 4,000 clients: nail salons, restaurants, dental, automotive, electronics, pets and more.",
-              "Developed shared components and contact form, analytics and SEO plugins reused across all templates.",
-              "Optimised templates for SEO, load speed and accessibility, and resolved client-reported UI bugs.",
+              "Built 10 responsive, CMS-editable templates for dental, hair, nail and footwear businesses, and updated 60+ existing ones.",
+              "Mapped page sections to CMS schemas so text, images, colours and links can be edited without touching code.",
+              "Built ecommerce storefronts with product variants, cart, favourites and a custom box builder on a shared Nuxt layer.",
+              "Reduced scroll re-renders by driving animations with CSS variables, and added schema.org markup and mobile fixes.",
+              "Stack: Nuxt\u00a03, Astro, Vue\u00a03, Tailwind CSS, Pinia.",
+            ],
+          },
+          {
+            title: "Visitor analytics dashboard",
+            points: [
+              "Built the frontend for traffic, source, engagement, event and visit-time reports, with date-range filters and monthly source reports.",
+              "Added a Vietnamese/English interface and mobile layouts, and embedded the dashboard in the Newzen CMS.",
+              "Stack: Vue\u00a03, TypeScript, Vite, Pinia, Ant Design Vue, Chart.js, vue-i18n.",
             ],
           },
           {
@@ -256,7 +266,7 @@ const vi: Translation = {
       "Ở dự án cá nhân, tôi làm cả hai phía. THBookStore có giao diện Nuxt\u00a03 và API NestJS dùng MongoDB. Realtime Chat có giao diện Next.js và backend NestJS dùng MySQL.",
     metrics: {
       experience: "Năm kinh nghiệm đi làm",
-      templates: "Template website đã làm",
+      templates: "Template website đã làm hoặc nâng cấp",
       clients: "Khách hàng trên nền tảng",
     },
   },
@@ -319,9 +329,19 @@ const vi: Translation = {
           {
             title: "Template website",
             points: [
-              "Xây dựng và tùy biến hơn 20 template responsive cho nền tảng khoảng 4.000 khách hàng: tiệm nail, nhà hàng, nha khoa, ô tô, điện tử, thú cưng và nhiều ngành khác.",
-              "Phát triển component và plugin form liên hệ, analytics, SEO dùng chung cho mọi template.",
-              "Tối ưu SEO, tốc độ tải và khả năng truy cập; sửa lỗi giao diện theo phản hồi của khách hàng.",
+              "Xây dựng 10 template responsive, chỉnh sửa được trên CMS, cho nha khoa, salon tóc, tiệm nail và cửa hàng giày dép; nâng cấp hơn 60 template có sẵn.",
+              "Khai báo từng section theo schema của CMS để sửa chữ, hình ảnh, màu sắc và liên kết mà không cần đụng vào code.",
+              "Xây dựng giao diện bán hàng có biến thể sản phẩm, giỏ hàng, yêu thích và tự chọn sản phẩm theo hộp, dùng chung một Nuxt layer.",
+              "Giảm render lại khi cuộn trang bằng cách chạy animation qua biến CSS; bổ sung schema.org và sửa giao diện mobile.",
+              "Công nghệ: Nuxt\u00a03, Astro, Vue\u00a03, Tailwind CSS, Pinia.",
+            ],
+          },
+          {
+            title: "Dashboard thống kê khách truy cập",
+            points: [
+              "Xây dựng frontend cho báo cáo lưu lượng, nguồn truy cập, mức độ tương tác, sự kiện và thời gian truy cập, có lọc theo khoảng ngày và báo cáo nguồn theo tháng.",
+              "Làm song ngữ Việt/Anh, giao diện mobile và nhúng dashboard vào CMS Newzen.",
+              "Công nghệ: Vue\u00a03, TypeScript, Vite, Pinia, Ant Design Vue, Chart.js, vue-i18n.",
             ],
           },
           {

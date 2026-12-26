@@ -2,9 +2,17 @@
 <html lang="en">
 <meta charset="utf-8">
 <title>Bui Trung Hieu - Frontend Developer CV</title>
-<!-- Source of public/Bui-Trung-Hieu-Frontend-Developer-CV.pdf.
-     Rebuild (from this folder's parent, one line):
-     chrome --headless --no-pdf-header-footer --print-to-pdf="%CD%\public\Bui-Trung-Hieu-Frontend-Developer-CV.pdf" "%CD%\cv\cv.html" -->
+<!-- One source, two PDFs. Rebuild from this folder's parent, one line each:
+     Frontend (main, linked from the site):
+     chrome --headless --no-pdf-header-footer --print-to-pdf="%CD%\public\Bui-Trung-Hieu-Frontend-Developer-CV.pdf" "file:///%CD%/cv/cv.html"
+     Full-stack:
+     chrome --headless --no-pdf-header-footer --print-to-pdf="%CD%\cv\Bui-Trung-Hieu-Full-stack-Developer-CV.pdf" "file:///%CD%/cv/cv.html#fullstack" -->
+<script>
+  if (location.hash === "#fullstack") {
+    document.documentElement.classList.add("fullstack");
+    document.title = "Bui Trung Hieu - Full-stack Developer CV";
+  }
+</script>
 <style>
   @page { size: A4; margin: 11mm 13mm; }
   body { margin: 0; font: 10.2pt/1.24 "Times New Roman", serif; color: #000; }
@@ -17,21 +25,23 @@
   h3 { margin: 3px 0 0; font-size: inherit; font-style: italic; }
   ul { margin: 0; padding-left: 16px; }
   p { margin: 0; }
+  .fs, .fullstack .fe { display: none; }
+  .fullstack .fs { display: inline; }
   .entry + .entry { margin-top: 5px; }
 </style>
 
 <header>
   <h1>Bui Trung Hieu</h1>
-  <p><b>Full-stack Developer, frontend-focused</b> (Vue 3, Nuxt 3, TypeScript, NestJS)</p>
+  <p><span class="fe"><b>Frontend Developer</b> (Vue.js, Nuxt, TypeScript)</span><span class="fs"><b>Full-stack Developer, frontend-focused</b> (Vue.js, Nuxt, TypeScript, NestJS)</span></p>
   <p>Ho Chi Minh City, Vietnam • +84 971 450 800 • <a href="mailto:buitrunghieu.dev@gmail.com">buitrunghieu.dev@gmail.com</a></p>
   <p><a href="https://buitrunghieu-portfolio.vercel.app/">buitrunghieu-portfolio.vercel.app</a> • <a href="https://linkedin.com/in/bui-hieu-b84b2b277">linkedin.com/in/bui-hieu-b84b2b277</a> • <a href="https://github.com/thiu123">github.com/thiu123</a></p>
 </header>
 
 <h2>Summary</h2>
-<p>Full-stack developer with 2 years of professional frontend experience in Vue 3, Nuxt 3 and TypeScript, including a large ecommerce dashboard and work on 70+ website templates. Builds personal projects end to end with Next.js, Nuxt 3 and NestJS.</p>
+<p><span class="fe">Frontend developer with 2 years of professional experience</span><span class="fs">Full-stack developer with 2 years of professional frontend experience</span> in Vue.js and Nuxt, including a large TypeScript ecommerce dashboard and work on 70+ website templates. Builds personal projects end to end with Next.js and NestJS.</p>
 
 <h2>Skills</h2>
-<p><b>Core:</b> Vue 3, Nuxt 3, TypeScript, JavaScript (ES6+), HTML5, CSS3; also React and Next.js</p>
+<p><b>Core:</b> Vue.js (Vue 3), Nuxt.js (Nuxt 3), TypeScript, JavaScript (ES6+), React.js, Next.js, HTML5, CSS3</p>
 <p><b>State &amp; data:</b> Pinia, Zustand, Redux, Axios, REST API integration, Socket.IO, WebRTC</p>
 <p><b>UI &amp; styling:</b> Tailwind CSS, Sass, Ant Design Vue, shadcn/ui, Vuetify, Bootstrap, Chart.js, responsive design, dark mode</p>
 <p><b>Quality &amp; tools:</b> Accessibility, technical SEO, web performance, vue-i18n, Vite, Git, GitHub, GitLab CI, Docker, Agile</p>
@@ -44,8 +54,8 @@
 
   <h3>Multi-tenant ecommerce admin dashboard (Vue 3, TypeScript, Vite, Pinia, Ant Design Vue)</h3>
   <ul>
-    <li>Wrote about 91% of the frontend code (100,000 of 110,000 lines) and 639 of 715 commits for a shop back office embedded as an iframe in the Newzen platform, now at 382 Vue components, 71 routes and 373 API calls</li>
-    <li>Built catalog (multi-attribute variants, SKU, barcode), inventory (transfers, approved stock counts, oversell handling) and orders (website, POS, sales-staff, in-store pickup), with returns from approval to restocking and refund</li>
+    <li>Wrote about 91% of the frontend code for a shop back office embedded in Newzen, a platform with 4,000 clients; now at 382 Vue components, 71 routes and 373 API calls</li>
+    <li>Built catalog, inventory (transfers, stock counts, oversell handling), website and POS orders, returns and refunds</li>
     <li>Integrated FedEx, UPS and GHTK to quote rates, create, print and cancel shipping labels, and track parcels</li>
     <li>Delivered a dashboard, five report pages, wholesale pricing, promotions, VAT invoice PDFs and staff permissions</li>
     <li>Built background Excel import with preview, live progress and undo, Ably notifications and a CopilotKit AI chat assistant</li>
@@ -60,7 +70,6 @@
   <h3>Website templates (Nuxt 3, Astro, Vue 3, Tailwind CSS)</h3>
   <ul>
     <li>Built 10 CMS-editable templates for dental, hair, nail and footwear businesses, and updated 60+ existing ones</li>
-    <li>Mapped page sections to CMS schemas so text, images, colours and links can be edited without touching code</li>
     <li>Built ecommerce storefronts with product variants, cart, favourites and a custom box builder on a shared Nuxt layer</li>
     <li>Reduced scroll re-renders by driving animations with CSS variables; added schema.org markup and mobile fixes</li>
   </ul>
@@ -68,9 +77,10 @@
 <div class="entry">
   <div class="row"><b>PloggVN</b><span>Ho Chi Minh City, Vietnam</span></div>
   <div class="row"><i>Frontend Developer</i><span>Nov 2024 – May 2025</span></div>
+  <h3>Web products Inservio and Synode (Vue.js, Nuxt, Vuetify 3, JavaScript, Git)</h3>
   <ul>
-    <li>Built and maintained responsive interfaces for two web products, Inservio and Synode</li>
-    <li>Improved frontend performance and ran QA and UI validation to keep releases stable</li>
+    <li>Built and maintained responsive interfaces, delivering new features and integrating them with backend APIs</li>
+    <li>Fixed bugs, improved frontend performance and ran QA and UI validation to keep releases stable</li>
   </ul>
 </div>
 
@@ -87,9 +97,10 @@
   <p><i>Tech: Next.js, React, TypeScript, Zustand, Tailwind CSS, shadcn/ui, Socket.IO, WebRTC, NestJS, MySQL</i></p>
 </div>
 <div class="entry">
-  <div class="row"><span><b>THBookStore</b>, print and eBook store (final-year project) · <a href="https://github.com/thiu123/project_final">github.com/thiu123/project_final</a></span><span>Jun 2025 – Oct 2026</span></div>
+  <div class="row"><span><b>THBookStore</b>, print and eBook store (began as final-year project) · <a href="https://github.com/thiu123/project_final">github.com/thiu123/project_final</a></span><span>Jun 2025 – Oct 2026</span></div>
   <ul>
-    <li>Built the storefront in Nuxt 3: debounced live search, category and price filters, loading skeletons, reviews and favourites</li>
+    <li>Built the storefront in Nuxt 3: debounced live search, category and price filters, reviews and favourites</li>
+    <li>Implemented checkout with vouchers, VNPay online payment and cash on delivery</li>
     <li>Created an in-browser eBook reader with PDF.js, including a preview mode that ends with a purchase prompt</li>
     <li>Built an admin panel for books, orders, inventory and vouchers, with sales statistics and real-time new-order alerts</li>
     <li>Built the REST API in NestJS and MongoDB for books, orders and users, with admin-only routes</li>

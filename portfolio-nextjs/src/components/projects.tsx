@@ -36,7 +36,7 @@ const projects: readonly Project[] = [
     id: "realtime-chat",
     image: "/realtime_chat_app.jpg",
     phoneCrop: "max-sm:object-[52%_0%]",
-    technologies: ["Next.js", "TypeScript", "Zustand", "Tailwind CSS", "Socket.IO", "WebRTC", "NestJS", "MySQL", "TypeORM"],
+    technologies: ["Next.js", "TypeScript", "Zustand", "Tailwind CSS", "Socket.IO", "NestJS", "MySQL", "TypeORM"],
     architecture: ["Next.js", "NestJS · Socket.IO", "MySQL"],
     githubUrl: "https://github.com/thiu123/realtime-chat",
   },

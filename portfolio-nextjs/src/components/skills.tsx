@@ -23,7 +23,7 @@ const supporting: readonly {
   id: keyof Translation["skills"]["categories"];
   skills: readonly string[];
 }[] = [
-  { id: "frameworks", skills: ["Pinia", "Zustand", "Redux", "Socket.IO", "WebRTC", "Chart.js"] },
+  { id: "frameworks", skills: ["Pinia", "Zustand", "Redux", "Chart.js"] },
   {
     id: "languages",
     skills: ["HTML5", "CSS3", "Tailwind CSS", "Sass", "Bootstrap"],

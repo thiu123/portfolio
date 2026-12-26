@@ -84,7 +84,7 @@ const en = {
           "A Slack-style messaging app for teams, with public and private channels, direct messages, replies, reactions, search and file sharing.",
         highlights: [
           "Infinite message history that holds your scroll position, with jump-to-message from search.",
-          "One-to-one voice and video calls over WebRTC, plus presence, typing indicators and read receipts.",
+          "Presence, typing indicators and read receipts that update in real time.",
           "A NestJS backend with REST APIs, JWT authentication and MySQL.",
         ],
       },
@@ -294,7 +294,7 @@ const vi: Translation = {
           "Ứng dụng nhắn tin cho nhóm làm việc theo kiểu Slack, có kênh công khai và riêng tư, tin nhắn trực tiếp, trả lời, reaction, tìm kiếm và gửi file.",
         highlights: [
           "Cuộn vô hạn để xem tin cũ mà vẫn giữ vị trí đang đọc, nhảy tới tin nhắn từ kết quả tìm kiếm.",
-          "Gọi thoại và video 1-1 qua WebRTC, kèm trạng thái online, đang gõ và đã xem.",
+          "Trạng thái online, đang gõ và đã xem cập nhật theo thời gian thực.",
           "Backend NestJS với REST API, xác thực JWT và MySQL.",
         ],
       },

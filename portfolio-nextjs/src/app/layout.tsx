@@ -1,85 +1,32 @@
 import type React from "react";
 import type { Metadata } from "next";
-import { Hanken_Grotesk, Wix_Madefor_Display } from "next/font/google";
+import { Be_Vietnam_Pro, Grenze, Red_Hat_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
-import { ThemeProvider } from "@/components/providers/theme-provider";
-import { LanguageProvider } from "@/components/providers/language-provider";
+import { OWNER_NAME, SITE_URL } from "@/lib/site";
 
-// Both faces draw Vietnamese diacritics natively, which the VI version needs.
-const display = Wix_Madefor_Display({
-  subsets: ["latin", "vietnamese"],
-  display: "swap",
-  variable: "--font-madefor",
-});
+const display = Grenze({ subsets: ["latin", "vietnamese"], weight: ["500", "600"], display: "swap", variable: "--font-grenze" });
+const body = Be_Vietnam_Pro({ subsets: ["latin", "vietnamese"], weight: ["400", "500", "600"], display: "swap", variable: "--font-be" });
+const mono = Red_Hat_Mono({ subsets: ["latin"], display: "swap", variable: "--font-red-mono" });
 
-const body = Hanken_Grotesk({
-  subsets: ["latin", "vietnamese"],
-  display: "swap",
-  variable: "--font-hanken",
-});
+const title = `${OWNER_NAME} | Frontend Developer`;
+const description = "Frontend developer in Ho Chi Minh City. I build web products from the interface to the API, with TypeScript, React, Vue and Node.js.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://buitrunghieu-portfolio.vercel.app"),
-  title: "Bui Trung Hieu | Full-stack Developer, Frontend-focused",
-  description:
-    "Full-stack developer with 2 years of professional frontend experience in Vue 3 and Nuxt 3, building personal projects end to end with NestJS. Projects, experience and skills.",
-  keywords: [
-    "Full-stack Developer",
-    "Frontend Developer",
-    "React",
-    "Next.js",
-    "Vue.js",
-    "Nuxt",
-    "NestJS",
-    "TypeScript",
-    "Portfolio",
-  ],
-  authors: [{ name: "Bui Trung Hieu" }],
-  openGraph: {
-    title: "Bui Trung Hieu | Full-stack Developer, Frontend-focused",
-    description:
-      "Full-stack developer with 2 years of professional frontend experience in Vue 3 and Nuxt 3, building personal projects end to end with NestJS.",
-    type: "website",
-  },
+  metadataBase: new URL(SITE_URL),
+  title,
+  description,
+  keywords: ["Frontend Developer", "Full-stack Developer", "TypeScript", "React", "Next.js", "Vue.js", "Nuxt", "Node.js", "NestJS", "Portfolio"],
+  authors: [{ name: OWNER_NAME }],
+  openGraph: { title, description, type: "website" },
 };
 
-// Runs before first paint. `js` allows layouts that need script to be usable. The intro plays once
-// per session, in CSS; any input skips it, and the timeout frees the page if it never ends.
-const INTRO = `(function(){
-var c=document.documentElement.classList;c.add("js");
-try{
-if(location.hash||sessionStorage.getItem("intro-seen")||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-sessionStorage.setItem("intro-seen","1");
-}catch(e){return}
-c.add("loading");
-var inputs=["pointerdown","keydown","wheel","touchmove"];
-function done(){c.remove("loading");clearTimeout(timer);removeEventListener("animationend",ended);inputs.forEach(function(n){removeEventListener(n,done)})}
-function ended(e){if(e.animationName==="intro-fill")done()}
-var timer=setTimeout(done,4000);
-addEventListener("animationend",ended);
-inputs.forEach(function(n){addEventListener(n,done,{passive:true})});
-})()`;
-
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${display.variable} ${body.variable}`}
-      suppressHydrationWarning
-    >
+    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
       <body>
-        <script dangerouslySetInnerHTML={{ __html: INTRO }} />
-        <ThemeProvider>
-          <LanguageProvider>
-            {children}
-            <Toaster position="bottom-center" />
-          </LanguageProvider>
-        </ThemeProvider>
+        {children}
+        <Toaster position="bottom-center" />
       </body>
     </html>
   );

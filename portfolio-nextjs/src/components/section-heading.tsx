@@ -9,11 +9,11 @@ export function Words({ text, clip = false }: { text: string; clip?: boolean }) 
   return text.split(" ").map((word, i) => (
     <span key={`${text}-${i}`}>
       {i > 0 && " "}
-      {/* Padding keeps Vietnamese diacritics inside the clip */}
+      {/* Clips top and bottom only, with padding, so Vietnamese marks and horns stay whole */}
       <span
         className={
           clip
-            ? "-my-[0.2em] inline-block overflow-clip py-[0.2em] align-bottom"
+            ? "-my-[0.2em] inline-block overflow-y-clip py-[0.2em] align-bottom"
             : undefined
         }
       >

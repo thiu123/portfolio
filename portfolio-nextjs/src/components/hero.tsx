@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { DownloadCvLink, ViewCvButton } from "@/components/cv-buttons";
 import { useLanguage } from "@/components/providers/language-provider";
@@ -16,25 +15,12 @@ export default function Hero() {
     <section id="home" aria-labelledby="hero-title" className="relative">
       {/* One screen: the name is the picture, everything else sits under it */}
       <div className="container-content relative flex min-h-[calc(100svh-var(--nav-height))] flex-col justify-center gap-8 py-10">
-        <figure className="enter flex items-center gap-4">
-          <span className="picture aspect-square w-[72px] shrink-0">
-            <Image
-              src="/avatar1.jpg"
-              alt={t.about.portraitAlt}
-              width={400}
-              height={400}
-              priority
-              sizes="72px"
-              className="size-full object-cover"
-            />
-          </span>
-          <figcaption className="text-sm leading-normal">
-            <span className="block text-muted">{t.hero.location}</span>
-            <Link href="#contact" className="link font-medium text-accent">
-              {t.hero.availability}
-            </Link>
-          </figcaption>
-        </figure>
+        <div className="enter text-sm leading-normal">
+          <span className="block text-muted">{t.hero.location}</span>
+          <Link href="#contact" className="link font-medium text-accent">
+            {t.hero.availability}
+          </Link>
+        </div>
 
         {/* On the first visit the name is also the loading bar: see Intro in globals.css */}
         <div className="relative w-fit max-w-full">

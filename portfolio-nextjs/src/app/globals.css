@@ -1,9 +1,9 @@
 /* Hallmark · shape: Work First · genre: modern-minimal · theme: custom · redesign: full · job: hire · idea: "The work speaks first: a calm typographic introduction with the first real product already rising into the first screen." · vibe: "quiet, exact, young, well made"
- * paper: oklch(98.6% 0.0015 165) · accent: oklch(47% 0.11 160) · display: Wix Madefor Display · body: Hanken Grotesk · hero: name and role as one two-line statement, small portrait at the right edge · nav: edge-aligned, name left, destinations and controls right · footer: colophon inside the closing band · imagery: the owner's product screenshots and photographs · signature: THBookStore rising into the first screen
+ * paper: oklch(98.6% 0.0015 165) · accent: oklch(47% 0.11 160) · display: Wix Madefor Display · body: Hanken Grotesk · hero: name and role as one two-line statement, no portrait · nav: edge-aligned, name left, destinations and controls right · footer: colophon inside the closing band · imagery: the owner's product screenshots and photographs · signature: THBookStore rising into the first screen
  * axes: light/geometric-sans/chromatic-green · posture: Restrained · modes: light+dark · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S4 R5 V4 · weakest: S, a type-led hero could be any developer; brought the real product onto the first screen and took the accent from the owner's main tool */
 /* Hallmark · finish-review: subagent · 6 findings · 6 resolved */
-/* Hallmark · waive 44c · custom hero, portrait anchored to the right edge as a byline picture · the hero ends early on purpose so the first project screenshot rises into the first screen */
+/* Hallmark · waive 44c · custom hero · the hero ends early on purpose so the first project screenshot rises into the first screen */
 /* Hallmark · waive 59 · one 56px seam between hero and projects, every other gap 112px or more · hero and projects read as one opening, so the first project sits close under the introduction */
 /* Hallmark · dropped {primaryUrl} · the variable was inlined in projects.tsx; both project links are still on the page */
 @import "tailwindcss";
@@ -17,15 +17,6 @@
 
    Shape rule: controls 10px, pictures 14px, nothing else is boxed.
    ========================================================================== */
-
-/* Pinned, sideways layout: only with room, script and motion. Same query as projects.tsx */
-@custom-variant stage {
-  @media (min-width: 64rem) and (min-height: 38rem) and (prefers-reduced-motion: no-preference) {
-    html.js & {
-      @slot;
-    }
-  }
-}
 
 @layer components {
   .container-content {
@@ -357,13 +348,6 @@
           calc(20% + var(--i) * 8%);
       }
 
-      /* Screenshots stand up as they arrive */
-      .tilt {
-        animation: stand linear both;
-        animation-timeline: view();
-        animation-range: entry 0% cover 45%;
-      }
-
       /* The closing band opens from an inset panel to the full width */
       .band-open {
         animation: open linear both;
@@ -410,12 +394,6 @@
   from {
     border-color: var(--color-rule);
     background: transparent;
-  }
-}
-
-@keyframes stand {
-  from {
-    transform: perspective(1400px) rotateX(24deg) scale(0.86);
   }
 }
 

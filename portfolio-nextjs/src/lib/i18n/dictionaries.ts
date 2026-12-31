@@ -46,7 +46,6 @@ const en = {
   about: {
     title: "About me",
     subtitle: "Frontend at work, full-stack in my own projects.",
-    portraitAlt: "Portrait of Bui Trung Hieu",
     photoAlt: "Bui Trung Hieu at a mountain lookout above the city at night",
     paragraphLead:
       "Frontend is my specialty, and I can build the API and database behind it.",
@@ -256,7 +255,6 @@ const vi: Translation = {
   about: {
     title: "Về tôi",
     subtitle: "Frontend trong công việc, fullstack trong dự án cá nhân.",
-    portraitAlt: "Ảnh chân dung Bui Trung Hieu",
     photoAlt: "Bui Trung Hieu trên đài ngắm cảnh, phía sau là thành phố về đêm",
     paragraphLead:
       "Frontend là chuyên môn chính của tôi, và tôi tự làm được API cùng cơ sở dữ liệu phía sau.",
